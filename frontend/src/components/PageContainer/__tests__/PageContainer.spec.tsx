@@ -1,5 +1,5 @@
 import React from 'react';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { render } from 'lib/testHelpers';
 import PageContainer from 'components/PageContainer/PageContainer';
 import { useClusters } from 'lib/hooks/api/clusters';
@@ -20,7 +20,11 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockedNavigate,
 }));
 describe('Page Container', () => {
-  const renderComponent = (hasDynamicConfig: boolean, data: DataType) => {
+  const renderComponent = (
+    hasDynamicConfig: boolean,
+    data: DataType,
+    child: React.ReactNode = <div>child</div>
+  ) => {
     const useClustersMock = useClusters as jest.Mock;
     useClustersMock.mockReturnValue(data);
     const useGetUserInfoMock = useGetUserInfo as jest.Mock;
@@ -34,19 +38,28 @@ describe('Page Container', () => {
         addListener: jest.fn(),
       })),
     });
-    render(
-      <PageContainer>
-        <div>child</div>
-      </PageContainer>,
-      {
-        globalSettings: { hasDynamicConfig },
-      }
-    );
+    render(<PageContainer>{child}</PageContainer>, {
+      globalSettings: { hasDynamicConfig },
+    });
   };
 
   it('render the inner container', async () => {
     renderComponent(false, { data: undefined });
     expect(screen.getByText('child')).toBeInTheDocument();
+  });
+
+  it('resets the active page when the same sidebar link is selected', () => {
+    const scroll = jest
+      .spyOn(window, 'scrollTo')
+      .mockImplementation(() => undefined);
+    renderComponent(false, { data: [] }, <input aria-label="筛选" />);
+    fireEvent.change(screen.getByLabelText('筛选'), {
+      target: { value: 'draft' },
+    });
+    fireEvent.click(screen.getByRole('link', { name: '集群概览' }));
+    expect(screen.getByLabelText('筛选')).toHaveValue('');
+    expect(scroll).toHaveBeenCalledWith(0, 0);
+    scroll.mockRestore();
   });
 
   describe('Redirect to the Wizard page', () => {

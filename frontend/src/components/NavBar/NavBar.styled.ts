@@ -1,8 +1,5 @@
 import styled, { css } from 'styled-components';
 import { Link } from 'react-router-dom';
-import DiscordIcon from 'components/common/Icons/DiscordIcon';
-import GitHubIcon from 'components/common/Icons/GitHubIcon';
-import ProductHuntIcon from 'components/common/Icons/ProductHuntIcon';
 
 export const Navbar = styled.nav(
   ({ theme }) => css`
@@ -29,46 +26,6 @@ export const NavbarBrand = styled.div`
   padding-left: 8px;
 `;
 
-export const SocialLink = styled.a(
-  ({ theme: { icons } }) => css`
-    display: block;
-    @media (max-width: 820px) {
-      display: none;
-    }
-    margin-top: 5px;
-    cursor: pointer;
-    fill: ${icons.discord.normal};
-
-    &:hover {
-      ${DiscordIcon} {
-        fill: ${icons.discord.hover};
-      }
-
-      ${GitHubIcon} {
-        fill: ${icons.github.hover};
-      }
-
-      ${ProductHuntIcon} {
-        fill: ${icons.producthunt.hover};
-      }
-    }
-
-    &:active {
-      ${DiscordIcon} {
-        fill: ${icons.discord.active};
-      }
-
-      ${GitHubIcon} {
-        fill: ${icons.github.active};
-      }
-
-      ${ProductHuntIcon} {
-        fill: ${icons.producthunt.active};
-      }
-    }
-  `
-);
-
 export const NavbarSocial = styled.div`
   display: flex;
   align-items: center;
@@ -84,19 +41,6 @@ export const NavbarSocial = styled.div`
     > :nth-child(2) {
       display: none;
     }
-  }
-`;
-
-export const NavbarItem = styled.div`
-  display: flex;
-  position: relative;
-  flex-grow: 0;
-  flex-shrink: 0;
-  align-items: center;
-  line-height: 1.5;
-  padding: 0.5rem 0.75rem;
-  @media (max-width: 960px) {
-    display: none;
   }
 `;
 

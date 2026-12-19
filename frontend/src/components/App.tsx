@@ -44,8 +44,8 @@ const queryCache = new QueryCache({
 });
 
 const mutationCache = new MutationCache({
-  onError: (error) => {
-    showServerError(error as unknown as Response);
+  onError: (error, _variables, _context, mutation) => {
+    if (!mutation.meta?.inlineError) showServerError(error);
   },
 });
 
@@ -76,13 +76,15 @@ const App: React.FC = () => {
                   <S.Layout>
                     <PageContainer>
                       <Routes>
-                        {['/', '/ui', '/ui/clusters'].map((path) => (
-                          <Route
-                            key="Home" // optional: avoid full re-renders on route changes
-                            path={path}
-                            element={<Dashboard />}
-                          />
-                        ))}
+                        {['/', '/index.html', '/ui', '/ui/clusters'].map(
+                          (path) => (
+                            <Route
+                              key="Home" // optional: avoid full re-renders on route changes
+                              path={path}
+                              element={<Dashboard />}
+                            />
+                          )
+                        )}
                         <Route
                           path={getNonExactPath(clusterNewConfigPath)}
                           element={<ClusterConfigForm />}

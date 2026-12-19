@@ -1,14 +1,10 @@
 import React, { useContext } from 'react';
 import Select from 'components/common/Select/Select';
 import Logo from 'components/common/Logo/Logo';
-import Version from 'components/Version/Version';
-import GitHubIcon from 'components/common/Icons/GitHubIcon';
-import DiscordIcon from 'components/common/Icons/DiscordIcon';
 import AutoIcon from 'components/common/Icons/AutoIcon';
 import SunIcon from 'components/common/Icons/SunIcon';
 import MoonIcon from 'components/common/Icons/MoonIcon';
 import { ThemeModeContext } from 'components/contexts/ThemeModeContext';
-import ProductHuntIcon from 'components/common/Icons/ProductHuntIcon';
 import { Button } from 'components/common/Button/Button';
 import MenuIcon from 'components/common/Icons/MenuIcon';
 
@@ -58,25 +54,19 @@ const NavBar: React.FC<Props> = ({ onBurgerClick }) => {
   return (
     <S.Navbar role="navigation" aria-label="页眉">
       <S.NavbarBrand>
-        <S.NavbarBrand>
-          <Button
-            aria-label="切换侧边栏"
-            buttonType="text"
-            buttonSize="S"
-            onClick={onBurgerClick}
-          >
-            <MenuIcon />
-          </Button>
+        <Button
+          aria-label="切换侧边栏"
+          buttonType="text"
+          buttonSize="S"
+          onClick={onBurgerClick}
+        >
+          <MenuIcon />
+        </Button>
 
-          <S.Hyperlink to="/">
-            <Logo />
-            kafbat UI
-          </S.Hyperlink>
-
-          <S.NavbarItem>
-            <Version />
-          </S.NavbarItem>
-        </S.NavbarBrand>
+        <S.Hyperlink to="/">
+          <Logo />
+          kafbat UI
+        </S.Hyperlink>
       </S.NavbarBrand>
       <S.NavbarSocial>
         <UserTimezone />
@@ -87,21 +77,6 @@ const NavBar: React.FC<Props> = ({ onBurgerClick }) => {
           onChange={setThemeMode}
           isThemeMode
         />
-        <S.SocialLink href="https://github.com/kafbat/kafka-ui" target="_blank">
-          <GitHubIcon />
-        </S.SocialLink>
-        <S.SocialLink
-          href="https://discord.com/invite/4DWzD7pGE5"
-          target="_blank"
-        >
-          <DiscordIcon />
-        </S.SocialLink>
-        <S.SocialLink
-          href="https://producthunt.com/products/ui-for-apache-kafka"
-          target="_blank"
-        >
-          <ProductHuntIcon />
-        </S.SocialLink>
         <UserInfo />
       </S.NavbarSocial>
     </S.Navbar>

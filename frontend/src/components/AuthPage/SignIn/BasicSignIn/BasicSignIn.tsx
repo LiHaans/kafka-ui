@@ -5,7 +5,6 @@ import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useAuthenticate } from 'lib/hooks/api/appConfig';
 import AlertIcon from 'components/common/Icons/AlertIcon';
 import { useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 
 import * as S from './BasicSignIn.styled';
 
@@ -19,18 +18,19 @@ function BasicSignIn() {
     defaultValues: { username: '', password: '' },
   });
   const navigate = useNavigate();
-  const { mutateAsync, isPending } = useAuthenticate();
-  const client = useQueryClient();
+  const { mutate, isPending } = useAuthenticate();
 
-  const onSubmit = async (data: FormValues) => {
-    await mutateAsync(data, {
-      onSuccess: async (response) => {
-        if (response.raw.url.includes('error')) {
-          methods.setError('root', { message: 'error' });
-        } else {
-          await client.invalidateQueries({ queryKey: ['app', 'info'] });
-          navigate('/');
-        }
+  const onSubmit = (data: FormValues) => {
+    mutate(data, {
+      onSuccess: () => navigate('/', { replace: true }),
+      onError: (error) => {
+        const invalid =
+          error instanceof Response && [401, 403].includes(error.status);
+        methods.setError('root', {
+          message: invalid
+            ? '用户名或密码错误'
+            : '登录失败，请检查服务连接后重试',
+        });
       },
     });
   };
@@ -42,7 +42,9 @@ function BasicSignIn() {
           {methods.formState.errors.root && (
             <S.ErrorMessage>
               <AlertIcon />
-              <S.ErrorMessageText>用户名或密码错误</S.ErrorMessageText>
+              <S.ErrorMessageText role="alert">
+                {methods.formState.errors.root.message}
+              </S.ErrorMessageText>
             </S.ErrorMessage>
           )}
           <Controller

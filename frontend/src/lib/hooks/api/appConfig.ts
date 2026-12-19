@@ -22,34 +22,44 @@ export function useAuthSettings() {
   });
 }
 
+// Both successful and failed form logins can redirect. A saved Spring
+// request may no longer exist, so verify the session on the protected API.
+async function loadAppInfo() {
+  const data = await appConfig.getApplicationInfoRaw({ cache: 'no-store' });
+  const redirect = /\/(login|auth)\/?$/.test(
+    new URL(data.raw.url, window.location.href).pathname
+  );
+  const response: ApplicationInfo = redirect ? {} : await data.value();
+  return { redirect, response };
+}
+
 export function useAuthenticate() {
+  const client = useQueryClient();
   return useMutation({
-    mutationFn: (params: { username: string; password: string }) =>
-      internalApi.authenticateRaw(params, {
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      }),
+    meta: { inlineError: true },
+    mutationFn: async (params: { username: string; password: string }) => {
+      try {
+        await internalApi.authenticateRaw(params, {
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          redirect: 'manual',
+        });
+      } catch (error) {
+        // Fetch exposes manual redirects as opaque responses (status 0).
+        if (!(error instanceof Response && error.type === 'opaqueredirect'))
+          throw error;
+      }
+      const info = await loadAppInfo();
+      if (info.redirect) throw new Response(null, { status: 401 });
+      client.removeQueries({ queryKey: ['userInfo'] });
+      client.setQueryData(['app', 'info'], info);
+    },
   });
 }
 
 export function useAppInfo() {
   return useSuspenseQuery({
     queryKey: ['app', 'info'],
-    queryFn: async () => {
-      const data = await appConfig.getApplicationInfoRaw();
-
-      let response: ApplicationInfo = {};
-      try {
-        response = await data.value();
-      } catch {
-        response = {};
-      }
-
-      const url = new URL(data.raw.url);
-      return {
-        redirect: url.pathname.includes('auth'),
-        response,
-      };
-    },
+    queryFn: loadAppInfo,
   });
 }
 

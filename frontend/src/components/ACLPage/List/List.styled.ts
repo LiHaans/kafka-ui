@@ -33,7 +33,7 @@ export const Container = styled.div`
   }
   background: var(--page);
   color: var(--ink);
-  padding: 30px clamp(16px, 2.5vw, 44px) 52px;
+  padding: 24px clamp(16px, 2.2vw, 40px) 52px;
   min-height: calc(100vh - ${({ theme }) => theme.layout.navBarHeight});
   font-size: 14px;
   line-height: 1.55;
@@ -76,8 +76,7 @@ export const Container = styled.div`
   }
   button,
   input,
-  select,
-  textarea {
+  select {
     font: inherit;
     color: inherit;
   }
@@ -314,8 +313,7 @@ export const Container = styled.div`
     margin: 7px 0;
   }
   input:not([type='checkbox']),
-  select,
-  textarea {
+  select {
     display: block;
     min-width: 0;
     max-width: 100%;
@@ -331,13 +329,7 @@ export const Container = styled.div`
     padding-left: 33px;
     min-width: 200px;
   }
-  textarea {
-    width: 100%;
-    resize: vertical;
-    vertical-align: middle;
-  }
-  input::placeholder,
-  textarea::placeholder {
+  input::placeholder {
     color: var(--muted);
     opacity: 0.92;
   }
@@ -526,7 +518,13 @@ export const Container = styled.div`
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
+  .template-card {
+    display: flex;
+    flex-direction: column;
+  }
   .card {
+    width: 100%;
+    flex: 1;
     padding: 20px 18px;
     align-items: flex-start;
     gap: 12px;
@@ -534,6 +532,33 @@ export const Container = styled.div`
     transition:
       border-color 0.16s,
       box-shadow 0.16s;
+  }
+  .template-card:has(.template-actions) .card {
+    border-radius: 12px 12px 0 0;
+  }
+  .template-actions {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    padding: 10px 18px;
+    gap: 18px;
+  }
+  .template-actions .btn {
+    margin-left: auto;
+    color: var(--accent);
+  }
+  .identity .template-hint {
+    margin-top: 0;
+    flex-basis: 100%;
+  }
+  .grow > input {
+    width: 100%;
+  }
+  .btn.add-resource {
+    border-style: dashed;
+    color: var(--accent);
+    min-height: 42px;
   }
   .card:hover:enabled {
     border-color: var(--accent);
@@ -574,6 +599,93 @@ export const Container = styled.div`
     padding: 16px 14px;
     gap: 10px;
   }
+  .records {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    min-height: 38px;
+    padding: 4px 6px;
+    background: var(--surface);
+    transition:
+      box-shadow 0.15s,
+      border-color 0.15s;
+  }
+  .records:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--tint);
+  }
+  .records[aria-disabled='true'] {
+    background: var(--soft);
+  }
+  .records input[type='text'] {
+    min-height: 28px;
+    flex: 1 0 100px;
+    border: 0;
+    background: transparent;
+    padding: 2px 4px;
+    outline: none;
+  }
+  .record {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--tint);
+    color: var(--accent);
+    border-radius: 5px;
+    padding: 2px 4px;
+    gap: 2px;
+  }
+  .record button {
+    min-width: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    text-align: left;
+    border-radius: 4px;
+    padding: 2px 4px;
+    overflow-wrap: anywhere;
+  }
+  .record button:last-child {
+    flex: none;
+    color: var(--muted);
+  }
+  .record button:hover {
+    background: var(--surface);
+  }
+  .record button:last-child:hover {
+    color: var(--bad);
+  }
+  .rule {
+    gap: 16px;
+    padding-top: 0;
+  }
+  .rule > .bar:first-child {
+    margin: 0 -24px;
+    padding: 13px 24px;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .rule:has(.rule-heading[aria-expanded='false']) {
+    padding-bottom: 0;
+  }
+  .rule-heading .rule-index {
+    border-radius: 5px;
+    font-size: 13px;
+    text-align: center;
+    min-width: 24px;
+    line-height: 24px;
+    color: var(--accent);
+    background: var(--tint);
+  }
+  .rule[data-effect='DENY'] .rule-index {
+    color: var(--bad);
+    background: var(--bad-bg);
+  }
   .identity,
   .fields {
     display: flex;
@@ -591,14 +703,14 @@ export const Container = styled.div`
     flex: 1 1 125px;
   }
   .fields .names {
-    flex: 2 1 200px;
+    flex: 2.5 1 220px;
   }
   .fields .bar {
     gap: 4px;
   }
   .fields select,
   .source,
-  .names textarea {
+  .names .records {
     margin-top: 7px;
     width: 100%;
   }
@@ -671,7 +783,7 @@ export const Container = styled.div`
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
-    margin-top: -10px;
+    margin-top: -6px;
   }
   .matrix > div {
     border: 1px solid var(--line);
@@ -680,7 +792,7 @@ export const Container = styled.div`
     gap: 0;
   }
   .matrix label {
-    padding: 10px 12px;
+    padding: 9px 11px;
     cursor: pointer;
     flex: 1;
     font-size: 13px;
@@ -698,10 +810,7 @@ export const Container = styled.div`
   .matrix > div:hover {
     border-color: var(--accent);
   }
-  .steps {
-    font-size: 13px;
-    color: var(--muted);
-  }
+
   .notice,
   .picker {
     padding: 16px 22px;
@@ -718,6 +827,12 @@ export const Container = styled.div`
   }
   .notice button {
     margin-left: 12px;
+  }
+  .totals {
+    gap: 8px;
+  }
+  .footer > .row:last-child {
+    margin-left: auto;
   }
   .footer {
     position: sticky;
@@ -795,6 +910,14 @@ export const Container = styled.div`
       animation: loadingACL 1.15s ease-in-out infinite alternate;
     }
   }
+  @media (min-width: 821px) and (max-width: 1220px) {
+    .fields .names {
+      flex-basis: 40%;
+    }
+    .fields > div:nth-last-child(-n + 2) {
+      flex-basis: 40%;
+    }
+  }
   @media (max-width: 1120px) {
     .matrix {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -828,15 +951,20 @@ export const Container = styled.div`
     .tabs button {
       font-size: 13px;
     }
-    .steps {
-      display: none;
-    }
+
     .padded,
     .identity,
     .rule,
     .inset,
     .hint {
       padding: 16px;
+    }
+    .rule {
+      padding-top: 0;
+    }
+    .rule > .bar:first-child {
+      margin: 0 -16px;
+      padding: 12px 16px;
     }
     .fields .names {
       flex-basis: 100%;
@@ -877,6 +1005,7 @@ export const Container = styled.div`
       padding: 6px 10px;
     }
     .footer {
+      padding: 12px;
       position: static;
     }
     .compact .card-content {

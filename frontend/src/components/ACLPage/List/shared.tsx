@@ -3,12 +3,13 @@ import type { KafkaAcl } from 'generated-sources';
 import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import { acl } from 'lib/parameterHelp/acl';
 import { operations } from 'components/ACLPage/lib/operations';
-import { blank } from 'components/ACLPage/lib/bindings';
+import type { Template } from 'components/ACLPage/lib/templates';
 
 const paths = {
   shield: 'M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6z M8 12l3 3 5-6',
   refresh: 'M20 10a8 8 0 1 0-1 7 M20 4v6h-6',
   add: 'M12 5v14M5 12h14',
+  close: 'm6 6 12 12M18 6 6 18',
   users:
     'M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8M16 4a3.5 3.5 0 0 1 0 7m2 3c3 1 4 3 4 6',
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -49,44 +50,6 @@ export function Icon({
     </svg>
   );
 }
-export const templates = [
-  {
-    id: 'consume',
-    name: '消费 Topic',
-    note: '读取消息并提交消费组进度',
-    rows: [blank('TOPIC', ['READ']), blank('GROUP', ['READ'])],
-  },
-  {
-    id: 'produce',
-    name: '生产 Topic',
-    note: '写入已有 Topic，不含创建',
-    rows: [blank('TOPIC', ['WRITE'])],
-  },
-  {
-    id: 'rw',
-    name: '读写 Topic',
-    note: '读写消息，消费组另行授权',
-    rows: [blank('TOPIC', ['READ', 'WRITE'])],
-  },
-  {
-    id: 'meta',
-    name: '查看元数据',
-    note: '查看 Topic 信息，不读取消息内容',
-    rows: [blank('TOPIC', ['DESCRIBE'])],
-  },
-  {
-    id: 'stream',
-    name: 'Kafka Streams（高级）',
-    note: '为输入和输出 Topic 授权，应用前缀将获得两条全部权限',
-    rows: [
-      blank('TOPIC', ['READ']),
-      blank('TOPIC', ['WRITE']),
-      blank('GROUP', ['ALL'], 'PREFIXED'),
-      blank('TOPIC', ['ALL'], 'PREFIXED'),
-    ],
-  },
-] as const;
-export type Template = (typeof templates)[number];
 export const label = (param: string) =>
   Object.hasOwn(acl, param) ? acl[param][0] : param;
 export const resources = Object.keys(operations);
@@ -153,43 +116,91 @@ export function Pager({
   );
 }
 export function TemplateCards({
+  templates,
   start,
+  edit,
+  remove,
   compact = false,
 }: {
+  templates: Template[];
   start?: (t: Template) => void;
+  edit?: (t: Template) => void;
+  remove?: (t: Template) => void;
   compact?: boolean;
 }) {
   return (
     <div className={compact ? 'cards compact' : 'cards'}>
-      {templates.slice(0, compact ? 3 : templates.length).map((t) => (
-        <button
-          type="button"
-          key={t.id}
-          className="card"
-          disabled={!start}
-          onClick={() => start?.(t)}
-        >
-          <span className={`symbol ${t.id}`}>
-            <Icon name={t.id} size={20} />
-          </span>
-          <span className="card-content">
-            <strong>{t.name}</strong>
-            <span className="sub">{t.note}</span>
-            {!compact && (
-              <span className="chips">
-                {t.rows.map((row) => (
-                  <span className="pill" key={row.type + row.ops.join()}>
-                    {label(row.type)}
-                    {row.pattern === 'PREFIXED' ? ' 前缀' : ''} ·{' '}
-                    {row.ops.map(label).join('、')}
-                  </span>
-                ))}
+      {templates.slice(0, compact ? 3 : templates.length).map((t) => {
+        const icon = Object.hasOwn(paths, t.id)
+          ? (t.id as keyof typeof paths)
+          : 'grid';
+        return (
+          <div key={t.id} className="template-card">
+            <button
+              type="button"
+              className="card"
+              disabled={!start}
+              onClick={() => start?.(t)}
+            >
+              <span className={`symbol ${icon}`}>
+                <Icon name={icon} size={20} />
               </span>
+              <span className="card-content">
+                <strong>{t.name}</strong>
+                <span className="sub">
+                  {t.note || `${t.rows.length} 组资源`}
+                </span>
+                {!compact && (
+                  <span className="chips">
+                    {t.rows.map((row) => (
+                      <span
+                        className={row.effect === 'DENY' ? 'pill DENY' : 'pill'}
+                        key={JSON.stringify(row)}
+                      >
+                        {label(row.type)}
+                        {row.pattern === 'PREFIXED' ? ' 前缀' : ''}
+                        {row.names && ` · ${row.names.split('\n').join('、')}`}
+                        {row.host && ` · ${row.host}`} · {label(row.effect)}{' '}
+                        {row.ops.map(label).join('、')}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </span>
+              {start && <Icon name="next" />}
+            </button>
+            {edit && remove && (
+              <div className="row template-actions">
+                <button
+                  className="link"
+                  type="button"
+                  aria-label={`编辑模板 ${t.name}`}
+                  onClick={() => edit(t)}
+                >
+                  <Icon name="edit" size={14} />
+                  编辑
+                </button>
+                <button
+                  className="link bad"
+                  type="button"
+                  aria-label={`删除模板 ${t.name}`}
+                  onClick={() => remove(t)}
+                >
+                  删除
+                </button>
+                <button
+                  className="btn small"
+                  type="button"
+                  aria-label={`使用模板 ${t.name}`}
+                  onClick={() => start?.(t)}
+                >
+                  使用模板
+                </button>
+              </div>
             )}
-          </span>
-          {start && <Icon name="next" />}
-        </button>
-      ))}
+          </div>
+        );
+      })}
     </div>
   );
 }

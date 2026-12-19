@@ -10,6 +10,7 @@ import {
 } from 'components/ACLPage/lib/bindings';
 import { operations } from 'components/ACLPage/lib/operations';
 
+import RecordInput from './RecordInput';
 import { Help, Pager, resources, label, Icon } from './shared';
 
 function Picker({
@@ -123,7 +124,7 @@ function RuleEditor({
       });
   };
   return (
-    <section className="panel rule">
+    <section className="panel rule" data-effect={row.effect}>
       <div className="bar">
         <button
           type="button"
@@ -132,9 +133,10 @@ function RuleEditor({
           onClick={() => setCollapsed(!collapsed)}
         >
           <Icon name="next" size={16} />
-          <strong>资源 {index + 1}</strong>
+          <span className="rule-index">{index + 1}</span>
+          <strong>{label(row.type)}</strong>
           <span className="sub">
-            {label(row.type)} · {lines(row.names).length} 个
+            {lines(row.names).length} 个
             {row.pattern === 'PREFIXED' ? '前缀' : '名称'} · {label(row.effect)}{' '}
             {row.ops.length} 项
           </span>
@@ -152,13 +154,13 @@ function RuleEditor({
             className="link bad"
             onClick={() => remove(row.id)}
           >
-            移除此行
+            移除资源行
           </button>
         </div>
       </div>
       {clearing && (
         <p className="notice warning">
-          已清空操作，预览时将撤销此行原有权限。重复保留的规则不会删除。
+          已清空操作，保存后将撤销此行权限。其他行保留的规则不受影响。
         </p>
       )}
       {!collapsed && (
@@ -225,13 +227,12 @@ function RuleEditor({
                     </button>
                   )}
               </div>
-              <textarea
-                rows={Math.min(lines(row.names).length || 1, 5)}
-                aria-label="资源名"
+              <RecordInput
+                key={row.type + row.pattern}
+                label={row.pattern === 'PREFIXED' ? '资源前缀' : '资源名'}
                 value={row.names}
                 disabled={cluster || row.pattern === 'WILDCARD'}
-                onChange={(e) => change({ names: e.target.value })}
-                placeholder="多个名称请分行填写"
+                onChange={(names) => change({ names })}
               />
             </div>
             <div>

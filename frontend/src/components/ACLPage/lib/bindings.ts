@@ -130,7 +130,7 @@ export function expand(
   limit = Infinity
 ) {
   if (!principals.length || !principals.every(validPrincipal))
-    throw Error('请逐行填写有效的主体，类型和名称都不能为空。');
+    throw Error('请填写有效的授权主体，类型和名称都不能为空。');
   if (principals.includes('User:*') && principals.length > 1)
     throw Error('通配主体 User:* 需要单独授权。');
   const result = new Map<string, KafkaAcl>();

@@ -1,9 +1,10 @@
+import { IncomingMessage } from 'http';
+
 import { defineConfig, loadEnv, UserConfigExport } from 'vite';
 import react from '@vitejs/plugin-react-swc';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import { ViteEjsPlugin } from 'vite-plugin-ejs';
 import checker from 'vite-plugin-checker';
-import { IncomingMessage } from 'http';
 
 export default defineConfig(({ mode }) => {
   process.env = { ...process.env, ...loadEnv(mode, process.cwd()) };
@@ -25,7 +26,10 @@ export default defineConfig(({ mode }) => {
     checker({
       overlay: { initialIsOpen: false },
       typescript: true,
-      eslint: { lintCommand: 'eslint --ext .tsx,.ts src/' },
+      eslint: {
+        lintCommand: 'eslint --ext .tsx,.ts src/',
+        useFlatConfig: true,
+      },
     }),
   ];
 
@@ -92,11 +96,8 @@ export default defineConfig(({ mode }) => {
         target: isProxy,
         changeOrigin: true,
         secure: false,
-        bypass: (req: IncomingMessage) => {
-          if (req.method === 'GET') {
-            return req.url;
-          }
-        },
+        bypass: (req: IncomingMessage) =>
+          req.method === 'GET' ? req.url : undefined,
       },
       '/logout': {
         target: isProxy,

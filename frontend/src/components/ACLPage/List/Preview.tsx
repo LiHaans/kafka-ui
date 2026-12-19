@@ -12,7 +12,6 @@ import { Effect, Help, label, Resource, Pager } from './shared';
 
 type Props = {
   plan: Plan;
-  clusterName: string;
   busy: boolean;
   result?: Outcome[];
   error: string;
@@ -24,7 +23,6 @@ type Props = {
 
 export default function Preview({
   plan,
-  clusterName,
   busy,
   result,
   error,
@@ -33,7 +31,6 @@ export default function Preview({
   finish,
   canEdit,
 }: Props) {
-  const [confirmation, setConfirmation] = useState('');
   const [filter, setFilter] = useState('');
   const [page, setPage] = useState(0);
   const highRisk = dangerous(plan);
@@ -78,12 +75,13 @@ export default function Preview({
   const rows = records.filter(
     (r) => !filter || r.action === filter || (filter === '重叠' && r.conflict)
   );
+  const heading = busy ? '正在提交' : '变更预览';
   const verified = result?.filter((o) => o.status === '已核对').length;
   return (
     <>
       <section className="panel preview">
         <div className="bar padded">
-          <h2>{result ? '提交结果' : '变更预览'}</h2>
+          <h2>{result ? '提交结果' : heading}</h2>
           <div className="row">
             <span className="good">新增 {add.length}</span>
             <span className="bad">删除 {remove.length}</span>
@@ -215,17 +213,7 @@ export default function Preview({
       </section>
       {highRisk && !result && (
         <div className="notice warning">
-          <label>
-            此变更可能影响管理连接或扩大访问范围。请输入集群名{' '}
-            <strong>{clusterName}</strong> 确认。
-            <input
-              aria-label="确认集群名"
-              value={confirmation}
-              disabled={busy}
-              autoComplete="off"
-              onChange={(e) => setConfirmation(e.target.value)}
-            />
-          </label>
+          此变更可能影响管理连接或扩大访问范围。
         </div>
       )}
       {error && (
@@ -255,24 +243,20 @@ export default function Preview({
             </button>
             {(filter || rows.length > 12) && (
               <span className="sub">
-                当前仅显示部分规则，确认将提交全部变更。
+                当前仅显示部分规则，提交将应用全部变更。
               </span>
             )}
             <button
               type="button"
               className={`btn ${remove.length ? 'destructive' : 'primary'}`}
               disabled={
-                !canEdit ||
-                busy ||
-                !!error ||
-                (!add.length && !remove.length) ||
-                (highRisk && confirmation !== clusterName)
+                !canEdit || busy || !!error || (!add.length && !remove.length)
               }
               onClick={submit}
             >
               {busy
                 ? '正在提交并核对…'
-                : `确认新增 ${add.length} 条，删除 ${remove.length} 条`}
+                : `提交变更（新增 ${add.length}，删除 ${remove.length}）`}
             </button>
           </>
         )}

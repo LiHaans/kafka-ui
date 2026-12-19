@@ -23,7 +23,8 @@ describe('NavBar', () => {
 
   it('correctly renders header', () => {
     const header = screen.getByLabelText('页眉');
-    expect(header).toBeInTheDocument();
+    expect(within(header).getAllByRole('link')).toHaveLength(1);
+    expect(within(header).getByRole('link')).toHaveAttribute('href', '/');
     expect(within(header).getByText('kafbat UI')).toBeInTheDocument();
     expect(within(header).getByText('UserInfo')).toBeInTheDocument();
   });

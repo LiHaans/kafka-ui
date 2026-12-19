@@ -5,7 +5,12 @@ import { topicKeys } from 'lib/hooks/api/topics';
 import { useConfirm } from 'lib/hooks/useConfirm';
 import { aclKey, checkEditCapability } from 'lib/hooks/api/acl';
 import { apply, Outcome } from 'components/ACLPage/lib/apply';
-import { diff, Plan, MAX_CHANGES } from 'components/ACLPage/lib/changes';
+import {
+  dangerous,
+  diff,
+  Plan,
+  MAX_CHANGES,
+} from 'components/ACLPage/lib/changes';
 import {
   blank,
   expand,
@@ -13,9 +18,11 @@ import {
   restore,
   Row,
 } from 'components/ACLPage/lib/bindings';
+import type { Template } from 'components/ACLPage/lib/templates';
 
-import { Help, Icon, Template, templates } from './shared';
-import RuleEditor from './RuleEditor';
+import { Help, Icon } from './shared';
+import { useRuleRows, Rules } from './Rules';
+import RecordInput from './RecordInput';
 import Preview from './Preview';
 
 export type Draft = {
@@ -27,6 +34,7 @@ export type Draft = {
 };
 type Props = {
   initial: Draft;
+  templates: Template[];
   clusterName: string;
   version?: string;
   canEdit: boolean;
@@ -57,6 +65,7 @@ function calculate(
 
 export default function Editor({
   initial,
+  templates,
   clusterName,
   version,
   canEdit,
@@ -64,45 +73,14 @@ export default function Editor({
 }: Props) {
   const client = useQueryClient();
   const confirm = useConfirm();
-  const dirty = useRef(false);
   const editing = initial.scope.length > 0;
   const [principal, setPrincipal] = useState(initial.principal);
   const [template, setTemplate] = useState(initial.template);
   const [original] = useState(() => restore(initial.scope));
-  const [rows, setRows] = useState(() => {
-    return (initial.template?.rows ?? (editing ? original : [blank()])).map(
-      (row, id) => ({
-        ...row,
-        id,
-      })
-    );
-  });
-  const nextId = useRef(rows.length);
-  const allocateId = React.useCallback(() => {
-    const id = nextId.current;
-    nextId.current += 1;
-    return id;
-  }, []);
-  const updateRow = React.useCallback((id: number, patch: Partial<Row>) => {
-    dirty.current = true;
-    setRows((old) => old.map((r) => (r.id === id ? { ...r, ...patch } : r)));
-  }, []);
-  const removeRow = React.useCallback((id: number) => {
-    dirty.current = true;
-    setRows((old) => old.filter((r) => r.id !== id));
-  }, []);
-  const duplicateRow = React.useCallback(
-    (id: number) => {
-      dirty.current = true;
-      const newId = allocateId();
-      setRows((old) =>
-        old.flatMap((row) =>
-          row.id === id ? [row, { ...row, id: newId, host: '' }] : [row]
-        )
-      );
-    },
-    [allocateId]
+  const rules = useRuleRows(
+    initial.template?.rows ?? (editing ? original : [blank()])
   );
+  const { rows, dirty } = rules;
   const [preview, setPreview] = useState(initial.revoke);
   const [result, setResult] = useState<Outcome[]>();
   const [busy, setBusy] = useState(false);
@@ -159,6 +137,8 @@ export default function Editor({
     if (lock.current || !mounted.current) return;
     lock.current = true;
     setBusy(true);
+    setPreview(true);
+    setError('');
     try {
       await checkEditCapability(clusterName);
       const outcomes = await apply(
@@ -201,15 +181,7 @@ export default function Editor({
           <span className="pill">{clusterName}</span>
           {template && <span className="sub">模板 · {template.name}</span>}
         </div>
-        <div className="row steps">
-          <strong className={!preview ? 'accent' : ''}>1 配置权限</strong>
-          <Icon name="next" />
-          <strong className={preview && !result ? 'accent' : ''}>
-            2 核对变更
-          </strong>
-          <Icon name="next" />
-          <strong className={result ? 'accent' : ''}>3 提交结果</strong>
-        </div>
+        {!preview && <span className="sub">每批最多 {MAX_CHANGES} 条变更</span>}
       </div>
       {!canEdit && (
         <p role="alert" className="notice warning">
@@ -220,7 +192,6 @@ export default function Editor({
         <Preview
           key={result ? 'result' : 'plan'}
           plan={plan}
-          clusterName={clusterName}
           error={error}
           busy={busy}
           result={result}
@@ -247,21 +218,17 @@ export default function Editor({
                 <h2>{principal}</h2>
               ) : (
                 <>
-                  <textarea
-                    aria-label="授权主体"
-                    rows={Math.max(
-                      1,
-                      Math.min(principalsFrom(principal).length, 4)
-                    )}
-                    placeholder="输入用户名或完整主体，例如 User:alice"
+                  <RecordInput
+                    label="授权主体"
+                    principal
                     value={principal}
-                    onChange={(e) => {
+                    onChange={(value) => {
                       dirty.current = true;
-                      setPrincipal(e.target.value);
+                      setPrincipal(value);
                     }}
                   />
                   <p className="sub">
-                    每行一个，自动补齐 User: 前缀。授权不会创建 Kafka 账号。
+                    自动补齐 User: 前缀。可粘贴多行，点击标签编辑。
                   </p>
                 </>
               )}
@@ -277,12 +244,8 @@ export default function Editor({
                       (t) => t.id === e.target.value
                     );
                     const replace = () => {
-                      dirty.current = true;
                       setTemplate(selected);
-                      const values = selected?.rows ?? [blank()];
-                      setRows(
-                        values.map((row) => ({ ...row, id: allocateId() }))
-                      );
+                      rules.replace(selected?.rows ?? [blank()]);
                     };
                     if (
                       rows.some(
@@ -311,52 +274,37 @@ export default function Editor({
                   ))}
                 </select>
                 <p className="sub">
-                  {template?.note ?? '切换模板将替换下方资源草稿。'}
+                  {template?.note || '切换模板将替换下方资源草稿。'}
                 </p>
               </div>
             )}
           </section>
           {principalsFrom(principal).includes('User:*') && (
             <div className="notice warning">
-              通配主体将匹配所有用户，提交前须再次确认集群名。
+              通配主体 User:* 将匹配所有用户。
             </div>
           )}
-          {rows.map((row, i) => (
-            <RuleEditor
-              key={row.id}
-              row={row}
-              clearing={!!cleared(row)}
-              index={i}
-              version={version}
-              clusterName={clusterName}
-              change={updateRow}
-              remove={removeRow}
-              duplicate={duplicateRow}
-            />
-          ))}
+          <Rules
+            rules={rules}
+            clusterName={clusterName}
+            version={version}
+            cleared={cleared}
+          />
           {editing && !rows.length && (
             <p className="notice warning">
-              将撤销本次编辑范围内的全部显式规则，请核对预览。
+              保存后将撤销本次编辑范围内的全部显式规则。
             </p>
           )}
-          <div>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => {
-                dirty.current = true;
-                setRows([...rows, { ...blank(), id: allocateId() }]);
-              }}
-            >
-              <Icon name="add" />
-              添加资源
-            </button>
-          </div>
+          {plan && dangerous(plan) && (
+            <div className="notice warning">
+              本次变更涉及大范围授权或敏感撤销，可能影响集群访问。可在预览中查看明细。
+            </div>
+          )}
           <div className="bar footer">
             {plan ? (
-              <div className="row" aria-live="polite">
-                <span className="good">新增 {plan.add.length}</span>
-                <span className="bad">删除 {plan.remove.length}</span>
+              <div className="row totals" aria-live="polite">
+                <span className="badge ALLOW">新增 {plan.add.length}</span>
+                <span className="badge DENY">删除 {plan.remove.length}</span>
                 <span className="sub">保留 {plan.skip.length}</span>
                 {!count && '无需变更'}
               </div>
@@ -376,15 +324,30 @@ export default function Editor({
               </button>
               <button
                 type="button"
-                className="btn primary"
-                disabled={!canEdit || (!!plan && !count)}
+                className="btn"
+                disabled={!canEdit || busy || (!!plan && !count)}
                 onClick={() => {
                   setValidate(true);
                   if (plan) setPreview(true);
                 }}
               >
                 预览变更
-                <Icon name="next" />
+              </button>
+              <button
+                type="button"
+                className={
+                  plan?.remove.length && !plan.add.length
+                    ? 'btn destructive'
+                    : 'btn primary'
+                }
+                disabled={!canEdit || busy || (!!plan && !count)}
+                onClick={() => {
+                  setValidate(true);
+                  if (plan && count) submit(plan);
+                }}
+              >
+                <Icon name="check" />
+                {editing ? '保存更改' : '提交授权'}
               </button>
             </div>
           </div>

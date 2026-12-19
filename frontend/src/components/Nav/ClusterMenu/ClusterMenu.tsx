@@ -24,6 +24,7 @@ interface ClusterMenuProps {
   status: Cluster['status'];
   features: Cluster['features'];
   opened?: boolean;
+  onNavigate?: () => void;
 }
 
 const ClusterMenu: FC<ClusterMenuProps> = ({
@@ -31,6 +32,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
   status,
   features,
   opened = false,
+  onNavigate,
 }) => {
   const hasFeatureConfigured = (key: ClusterFeaturesEnum) =>
     features?.includes(key);
@@ -55,6 +57,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
     if (!isOpen) {
       setIsOpen(true);
     }
+    onNavigate?.();
     navigate(clusterBrokersPath(name));
   };
 
@@ -76,22 +79,26 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
       {isOpen && (
         <S.List>
           <MenuItem
+            onNavigate={onNavigate}
             isActive={getIsMenuItemActive(clusterBrokersPath(name))}
             to={clusterBrokersPath(name)}
             title="Broker 列表"
           />
           <MenuItem
+            onNavigate={onNavigate}
             isActive={getIsMenuItemActive(clusterTopicsPath(name))}
             to={clusterTopicsPath(name)}
             title="Topic 列表"
           />
           <MenuItem
+            onNavigate={onNavigate}
             isActive={getIsMenuItemActive(clusterConsumerGroupsPath(name))}
             to={clusterConsumerGroupsPath(name)}
             title="消费组"
           />
           {hasFeatureConfigured(ClusterFeaturesEnum.SCHEMA_REGISTRY) && (
             <MenuItem
+              onNavigate={onNavigate}
               isActive={getIsMenuItemActive(clusterSchemasPath(name))}
               to={clusterSchemasPath(name)}
               title="Schema Registry"
@@ -99,6 +106,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
           )}
           {hasFeatureConfigured(ClusterFeaturesEnum.KAFKA_CONNECT) && (
             <MenuItem
+              onNavigate={onNavigate}
               isActive={
                 getIsMenuItemActive(kafkaConnectPath(name)) ||
                 getIsMenuItemActive(clusterConnectorsPath(name)) ||
@@ -110,6 +118,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
           )}
           {hasFeatureConfigured(ClusterFeaturesEnum.KSQL_DB) && (
             <MenuItem
+              onNavigate={onNavigate}
               isActive={getIsMenuItemActive(clusterKsqlDbPath(name))}
               to={clusterKsqlDbPath(name)}
               title="KSQL DB"
@@ -118,6 +127,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
           {(hasFeatureConfigured(ClusterFeaturesEnum.KAFKA_ACL_VIEW) ||
             hasFeatureConfigured(ClusterFeaturesEnum.KAFKA_ACL_EDIT)) && (
             <MenuItem
+              onNavigate={onNavigate}
               isActive={getIsMenuItemActive(clusterACLPath(name))}
               to={clusterACLPath(name)}
               title="ACL 授权"

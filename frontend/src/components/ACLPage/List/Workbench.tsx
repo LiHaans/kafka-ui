@@ -1,8 +1,11 @@
 import React, { useMemo, useState } from 'react';
+import { useConfirm } from 'lib/hooks/useConfirm';
+import { Template, useTemplates } from 'components/ACLPage/lib/templates';
 import { MAX_CHANGES } from 'components/ACLPage/lib/changes';
 import { useSearchParams } from 'react-router-dom';
 import type { KafkaAcl } from 'generated-sources';
 import {
+  blank,
   indexBy,
   key,
   rowKey,
@@ -16,12 +19,12 @@ import {
   Effect,
   Help,
   TemplateCards,
-  Template,
   Pager,
   resources,
   label,
 } from './shared';
 import Editor, { Draft } from './Editor';
+import TemplateEditor from './TemplateEditor';
 
 type Props = {
   clusterName: string;
@@ -236,6 +239,14 @@ export default function Workbench({
   const [page, setPage] = useState(0);
   const [checked, setChecked] = useState<string[]>([]);
   const [draft, setDraft] = useState<Draft>();
+  const { templates, persist, storageError } = useTemplates(clusterName);
+  const [templateDraft, setTemplateDraft] = useState<Template>();
+  const confirmDelete = useConfirm(true);
+  const removeTemplate = (item: Template) => {
+    confirmDelete(`删除模板「${item.name}」？已生效的 ACL 不受影响。`, () => {
+      persist(templates.filter((t) => t.id !== item.id));
+    });
+  };
   const groups = useMemo(
     () =>
       [...indexBy(acls, (a) => a.principal).entries()].sort(([a], [b]) =>
@@ -243,6 +254,11 @@ export default function Workbench({
       ),
     [acls]
   );
+  const counts = {
+    users: groups.length,
+    grid: templates.length,
+    list: acls.length,
+  };
   const search = query.trim().toLowerCase();
   const principals = useMemo(
     () =>
@@ -346,11 +362,26 @@ export default function Workbench({
     </div>
   );
 
+  if (templateDraft)
+    return (
+      <TemplateEditor
+        initial={templateDraft}
+        clusterName={clusterName}
+        templates={templates}
+        version={version}
+        canEdit={canEdit}
+        save={persist}
+        storageError={storageError}
+        close={() => setTemplateDraft(undefined)}
+      />
+    );
+
   if (draft)
     return (
       <Editor
         clusterName={clusterName}
         initial={draft}
+        templates={templates}
         canEdit={canEdit}
         version={version}
         close={(principal) => {
@@ -415,19 +446,49 @@ export default function Workbench({
           >
             <Icon name={id} />
             {title}
-            {id !== 'grid' && (
-              <span>{id === 'users' ? groups.length : acls.length}</span>
-            )}
+            <span>{counts[id]}</span>
           </button>
         ))}
       </nav>
       {tab === 'grid' && (
         <>
-          <h2>选择授权模板</h2>
-          <p className="sub intro">
-            模板只预填操作。填写主体、资源和来源后，可逐项调整并预览。
-          </p>
-          <TemplateCards start={canEdit ? (t) => begin('', t) : undefined} />
+          <div className="bar intro">
+            <div>
+              <h2>授权模板</h2>
+              <p className="sub">
+                模板保存在当前浏览器，按账号和集群区分。使用后仍可调整资源和权限。
+              </p>
+            </div>
+            {canEdit && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() =>
+                  setTemplateDraft({
+                    id: '',
+                    name: '',
+                    note: '',
+                    rows: [blank()],
+                  })
+                }
+              >
+                <Icon name="add" />
+                新增模板
+              </button>
+            )}
+          </div>
+          {storageError && (
+            <p role="alert" className="notice warning">
+              {storageError}
+            </p>
+          )}
+          {!templates.length && <p className="panel empty">暂无授权模板</p>}
+          <TemplateCards
+            templates={templates}
+            start={canEdit ? (t) => begin('', t) : undefined}
+            edit={canEdit ? setTemplateDraft : undefined}
+            remove={canEdit ? removeTemplate : undefined}
+          />
         </>
       )}
       {showBinding && !acls.some((a) => key(a) === params.get('binding')) && (
@@ -569,7 +630,7 @@ export default function Workbench({
                 edit={canEdit ? begin : undefined}
                 version={version}
               />
-              {canEdit && validPrincipal(active[0]) && (
+              {canEdit && templates.length > 0 && validPrincipal(active[0]) && (
                 <div>
                   <div className="bar quick">
                     <h3>
@@ -585,7 +646,11 @@ export default function Workbench({
                       <Icon name="next" size={14} />
                     </button>
                   </div>
-                  <TemplateCards compact start={(t) => begin(active[0], t)} />
+                  <TemplateCards
+                    templates={templates}
+                    compact
+                    start={(t) => begin(active[0], t)}
+                  />
                 </div>
               )}
             </div>
