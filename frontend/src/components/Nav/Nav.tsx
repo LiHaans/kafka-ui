@@ -11,9 +11,9 @@ const Nav: FC = () => {
   const clusterName = useCurrentClusterName();
 
   return (
-    <aside aria-label="Sidebar Menu">
+    <aside aria-label="侧边菜单">
       <S.List>
-        <MenuItem variant="primary" to="/" title="Dashboard" />
+        <MenuItem variant="primary" to="/" title="集群概览" />
       </S.List>
       {clusters.isSuccess &&
         clusters.data.map((cluster) => (

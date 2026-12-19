@@ -9,18 +9,18 @@ const PartitionTable: React.FC<{ data: TopicAnalysisStats[] }> = ({ data }) => {
   const columns = React.useMemo<ColumnDef<TopicAnalysisStats>[]>(
     () => [
       {
-        header: 'Partition ID',
+        header: '分区 ID',
         accessorKey: 'partition',
       },
       {
-        header: 'Total Messages',
+        header: '消息总数',
         accessorKey: 'totalMsgs',
       },
       {
-        header: 'Min Offset',
+        header: '最小 Offset',
         accessorKey: 'minOffset',
       },
-      { header: 'Max Offset', accessorKey: 'maxOffset' },
+      { header: '最大 Offset', accessorKey: 'maxOffset' },
     ],
     []
   );

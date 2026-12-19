@@ -53,9 +53,13 @@ export const getConsumerGroupTopicsTableColumns = () => {
       size: 800,
     }),
     columnHelper.accessor('consumerLag', {
-      header: 'Consumer lag',
+      header: '消费 Lag',
       cell: Cell.ConsumerLag,
-      meta: { csvFn: (row) => String(row.consumerLag) },
+      meta: {
+        csv: 'Consumer lag',
+        help: 'consumerLag',
+        csvFn: (row) => String(row.consumerLag),
+      },
       size: 350,
     }),
     columnHelper.accessor('topicName', {

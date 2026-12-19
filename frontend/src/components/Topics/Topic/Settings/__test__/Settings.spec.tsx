@@ -14,9 +14,9 @@ jest.mock('lib/hooks/api/topics', () => ({
 }));
 
 const getName = () => screen.getByText('compression.type');
-const getValue = () => screen.getByText('producer');
+const getValue = () => screen.getAllByText('producer')[0];
 
-describe('Settings', () => {
+describe('设置', () => {
   const renderComponent = () => {
     const path = clusterTopicSettingsPath(clusterName, topicName);
     return render(
@@ -34,10 +34,10 @@ describe('Settings', () => {
     renderComponent();
   });
 
-  it('renders without CustomValue', () => {
+  it('highlights explicit overrides even when equal to the default', () => {
     expect(getName()).toBeInTheDocument();
-    expect(getName()).toHaveStyle('font-weight: 400');
+    expect(getName()).toHaveStyle('font-weight: 500');
     expect(getValue()).toBeInTheDocument();
-    expect(getValue()).toHaveStyle('font-weight: 400');
+    expect(getValue()).toHaveStyle('font-weight: 500');
   });
 });

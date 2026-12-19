@@ -1,3 +1,4 @@
+import { resolve } from 'lib/parameterHelp/resolve';
 import React from 'react';
 import Search from 'components/common/Search/Search';
 import { ControlPanelWrapper } from 'components/common/ControlPanel/ControlPanel.styled';
@@ -12,7 +13,7 @@ import { clusterConsumerGroupDetailsPath, ClusterNameRoute } from 'lib/paths';
 import { ColumnDef } from '@tanstack/react-table';
 import Table, { LinkCell, TagCell } from 'components/common/NewTable';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { CONSUMER_GROUP_STATE_TOOLTIPS, PER_PAGE } from 'lib/constants';
+import { PER_PAGE } from 'lib/constants';
 import { useConsumerGroups } from 'lib/hooks/api/consumers';
 import Tooltip from 'components/common/Tooltip/Tooltip';
 import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
@@ -62,7 +63,7 @@ const List = () => {
   const columns: ColumnDef<ConsumerGroup>[] = [
     {
       id: ConsumerGroupOrdering.NAME,
-      header: 'Group ID',
+      header: '消费组 ID',
       accessorKey: 'groupId',
       // eslint-disable-next-line react/no-unstable-nested-components
       cell: ({ getValue }) => (
@@ -73,25 +74,25 @@ const List = () => {
         />
       ),
       size: 600,
-      meta: {
-        csvFn: (row) => row.groupId,
-      },
+      meta: { help: 'groupId', csvFn: (row) => row.groupId },
     },
     {
       id: ConsumerGroupOrdering.MEMBERS,
-      header: 'Num Of Members',
+      header: '成员数',
       accessorKey: 'members',
       size: 140,
+      meta: { help: 'members' },
     },
     {
       id: ConsumerGroupOrdering.TOPIC_NUM,
-      header: 'Num Of Topics',
+      header: 'Topic 数量',
       accessorKey: 'topics',
       size: 140,
+      meta: { help: 'assignment' },
     },
     {
       id: ConsumerGroupOrdering.MESSAGES_BEHIND,
-      header: 'Consumer Lag',
+      header: '消费 Lag',
       accessorKey: 'consumerLag',
       // eslint-disable-next-line react/no-unstable-nested-components
       cell: ({ row }) => {
@@ -102,19 +103,21 @@ const List = () => {
         return <LagTrendComponent lag={lag} trend={trend} />;
       },
       size: 124,
+      meta: { help: 'consumerLag' },
     },
     {
-      header: 'Coordinator',
+      header: '协调器',
       accessorKey: 'coordinator.id',
       enableSorting: false,
       size: 104,
       meta: {
+        help: 'coordinator',
         csvFn: (row) => String(row.coordinator?.id) || '-',
       },
     },
     {
       id: ConsumerGroupOrdering.STATE,
-      header: 'State',
+      header: '状态',
       accessorKey: 'state',
       // eslint-disable-next-line react/no-unstable-nested-components
       cell: (args) => {
@@ -122,7 +125,7 @@ const List = () => {
         return (
           <Tooltip
             value={<TagCell {...args} />}
-            content={CONSUMER_GROUP_STATE_TOOLTIPS[value]}
+            content={resolve({ domain: 'group', param: value })}
             placement="bottom-end"
           />
         );
@@ -130,6 +133,7 @@ const List = () => {
       size: 124,
       filterFn: 'noop',
       meta: {
+        help: 'state',
         filterKey: ConsumerGroupOrdering.STATE,
         filterVariant: 'multi-select',
         filterValues: Object.keys(ConsumerGroupState).filter(
@@ -149,7 +153,7 @@ const List = () => {
 
   return (
     <>
-      <ResourcePageHeading text="Consumers">
+      <ResourcePageHeading text="消费组（Consumer Group）">
         <DownloadCsvButton
           filePrefix={`consumers-${clusterName}`}
           fetchCsv={fetchCsv}
@@ -158,7 +162,7 @@ const List = () => {
       <ControlPanelWrapper hasInput>
         <Search
           key={clusterName}
-          placeholder="Search by Consumer Group ID"
+          placeholder="按消费组 ID 搜索"
           extraActions={<Fts resourceName="consumer_groups" />}
         />
         <RefreshRateSelect storageKey="consumer-groups-refresh-rate" />
@@ -180,7 +184,7 @@ const List = () => {
           pageCount={consumerGroups.data?.pageCount || 0}
           filterPersister={filterPersister}
           data={consumerGroups.data?.consumerGroups || []}
-          emptyMessage="No active consumer groups found"
+          emptyMessage="暂无活跃消费组"
           serverSideProcessing
           enableSorting
           onRowClick={({ original }) =>

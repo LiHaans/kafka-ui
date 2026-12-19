@@ -12,5 +12,5 @@ export interface ActionComponentProps {
 }
 
 export function getDefaultActionMessage() {
-  return "You don't have a required permission to perform this action";
+  return '没有执行此操作的权限';
 }

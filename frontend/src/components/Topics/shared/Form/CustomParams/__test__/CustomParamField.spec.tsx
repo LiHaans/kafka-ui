@@ -22,7 +22,6 @@ const selectOption = async (listbox: HTMLElement, option: string) => {
 
 describe('CustomParamsField', () => {
   const remove = jest.fn();
-  const setExistingFields = jest.fn();
 
   const setupComponent = (props: Props) => {
     const Wrapper: React.FC<PropsWithChildren<unknown>> = ({ children }) => {
@@ -39,13 +38,13 @@ describe('CustomParamsField', () => {
 
   afterEach(() => {
     remove.mockClear();
-    setExistingFields.mockClear();
   });
 
   const getCustomParamInput = () => screen.getByRole('listitem');
   const getCustomParamsList = () => screen.getByRole('listbox');
   const getValueInput = () => screen.getByRole('textbox');
-  const getRemoveButton = () => screen.getByRole('button');
+  const getRemoveButton = () =>
+    screen.getByRole('button', { name: /删除自定义参数/ });
 
   const topicCustomParam1 = Object.keys(TOPIC_CUSTOM_PARAMS)[0];
 
@@ -56,7 +55,6 @@ describe('CustomParamsField', () => {
       index,
       remove,
       existingFields,
-      setExistingFields,
     });
     expect(getCustomParamInput()).toBeInTheDocument();
     expect(getValueInput()).toBeInTheDocument();
@@ -73,7 +71,6 @@ describe('CustomParamsField', () => {
         index,
         remove,
         existingFields,
-        setExistingFields,
       });
       await userEvent.click(getRemoveButton());
       expect(remove).toHaveBeenCalledTimes(1);
@@ -86,7 +83,6 @@ describe('CustomParamsField', () => {
         index,
         remove,
         existingFields,
-        setExistingFields,
       });
       await userEvent.type(getRemoveButton(), SPACE_KEY);
       // userEvent.type triggers remove two times as at first it clicks on element and then presses space
@@ -100,7 +96,6 @@ describe('CustomParamsField', () => {
         index,
         remove,
         existingFields,
-        setExistingFields,
       });
       await userEvent.click(getCustomParamInput());
       await selectOption(getCustomParamsList(), topicCustomParam1);
@@ -115,7 +110,6 @@ describe('CustomParamsField', () => {
         index,
         remove,
         existingFields,
-        setExistingFields,
       });
       await userEvent.click(getCustomParamInput());
       await selectOption(getCustomParamsList(), topicCustomParam1);
@@ -125,19 +119,19 @@ describe('CustomParamsField', () => {
       );
     });
 
-    it('selecting option updates triggers setExistingFields', async () => {
+    it('disables an option selected by a different row', async () => {
       setupComponent({
         field,
         isDisabled,
         index,
         remove,
-        existingFields,
-        setExistingFields,
+        existingFields: [topicCustomParam1],
       });
       await userEvent.click(getCustomParamInput());
-      await selectOption(getCustomParamsList(), topicCustomParam1);
-
-      expect(setExistingFields).toHaveBeenCalledTimes(1);
+      expect(screen.getByText(topicCustomParam1)).toHaveAttribute(
+        'aria-disabled',
+        'true'
+      );
     });
   });
 });

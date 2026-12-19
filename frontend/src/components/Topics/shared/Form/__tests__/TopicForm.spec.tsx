@@ -35,36 +35,30 @@ describe('TopicForm', () => {
       renderComponent();
     });
 
-    expectByRoleAndNameToBeInDocument('textbox', 'Topic Name *');
+    expectByRoleAndNameToBeInDocument('textbox', 'Topic 名称 *');
 
-    expectByRoleAndNameToBeInDocument('spinbutton', 'Number of Partitions *');
-    expectByRoleAndNameToBeInDocument('spinbutton', 'Replication Factor');
+    expectByRoleAndNameToBeInDocument('spinbutton', '分区数 *');
+    expectByRoleAndNameToBeInDocument('spinbutton', '副本因子');
 
-    expectByRoleAndNameToBeInDocument('spinbutton', 'Min In Sync Replicas');
-    expectByRoleAndNameToBeInDocument('listbox', 'Cleanup policy');
+    expectByRoleAndNameToBeInDocument('spinbutton', '最小同步副本数');
+    expectByRoleAndNameToBeInDocument('listbox', '清理策略');
 
-    expectByRoleAndNameToBeInDocument(
-      'spinbutton',
-      'Time to retain data (in ms)'
-    );
-    expectByRoleAndNameToBeInDocument('button', '1 hour');
-    expectByRoleAndNameToBeInDocument('button', '3 hours');
-    expectByRoleAndNameToBeInDocument('button', '6 hours');
-    expectByRoleAndNameToBeInDocument('button', '12 hours');
-    expectByRoleAndNameToBeInDocument('button', '1 day');
-    expectByRoleAndNameToBeInDocument('button', '2 days');
-    expectByRoleAndNameToBeInDocument('button', '7 days');
-    expectByRoleAndNameToBeInDocument('button', '4 weeks');
+    expectByRoleAndNameToBeInDocument('spinbutton', '数据保留时长（毫秒）');
+    expectByRoleAndNameToBeInDocument('button', '1 小时');
+    expectByRoleAndNameToBeInDocument('button', '3 小时');
+    expectByRoleAndNameToBeInDocument('button', '6 小时');
+    expectByRoleAndNameToBeInDocument('button', '12 小时');
+    expectByRoleAndNameToBeInDocument('button', '1 天');
+    expectByRoleAndNameToBeInDocument('button', '2 天');
+    expectByRoleAndNameToBeInDocument('button', '7 天');
+    expectByRoleAndNameToBeInDocument('button', '4 周');
 
-    expectByRoleAndNameToBeInDocument('listbox', 'Max partition size in GB');
-    expectByRoleAndNameToBeInDocument(
-      'spinbutton',
-      'Maximum message size in bytes'
-    );
+    expectByRoleAndNameToBeInDocument('button', '通过自定义参数设置');
+    expectByRoleAndNameToBeInDocument('spinbutton', '最大记录批大小（字节）');
 
-    expectByRoleAndNameToBeInDocument('heading', 'Custom parameters');
+    expectByRoleAndNameToBeInDocument('heading', '自定义参数');
 
-    expectByRoleAndNameToBeInDocument('button', 'Create topic');
+    expectByRoleAndNameToBeInDocument('button', '创建 Topic');
   });
 
   it('submits', async () => {
@@ -76,10 +70,10 @@ describe('TopicForm', () => {
     });
 
     await userEvent.type(
-      screen.getByPlaceholderText('Topic Name'),
+      screen.getByPlaceholderText('Topic 名称'),
       'topicName'
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Create topic' }));
+    await userEvent.click(screen.getByRole('button', { name: '创建 Topic' }));
 
     expect(onSubmit).toBeCalledTimes(1);
   });

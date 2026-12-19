@@ -39,7 +39,7 @@ export const ConnectorsTable = ({
       enableSorting
       enableColumnResizing
       columnSizingPersister={columnSizingPersister}
-      emptyMessage="No connectors found"
+      emptyMessage="暂无连接器"
       setRowId={setRowId}
       filterPersister={filterPersister}
       columnVisibility={columnVisibility}

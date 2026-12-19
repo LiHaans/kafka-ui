@@ -33,7 +33,7 @@ const renderComponent = (props?: Partial<FilterModalProps>) =>
 describe('FiltersSidebar component', () => {
   it('renders component with add filter modal', () => {
     renderComponent();
-    expect(screen.getByText(/add filter/i)).toBeInTheDocument();
+    expect(screen.getByText(/添加过滤器/i)).toBeInTheDocument();
     expect(screen.getByText(AddEditComponentMock)).toBeInTheDocument();
     expect(screen.getByText(SavedFilterComponentMock)).toBeInTheDocument();
   });
@@ -41,7 +41,7 @@ describe('FiltersSidebar component', () => {
   it('renders component with edit filter modal', () => {
     renderComponent({ filterName: 'filterName' });
 
-    expect(screen.getByText(/edit filter/i)).toBeInTheDocument();
+    expect(screen.getByText(/编辑过滤器/i)).toBeInTheDocument();
     expect(screen.getByText(AddEditComponentMock)).toBeInTheDocument();
     expect(
       screen.queryByText(SavedFilterComponentMock)
@@ -53,7 +53,7 @@ describe('FiltersSidebar component', () => {
     renderComponent({ setClose: cancelMock });
     await userEvent.click(
       screen.getByRole('button', {
-        name: /edit/i,
+        name: /关闭/i,
       })
     );
 

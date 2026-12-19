@@ -72,7 +72,7 @@ describe('Details', () => {
         }));
         renderComponent();
         const button = screen.getByRole('link', {
-          name: `Go to topic "${schemaVersionWithTopic.topic}"`,
+          name: `前往 Topic “${schemaVersionWithTopic.topic}”`,
         });
         expect(button).toBeInTheDocument();
         expect(button).toHaveAttribute(
@@ -96,7 +96,7 @@ describe('Details', () => {
           isSuccess: true,
         }));
         renderComponent();
-        expect(screen.getByText('Edit Schema')).toBeInTheDocument();
+        expect(screen.getByText('编辑 Schema')).toBeInTheDocument();
         expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
         expect(screen.getByRole('table')).toBeInTheDocument();
       });
@@ -118,7 +118,7 @@ describe('Details', () => {
             isSuccess: true,
           }));
           renderComponent();
-          expect(screen.getByText('Edit Schema')).toBeInTheDocument();
+          expect(screen.getByText('编辑 Schema')).toBeInTheDocument();
           expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
           expect(screen.getByRole('table')).toBeInTheDocument();
         });

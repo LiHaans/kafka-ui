@@ -17,11 +17,11 @@ const brokerId = 200;
 const activeClassName = 'is-active';
 const brokerLogdir = {
   pageText: 'brokerLogdir',
-  navigationName: 'Log directories',
+  navigationName: '日志目录',
 };
 const brokerMetrics = {
   pageText: 'brokerMetrics',
-  navigationName: 'Metrics',
+  navigationName: '指标',
 };
 
 jest.mock('components/Brokers/Broker/BrokerLogdir/BrokerLogdir', () => () => (
@@ -70,15 +70,15 @@ describe('Broker Component', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('11.77 MB')).toBeInTheDocument();
 
-    expect(screen.getByText('Segment Count')).toBeInTheDocument();
+    expect(screen.getByText('日志段数量')).toBeInTheDocument();
     expect(
       screen.getByText(brokerDiskUsage?.segmentCount || '')
     ).toBeInTheDocument();
 
-    expect(screen.getByText('Port')).toBeInTheDocument();
+    expect(screen.getByText('端口')).toBeInTheDocument();
     expect(screen.getByText(brokerInfo?.port || '')).toBeInTheDocument();
 
-    expect(screen.getByText('Host')).toBeInTheDocument();
+    expect(screen.getByText('主机名')).toBeInTheDocument();
     expect(screen.getByText(brokerInfo?.host || '')).toBeInTheDocument();
   });
 

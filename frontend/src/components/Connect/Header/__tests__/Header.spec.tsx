@@ -30,7 +30,7 @@ describe('Kafka Connect header', () => {
   it('render create connector button', () => {
     renderComponent({ isReadOnly: false });
 
-    const btn = screen.getByRole('button', { name: 'Create Connector' });
+    const btn = screen.getByRole('button', { name: '创建连接器' });
 
     expect(btn).toBeInTheDocument();
     expect(btn).toBeEnabled();
@@ -40,7 +40,7 @@ describe('Kafka Connect header', () => {
     it('create connector button is disabled', () => {
       renderComponent({ isReadOnly: false });
 
-      const btn = screen.getByRole('button', { name: 'Create Connector' });
+      const btn = screen.getByRole('button', { name: '创建连接器' });
 
       expect(btn).toBeInTheDocument();
       expect(btn).toBeEnabled();
@@ -54,7 +54,7 @@ describe('Kafka Connect header', () => {
       }));
       renderComponent({ isReadOnly: true });
 
-      const btn = screen.queryByRole('button', { name: 'Create Connector' });
+      const btn = screen.queryByRole('button', { name: '创建连接器' });
 
       expect(btn).not.toBeInTheDocument();
     });

@@ -14,12 +14,12 @@ const TableView: React.FC<TableViewProps> = ({ fetching, rows }) => {
     ColumnDef<KsqlTableDescription | KsqlStreamDescription>[]
   >(
     () => [
-      { header: 'Name', accessorKey: 'name', cell: BreakableTextCell },
+      { header: '名称', accessorKey: 'name', cell: BreakableTextCell },
       { header: 'Topic', accessorKey: 'topic', cell: BreakableTextCell },
-      { header: 'Key Format', accessorKey: 'keyFormat' },
-      { header: 'Value Format', accessorKey: 'valueFormat' },
+      { header: 'Key 格式', accessorKey: 'keyFormat' },
+      { header: 'Value 格式', accessorKey: 'valueFormat' },
       {
-        header: 'Is Windowed',
+        header: '是否启用窗口',
         accessorKey: 'isWindowed',
         cell: ({ row }) =>
           'isWindowed' in row.original ? String(row.original.isWindowed) : '-',
@@ -31,7 +31,7 @@ const TableView: React.FC<TableViewProps> = ({ fetching, rows }) => {
     <Table
       data={rows || []}
       columns={columns}
-      emptyMessage={fetching ? 'Loading...' : 'No rows found'}
+      emptyMessage={fetching ? '加载中…' : '暂无数据'}
       enableSorting
     />
   );

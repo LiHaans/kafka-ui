@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React, { useRef } from 'react';
 import { ErrorMessage } from '@hookform/error-message';
 import { TOPIC_CUSTOM_PARAMS } from 'lib/constants';
@@ -8,7 +9,6 @@ import Input from 'components/common/Input/Input';
 import IconButtonWrapper from 'components/common/Icons/IconButtonWrapper';
 import CloseCircleIcon from 'components/common/Icons/CloseCircleIcon';
 import * as C from 'components/Topics/shared/Form/TopicForm.styled';
-import { ConfigSource } from 'generated-sources';
 import InputWithOptions from 'components/common/InputWithOptions/InputWithOptions';
 import { TopicConfigParams, TopicFormData } from 'lib/interfaces/topic';
 
@@ -21,7 +21,6 @@ export interface Props {
   existingFields: string[];
   field: FieldArrayWithId<TopicFormData, 'customParams', 'id'>;
   remove: (index: number) => void;
-  setExistingFields: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
 const CustomParamField: React.FC<Props> = ({
@@ -31,7 +30,6 @@ const CustomParamField: React.FC<Props> = ({
   remove,
   config,
   existingFields,
-  setExistingFields,
 }) => {
   const {
     formState: { errors },
@@ -44,37 +42,51 @@ const CustomParamField: React.FC<Props> = ({
   const prevName = useRef(nameValue);
 
   const options = Object.keys(TOPIC_CUSTOM_PARAMS)
+    .filter((key) => !config || key !== 'retention.bytes')
     .sort()
     .map((option) => ({
       value: option,
       label: option,
       disabled:
         (config &&
-          config[option]?.source !== ConfigSource.DYNAMIC_TOPIC_CONFIG) ||
+          (config[option]?.isReadOnly || config[option]?.isSensitive)) ||
         existingFields.includes(option),
     }));
 
   React.useEffect(() => {
     if (nameValue !== prevName.current) {
-      let newExistingFields = [...existingFields];
-      if (prevName.current) {
-        newExistingFields = newExistingFields.filter(
-          (name) => name !== prevName.current
-        );
-      }
       prevName.current = nameValue;
-      newExistingFields.push(nameValue);
-      setExistingFields(newExistingFields);
-      setValue(`customParams.${index}.value`, TOPIC_CUSTOM_PARAMS[nameValue], {
-        shouldValidate: !!TOPIC_CUSTOM_PARAMS[nameValue],
-      });
+      setValue(
+        `customParams.${index}.value`,
+        nameValue !== 'retention.bytes' &&
+          Object.hasOwn(TOPIC_CUSTOM_PARAMS, nameValue)
+          ? TOPIC_CUSTOM_PARAMS[nameValue]
+          : '',
+        {
+          shouldValidate: !!TOPIC_CUSTOM_PARAMS[nameValue],
+        }
+      );
     }
-  }, [existingFields, index, nameValue, setExistingFields, setValue]);
+  }, [index, nameValue, setValue]);
 
   return (
     <C.Column>
       <div>
-        <InputLabel>Custom Parameter *</InputLabel>
+        <InputLabel>自定义参数 *</InputLabel>
+        <ParameterHelp
+          domain="topic"
+          param={nameValue || '自定义参数'}
+          config={config?.[nameValue]}
+          initial={
+            nameValue !== 'retention.bytes' &&
+            Object.hasOwn(TOPIC_CUSTOM_PARAMS, nameValue)
+              ? TOPIC_CUSTOM_PARAMS[nameValue]
+              : undefined
+          }
+        />
+        {nameValue === 'unclean.leader.election.enable' && (
+          <strong role="alert">开启可能丢失已确认的数据</strong>
+        )}
         <Controller
           control={control}
           name={`customParams.${index}.name`}
@@ -88,7 +100,7 @@ const CustomParamField: React.FC<Props> = ({
                 trigger('customParams');
               }}
               minWidth="270px"
-              placeholder="Select"
+              placeholder="请选择"
             />
           )}
         />
@@ -100,10 +112,10 @@ const CustomParamField: React.FC<Props> = ({
         </FormError>
       </div>
       <div>
-        <InputLabel>Value *</InputLabel>
+        <InputLabel>值 *</InputLabel>
         <Input
           name={`customParams.${index}.value` as const}
-          placeholder="Value"
+          placeholder="值"
           defaultValue={field.value}
           autoComplete="off"
           disabled={isDisabled}
@@ -122,7 +134,7 @@ const CustomParamField: React.FC<Props> = ({
           onKeyDown={(e: React.KeyboardEvent) =>
             e.code === 'Space' && remove(index)
           }
-          title={`Delete customParam field ${index}`}
+          title={`删除自定义参数 ${index}`}
         >
           <CloseCircleIcon aria-hidden />
         </IconButtonWrapper>

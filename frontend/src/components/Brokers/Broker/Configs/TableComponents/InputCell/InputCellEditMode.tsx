@@ -25,25 +25,25 @@ const InputCellEditMode: FC<EditModeProps> = ({
         type="text"
         inputSize="S"
         value={value}
-        aria-label="inputValue"
+        aria-label="配置值"
         onChange={({ target }) => setValue(target.value)}
       />
       <S.ButtonsWrapper>
         <Button
           buttonType="primary"
           buttonSize="S"
-          aria-label="confirmAction"
+          aria-label="保存配置"
           onClick={() => onSave(value)}
         >
-          <CheckmarkIcon /> Save
+          <CheckmarkIcon /> 保存
         </Button>
         <Button
           buttonType="primary"
           buttonSize="S"
-          aria-label="cancelAction"
+          aria-label="取消编辑"
           onClick={onCancel}
         >
-          <CancelIcon /> Cancel
+          <CancelIcon /> 取消
         </Button>
       </S.ButtonsWrapper>
     </S.ValueWrapper>

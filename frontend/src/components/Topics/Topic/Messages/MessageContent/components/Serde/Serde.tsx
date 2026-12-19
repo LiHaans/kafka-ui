@@ -70,7 +70,7 @@ const Serde: FC<{
         )}
 
         <S.MetadataMeta>
-          Size: <BytesFormatted value={size} />
+          大小 <BytesFormatted value={size} />
         </S.MetadataMeta>
       </span>
     </S.Metadata>

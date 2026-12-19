@@ -37,12 +37,12 @@ const Overview: React.FC = () => {
   const columns = React.useMemo<ColumnDef<Partition>[]>(
     () => [
       {
-        header: 'Partition ID',
+        header: '分区 ID',
         enableSorting: false,
         accessorKey: 'partition',
       },
       {
-        header: 'Replicas',
+        header: '副本',
         enableSorting: false,
 
         accessorKey: 'replicas',
@@ -64,13 +64,17 @@ const Overview: React.FC = () => {
         },
       },
       {
-        header: 'First Offset',
+        header: '起始 Offset',
         enableSorting: false,
         accessorKey: 'offsetMin',
       },
-      { header: 'Next Offset', enableSorting: false, accessorKey: 'offsetMax' },
       {
-        header: 'Message Count',
+        header: '下一个 Offset',
+        enableSorting: false,
+        accessorKey: 'offsetMax',
+      },
+      {
+        header: '消息数量',
         enableSorting: false,
         accessorKey: `messageCount`,
       },
@@ -87,15 +91,15 @@ const Overview: React.FC = () => {
     <>
       <Metrics.Wrapper>
         <Metrics.Section>
-          <Metrics.Indicator label="Partitions">
+          <Metrics.Indicator label="分区数">
             {data?.partitionCount}
           </Metrics.Indicator>
-          <Metrics.Indicator label="Replication Factor">
+          <Metrics.Indicator label="副本因子">
             {data?.replicationFactor}
           </Metrics.Indicator>
           <Metrics.Indicator
             label="URP"
-            title="Under replicated partitions"
+            title="副本不足的分区"
             isAlert
             alertType={
               data?.underReplicatedPartitions === 0 ? 'success' : 'error'
@@ -112,7 +116,7 @@ const Overview: React.FC = () => {
             )}
           </Metrics.Indicator>
           <Metrics.Indicator
-            label="In Sync Replicas"
+            label="同步副本"
             isAlert
             alertType={
               data?.inSyncReplicas === data?.replicas ? 'success' : 'error'
@@ -125,30 +129,28 @@ const Overview: React.FC = () => {
             ) : (
               data?.inSyncReplicas
             )}
-            <Metrics.LightText> of {data?.replicas}</Metrics.LightText>
+            <Metrics.LightText> / {data?.replicas}</Metrics.LightText>
           </Metrics.Indicator>
-          <Metrics.Indicator label="Type">
-            <Tag color="gray">{data?.internal ? 'Internal' : 'External'}</Tag>
+          <Metrics.Indicator label="类型">
+            <Tag color="gray">{data?.internal ? '内部' : '外部'}</Tag>
           </Metrics.Indicator>
-          <Metrics.Indicator label="Segment Size" title="">
+          <Metrics.Indicator label="日志段大小" title="">
             <BytesFormatted value={data?.segmentSize} />
           </Metrics.Indicator>
-          <Metrics.Indicator label="Segment Count">
+          <Metrics.Indicator label="日志段数量">
             {data?.segmentCount}
           </Metrics.Indicator>
-          <Metrics.Indicator label="Clean Up Policy">
-            <Tag color="gray">{data?.cleanUpPolicy || 'Unknown'}</Tag>
+          <Metrics.Indicator label="清理策略">
+            <Tag color="gray">{data?.cleanUpPolicy || '未知'}</Tag>
           </Metrics.Indicator>
-          <Metrics.Indicator label="Message Count">
-            {messageCount}
-          </Metrics.Indicator>
+          <Metrics.Indicator label="消息数量">{messageCount}</Metrics.Indicator>
         </Metrics.Section>
       </Metrics.Wrapper>
       <Table
         columns={columns}
         data={newData}
         enableSorting
-        emptyMessage="No Partitions found "
+        emptyMessage="暂无分区"
       />
     </>
   );

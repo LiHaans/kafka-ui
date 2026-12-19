@@ -20,7 +20,7 @@ describe('ErrorPage', () => {
 
     expect(screen.getByText('404')).toBeInTheDocument();
     expect(screen.getByText('Page is not found')).toBeInTheDocument();
-    expect(screen.getByText('Refresh')).toBeInTheDocument();
+    expect(screen.getByText('刷新')).toBeInTheDocument();
   });
 
   it('renders error page with custom text and button text', () => {

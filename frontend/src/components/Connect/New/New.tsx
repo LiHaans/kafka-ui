@@ -95,16 +95,16 @@ const New: React.FC = () => {
   return (
     <FormProvider {...methods}>
       <ResourcePageHeading
-        text="Create new connector"
+        text="新建连接器"
         backTo={clusterConnectorsPath(clusterName)}
-        backText="Connectors"
+        backText="连接器"
       />
       <S.NewConnectFormStyled
         onSubmit={handleSubmit(onSubmit)}
-        aria-label="Create connect form"
+        aria-label="新建连接器表单"
       >
         <S.Filed $hidden={connects?.length <= 1}>
-          <Heading level={3}>Connect *</Heading>
+          <Heading level={3}>连接集群 *</Heading>
           <Controller
             defaultValue={connectOptions[0]?.value}
             control={control}
@@ -127,10 +127,10 @@ const New: React.FC = () => {
         </S.Filed>
 
         <div>
-          <Heading level={3}>Name</Heading>
+          <Heading level={3}>名称</Heading>
           <Input
             inputSize="M"
-            placeholder="Connector Name"
+            placeholder="连接器名称"
             name="name"
             autoFocus
             autoComplete="off"
@@ -142,7 +142,7 @@ const New: React.FC = () => {
         </div>
 
         <div>
-          <Heading level={3}>Config</Heading>
+          <Heading level={3}>配置</Heading>
           <Controller
             control={control}
             name="config"
@@ -160,7 +160,7 @@ const New: React.FC = () => {
           type="submit"
           disabled={!isValid || isSubmitting || !isDirty}
         >
-          Submit
+          提交
         </Button>
       </S.NewConnectFormStyled>
     </FormProvider>

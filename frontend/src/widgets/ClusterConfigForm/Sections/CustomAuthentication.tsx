@@ -19,8 +19,8 @@ const CustomAuthentication: React.FC = () => {
   return (
     <>
       <SectionHeader
-        title="Authentication"
-        addButtonText="Configure Authentication"
+        title="身份验证"
+        addButtonText="配置身份验证"
         onClick={remove}
       />
       {hasCustomConfig && (

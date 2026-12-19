@@ -66,11 +66,10 @@ const Config: React.FC = () => {
     <ConnectEditWrapperStyled>
       {hasCredentials && (
         <ConnectEditWarningMessageStyled>
-          Please replace ****** with the real credential values to avoid
-          accidentally breaking your connector config!
+          请将 ****** 替换为真实凭据，否则连接器配置可能失效！
         </ConnectEditWarningMessageStyled>
       )}
-      <form onSubmit={handleSubmit(onSubmit)} aria-label="Edit connect form">
+      <form onSubmit={handleSubmit(onSubmit)} aria-label="编辑连接器表单">
         <div>
           <Controller
             control={control}
@@ -89,7 +88,7 @@ const Config: React.FC = () => {
           type="submit"
           disabled={!isValid || isSubmitting || !isDirty}
         >
-          Submit
+          提交
         </Button>
       </form>
     </ConnectEditWrapperStyled>

@@ -41,32 +41,32 @@ const Dashboard: React.FC = () => {
   const columns = React.useMemo<ColumnDef<Cluster>[]>(() => {
     const initialColumns: ColumnDef<Cluster>[] = [
       {
-        header: 'Cluster name',
+        header: '集群名称',
         accessorKey: 'name',
         cell: ClusterName,
         meta: { width: '100%' },
         enableResizing: true,
       },
-      { header: 'Version', accessorKey: 'version', size: 100 },
+      { header: '版本', accessorKey: 'version', size: 100 },
       {
-        header: 'Brokers count',
+        header: 'Broker 数量',
         accessorKey: 'brokerCount',
         size: 120,
       },
       {
-        header: 'Partitions',
+        header: '分区数',
         accessorKey: 'onlinePartitionCount',
         size: 100,
       },
-      { header: 'Topics', accessorKey: 'topicCount', size: 80 },
+      { header: 'Topic 数量', accessorKey: 'topicCount', size: 80 },
       {
-        header: 'Production',
+        header: '生产速率',
         accessorKey: 'bytesInPerSec',
         cell: SizeCell,
         size: 100,
       },
       {
-        header: 'Consumption',
+        header: '消费速率',
         accessorKey: 'bytesOutPerSec',
         cell: SizeCell,
         size: 116,
@@ -92,7 +92,7 @@ const Dashboard: React.FC = () => {
     );
   }, [data]);
 
-  const columnSizingPersister = useLocalStoragePersister('KafkaConnect');
+  const columnSizingPersister = useLocalStoragePersister('Dashboard');
 
   const onRowClick = (row: Row<Cluster>) => {
     navigate(clusterBrokersPath(row.original.name));
@@ -100,16 +100,16 @@ const Dashboard: React.FC = () => {
 
   return (
     <>
-      <PageHeading text="Dashboard" />
+      <PageHeading text="集群概览" />
       <Metrics.Wrapper>
         <Metrics.Section>
-          <Metrics.Indicator label={<Tag color="green">Online</Tag>}>
+          <Metrics.Indicator label={<Tag color="green">在线</Tag>}>
             <span>{config.online || 0}</span>{' '}
-            <Metrics.LightText>clusters</Metrics.LightText>
+            <Metrics.LightText>个集群</Metrics.LightText>
           </Metrics.Indicator>
-          <Metrics.Indicator label={<Tag color="gray">Offline</Tag>}>
+          <Metrics.Indicator label={<Tag color="gray">离线</Tag>}>
             <span>{config.offline || 0}</span>{' '}
-            <Metrics.LightText>clusters</Metrics.LightText>
+            <Metrics.LightText>个集群</Metrics.LightText>
           </Metrics.Indicator>
         </Metrics.Section>
       </Metrics.Wrapper>
@@ -120,7 +120,7 @@ const Dashboard: React.FC = () => {
             checked={showOfflineOnly}
             onChange={toggle}
           />
-          <label>Only offline clusters</label>
+          <label>仅显示离线集群</label>
         </div>
         {appInfo.hasDynamicConfig && (
           <ActionCanButton
@@ -129,7 +129,7 @@ const Dashboard: React.FC = () => {
             to={clusterNewConfigPath}
             canDoAction={hasPermissions}
           >
-            Configure new cluster
+            配置新集群
           </ActionCanButton>
         )}
       </S.Toolbar>
@@ -140,7 +140,7 @@ const Dashboard: React.FC = () => {
         enableSorting
         enableColumnResizing
         columnSizingPersister={columnSizingPersister}
-        emptyMessage={clusters.isFetched ? 'No clusters found' : 'Loading...'}
+        emptyMessage={clusters.isFetched ? '暂无集群' : '加载中…'}
       />
     </>
   );

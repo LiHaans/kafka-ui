@@ -12,18 +12,18 @@ const ClustersStatistics = ({ connects, isLoading }: Props) => {
   return (
     <Statistics.Container>
       <Statistics.Item
-        title="Clusters"
+        title="集群"
         count={statistic.clustersCount}
         isLoading={isLoading}
       />
       <Statistics.Item
-        title="Connectors"
+        title="连接器"
         count={statistic.connectorsCount}
         warningCount={statistic.failedConnectorsCount}
         isLoading={isLoading}
       />
       <Statistics.Item
-        title="Tasks"
+        title="任务"
         count={statistic.tasksCount}
         warningCount={statistic.failedTasksCount}
         isLoading={isLoading}

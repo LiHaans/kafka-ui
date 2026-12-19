@@ -15,7 +15,7 @@ jest.mock('lib/hooks/api/topics', () => ({
   useAnalyzeTopic: jest.fn(),
 }));
 
-describe('Statistics', () => {
+describe('统计', () => {
   const renderComponent = () => {
     const path = clusterTopicStatisticsPath(clusterName, topicName);
     return render(
@@ -32,7 +32,7 @@ describe('Statistics', () => {
     }));
 
     renderComponent();
-    await expect(screen.getByText('Restart Analysis')).toBeInTheDocument();
+    await expect(screen.getByText('重新分析')).toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
   it('renders Start Analysis button', async () => {
@@ -41,7 +41,7 @@ describe('Statistics', () => {
       mutateAsync: startMock,
     }));
     renderComponent();
-    const btn = screen.getByRole('button', { name: 'Start Analysis' });
+    const btn = screen.getByRole('button', { name: '开始分析' });
     expect(btn).toBeInTheDocument();
     await waitFor(() => userEvent.click(btn));
     expect(startMock).toHaveBeenCalled();

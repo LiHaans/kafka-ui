@@ -58,7 +58,7 @@ const getAllCustomParamInputs = () => screen.getAllByRole('listitem');
 const getCustomParamsList = () => screen.getByRole('listbox');
 const getValueInput = () => screen.getByRole('textbox');
 const getAllValueInputs = () => screen.getAllByRole('textbox');
-const getAddNewFieldButton = () => screen.getByText('Add Custom Parameter');
+const getAddNewFieldButton = () => screen.getByText('添加自定义参数');
 
 const topicCustomParam1 = Object.keys(TOPIC_CUSTOM_PARAMS)[0];
 const topicCustomParam2 = Object.keys(TOPIC_CUSTOM_PARAMS)[1];
@@ -69,7 +69,7 @@ describe('CustomParams', () => {
     renderComponent({ isSubmitting: false });
 
     expect(getAddNewFieldButton()).toBeInTheDocument();
-    expect(getAddNewFieldButton()).toHaveTextContent('Add Custom Parameter');
+    expect(getAddNewFieldButton()).toHaveTextContent('添加自定义参数');
   });
 
   it('has defaultValues when they are set', () => {
@@ -151,7 +151,7 @@ describe('CustomParams', () => {
 
       expect(getAllCustomParamInputs().length).toBe(2);
 
-      await userEvent.click(screen.getByTitle('Delete customParam field 1'));
+      await userEvent.click(screen.getByTitle('删除自定义参数 1'));
 
       expect(getAllCustomParamInputs().length).toBe(1);
     });
@@ -205,9 +205,7 @@ describe('CustomParams', () => {
         true
       );
 
-      const deleteSecondFieldsetButton = screen.getByTitle(
-        'Delete customParam field 1'
-      );
+      const deleteSecondFieldsetButton = screen.getByTitle('删除自定义参数 1');
       await userEvent.click(deleteSecondFieldsetButton);
       expect(secondListbox).not.toBeInTheDocument();
 

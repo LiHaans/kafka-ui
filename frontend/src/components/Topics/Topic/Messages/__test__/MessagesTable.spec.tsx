@@ -64,32 +64,32 @@ describe('MessagesTable', () => {
 
     it('should check preview buttons', async () => {
       const previewButtons = await screen.findAllByRole('button', {
-        name: 'Preview',
+        name: '预览',
       });
       expect(previewButtons).toHaveLength(2);
     });
 
     it('should show preview modal with validation', async () => {
-      await userEvent.click(screen.getAllByText('Preview')[0]);
-      expect(screen.getByPlaceholderText('Field')).toHaveValue('');
-      expect(screen.getByPlaceholderText('Json Path')).toHaveValue('');
+      await userEvent.click(screen.getAllByText('预览')[0]);
+      expect(screen.getByPlaceholderText('字段')).toHaveValue('');
+      expect(screen.getByPlaceholderText('JSON 路径')).toHaveValue('');
     });
 
     it('should check the if no elements is rendered in the table', () => {
-      expect(screen.getByText(/No messages found/i)).toBeInTheDocument();
+      expect(screen.getByText(/暂无消息/i)).toBeInTheDocument();
     });
   });
 
   describe('Custom Setup with different props value', () => {
     it('should check if next button is disabled isLive Param', () => {
       renderComponent({ isFetching: true });
-      expect(screen.queryByText(/next/i)).toBeDisabled();
+      expect(screen.queryByText(/下一页/i)).toBeDisabled();
     });
 
     it('should check if next button is disabled if there is no nextCursor', () => {
       (useIsLiveMode as jest.Mock).mockImplementation(() => false);
       renderComponent({ isFetching: false });
-      expect(screen.queryByText(/next/i)).toBeDisabled();
+      expect(screen.queryByText(/下一页/i)).toBeDisabled();
     });
 
     it('should check the display of the loader element during loader', () => {
@@ -104,7 +104,7 @@ describe('MessagesTable', () => {
     });
 
     it('should check the rendering of the messages', () => {
-      expect(screen.queryByText(/No messages found/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/暂无消息/i)).not.toBeInTheDocument();
       if (mockTopicsMessages[0].value) {
         expect(
           screen.getByText(mockTopicsMessages[0].value)
@@ -119,15 +119,15 @@ describe('MessagesTable', () => {
     });
 
     it('should save messages preview into localstorage', async () => {
-      const previewButtons = screen.getAllByText('Preview');
+      const previewButtons = screen.getAllByText('预览');
       await userEvent.click(previewButtons[0]);
-      await userEvent.type(screen.getByPlaceholderText('Field'), 'test1');
-      await userEvent.type(screen.getByPlaceholderText('Json Path'), 'test2');
-      await userEvent.click(screen.getByText('Save'));
+      await userEvent.type(screen.getByPlaceholderText('字段'), 'test1');
+      await userEvent.type(screen.getByPlaceholderText('JSON 路径'), 'test2');
+      await userEvent.click(screen.getByText('保存'));
       await userEvent.click(previewButtons[1]);
-      await userEvent.type(screen.getByPlaceholderText('Field'), 'test3');
-      await userEvent.type(screen.getByPlaceholderText('Json Path'), 'test4');
-      await userEvent.click(screen.getByText('Save'));
+      await userEvent.type(screen.getByPlaceholderText('字段'), 'test3');
+      await userEvent.type(screen.getByPlaceholderText('JSON 路径'), 'test4');
+      await userEvent.click(screen.getByText('保存'));
       expect(
         global.localStorage.getItem(
           `${LOCAL_STORAGE_KEY_PREFIX}-message-preview`

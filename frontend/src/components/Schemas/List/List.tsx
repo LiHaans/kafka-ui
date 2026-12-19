@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React from 'react';
 import {
   ClusterNameRoute,
@@ -12,7 +13,7 @@ import { ControlPanelWrapper } from 'components/common/ControlPanel/ControlPanel
 import Search from 'components/common/Search/Search';
 import PlusIcon from 'components/common/Icons/PlusIcon';
 import Table, { LinkCell } from 'components/common/NewTable';
-import { ColumnDef } from '@tanstack/react-table';
+import { ColumnDef, CellContext } from '@tanstack/react-table';
 import {
   Action,
   SchemaSubject,
@@ -29,6 +30,16 @@ import Fts from 'components/common/Fts/Fts';
 import ErrorPage from 'components/ErrorPage/ErrorPage';
 
 import GlobalSchemaSelector from './GlobalSchemaSelector/GlobalSchemaSelector';
+
+const CompatibilityCell = ({ row }: CellContext<SchemaSubject, unknown>) => (
+  <>
+    {row.original.compatibilityLevel}
+    <ParameterHelp
+      domain="schema"
+      param={String(row.original.compatibilityLevel || 'subject')}
+    />
+  </>
+);
 
 const List: React.FC = () => {
   const { isReadOnly } = React.useContext(ClusterContext);
@@ -65,26 +76,27 @@ const List: React.FC = () => {
       },
       {
         id: SchemaColumnsToSort.ID,
-        header: 'Id',
+        header: 'ID',
         accessorKey: 'id',
         size: 120,
       },
       {
         id: SchemaColumnsToSort.TYPE,
-        header: 'Type',
+        header: '类型',
         accessorKey: 'schemaType',
         size: 120,
       },
       {
         id: SchemaColumnsToSort.VERSION,
-        header: 'Version',
+        header: '版本',
         accessorKey: 'version',
         size: 120,
       },
       {
         id: SchemaColumnsToSort.COMPATIBILITY,
-        header: 'Compatibility',
+        header: '兼容性',
         accessorKey: 'compatibilityLevel',
+        cell: CompatibilityCell,
         size: 160,
       },
     ],
@@ -106,7 +118,7 @@ const List: React.FC = () => {
                 action: Action.CREATE,
               }}
             >
-              <PlusIcon /> Create Schema
+              <PlusIcon /> 创建 Schema
             </ActionButton>
           </>
         )}
@@ -114,7 +126,7 @@ const List: React.FC = () => {
       <ControlPanelWrapper hasInput>
         <Search
           key={clusterName}
-          placeholder="Search by Schema Name"
+          placeholder="按 Schema 名称搜索"
           extraActions={<Fts resourceName="schemas" />}
         />
       </ControlPanelWrapper>
@@ -137,7 +149,7 @@ const List: React.FC = () => {
           columns={columns}
           data={schemas.data?.schemas || []}
           pageCount={schemas.data?.pageCount || 1}
-          emptyMessage="No schemas found"
+          emptyMessage="暂无 Schema"
           onRowClick={(row) =>
             navigate(clusterSchemaPath(clusterName, row.original.subject))
           }

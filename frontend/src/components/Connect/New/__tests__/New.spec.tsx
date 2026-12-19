@@ -33,7 +33,7 @@ describe('New', () => {
   const clusterName = 'my-cluster';
   const simulateFormSubmit = async () => {
     await userEvent.type(
-      screen.getByPlaceholderText('Connector Name'),
+      screen.getByPlaceholderText('连接器名称'),
       'my-connector'
     );
     await userEvent.type(

@@ -13,7 +13,7 @@ export const getIsValidConfig = (
     isValid = false;
     showAlert('error', {
       id: `${prefix}-kafka`,
-      title: 'Kafka Cluster',
+      title: 'Kafka 集群',
       message: clusterErrors?.kafka.errorMessage,
     });
   }

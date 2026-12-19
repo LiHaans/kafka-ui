@@ -22,7 +22,7 @@ describe('Nav', () => {
     render(<Nav />);
   };
 
-  const getDashboard = () => screen.getByText('Dashboard');
+  const getDashboard = () => screen.getByText('集群概览');
 
   const getMenuItemsCount = () => screen.getAllByRole('menuitem').length;
   it('renders loader', () => {

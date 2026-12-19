@@ -8,7 +8,6 @@ import {
   apiFetch,
   ServerResponse,
   showAlert,
-  showServerError,
   showSuccessAlert,
 } from 'lib/errorHandling';
 import {
@@ -55,45 +54,6 @@ export function useExecuteKsqlkDbQueryMutation() {
   });
 }
 
-const getFormattedErrorFromTableData = (
-  responseValues: KsqlTableResponse['values']
-): { title: string; message: string } => {
-  // We expect something like that
-  // [[
-  //   "@type",
-  //   "error_code",
-  //   "message",
-  //   "statementText"?,
-  //   "entities"?
-  // ]],
-  // or
-  // [["message"]]
-
-  if (!responseValues || !responseValues.length) {
-    return {
-      title: 'Unknown error',
-      message: 'Received empty response',
-    };
-  }
-
-  let title = '';
-  let message = '';
-  if (responseValues[0].length < 2) {
-    const [messageText] = responseValues[0];
-    title = messageText;
-  } else {
-    const [type, errorCode, messageText, statementText, entities] =
-      responseValues[0];
-    title = `[Error #${errorCode}] ${type}`;
-    message =
-      (entities?.length ? `[${entities.join(', ')}] ` : '') +
-      (statementText ? `"${statementText}" ` : '') +
-      messageText;
-  }
-
-  return { title, message };
-};
-
 type UseKsqlkDbSSEProps = {
   pipeId: string | false;
   clusterName: ClusterName;
@@ -103,10 +63,10 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
   const [data, setData] = React.useState<KsqlTableResponse>();
   const [isFetching, setIsFetching] = React.useState<boolean>(false);
 
-  const abortController = new AbortController();
-
   React.useEffect(() => {
+    const abortController = new AbortController();
     const fetchData = async () => {
+      setIsFetching(true);
       const url = `${BASE_PARAMS.basePath}/api/clusters/${encodeURIComponent(
         clusterName
       )}/ksql/response`;
@@ -117,11 +77,12 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
           signal: abortController.signal,
           openWhenHidden: true,
           async onopen(response) {
-            const { ok, status } = response;
-            if (ok) setData(undefined); // Reset
-            if (status >= 400 && status < 500 && status !== 429) {
-              showServerError(response);
-            }
+            if (
+              !response.ok ||
+              response.headers?.get('content-type')?.includes('text/html')
+            )
+              throw response;
+            setData(undefined);
           },
           onmessage(event) {
             const { table }: KsqlResponse = JSON.parse(event.data);
@@ -131,7 +92,8 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
             switch (table?.header) {
               case 'Execution error': {
                 showAlert('error', {
-                  ...getFormattedErrorFromTableData(table.values),
+                  title: '查询失败',
+                  message: '请检查 KSQL 语句和访问权限',
                   id: `${url}-executionError`,
                 });
                 break;
@@ -149,7 +111,7 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
               case 'Query Result':
                 showSuccessAlert({
                   id: `${url}-querySuccess`,
-                  title: 'Query succeed',
+                  title: '查询成功',
                   message: '',
                 });
                 break;
@@ -165,7 +127,7 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
           },
           onerror(err) {
             setIsFetching(false);
-            showServerError(err);
+            throw err;
           },
         }
       );
@@ -181,13 +143,13 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
         {
           loading: (
             <>
-              <div>Consuming query execution result...</div>
+              <div>正在读取查询结果…</div>
               &nbsp;
-              <StopLoading onClick={abortFetchData}>Abort</StopLoading>
+              <StopLoading onClick={abortFetchData}>中止</StopLoading>
             </>
           ),
-          success: 'Cancelled',
-          error: 'Something went wrong. Please try again.',
+          success: '查询已结束',
+          error: '操作失败，请稍后重试。',
         },
         {
           id: 'messages',
@@ -197,7 +159,7 @@ export const useKsqlkDbSSE = ({ clusterName, pipeId }: UseKsqlkDbSSEProps) => {
     }
 
     return abortFetchData;
-  }, [pipeId]);
+  }, [pipeId, clusterName]);
 
   return { data, isFetching };
 };

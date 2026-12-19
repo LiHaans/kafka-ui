@@ -18,7 +18,7 @@ export const ColumnFilter = <T,>(props: FilterProps<T>) => {
       return <Variant.Text column={column} />;
     }
     default: {
-      throw Error('Not implemented filter');
+      throw Error('暂不支持此过滤器');
     }
   }
 };

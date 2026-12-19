@@ -128,7 +128,7 @@ const customRender = (
           <TestUserInfoProvider data={userInfo}>
             <ConfirmContextProvider>
               <MemoryRouter initialEntries={initialEntries}>
-                <Suspense fallback={<div>Loading...</div>}>
+                <Suspense fallback={<div>加载中…</div>}>
                   <div>
                     {children}
                     <ConfirmationModal />
@@ -152,7 +152,7 @@ const customRenderHook = (
   const SuspenseWrapper: FC<PropsWithChildren<unknown>> = ({ children }) => {
     return (
       <TestQueryClientProvider>
-        <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+        <Suspense fallback={<div>加载中…</div>}>{children}</Suspense>
       </TestQueryClientProvider>
     );
   };

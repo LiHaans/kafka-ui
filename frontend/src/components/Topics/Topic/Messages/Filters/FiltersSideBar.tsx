@@ -34,7 +34,7 @@ const FiltersSideBar: React.FC<FilterModalProps> = ({
     <SlidingSidebar
       open={!!filterName}
       onClose={setClose}
-      title={isEditing ? 'Edit Filter' : 'Add Filter'}
+      title={isEditing ? '编辑过滤器' : '添加过滤器'}
     >
       <Suspense fallback={<PageLoader />}>
         <AddEditFilterContainer

@@ -17,7 +17,7 @@ function reducer(connectors: FullConnectorInfo[], action: Action) {
       return action.connectors;
     }
     default: {
-      throw Error(`Unknown action: ${action.type}`);
+      throw Error(`未知操作 ${action.type}`);
     }
   }
 }

@@ -50,9 +50,9 @@ const Details: React.FC = () => {
 
   const columns = React.useMemo(
     () => [
-      { header: 'Version', accessorKey: 'version' },
+      { header: '版本', accessorKey: 'version' },
       { header: 'ID', accessorKey: 'id' },
-      { header: 'Type', accessorKey: 'schemaType' },
+      { header: '类型', accessorKey: 'schemaType' },
     ],
     []
   );
@@ -75,7 +75,7 @@ const Details: React.FC = () => {
             buttonSize="M"
             to={clusterTopicPath(clusterName, schema.data.topic)}
           >
-            {`Go to topic "${schema.data.topic}"`}
+            {`前往 Topic “${schema.data.topic}”`}
           </Button>
         )}
         <Button
@@ -86,7 +86,7 @@ const Details: React.FC = () => {
             search: `leftVersion=${versions.data?.[0]?.version}&rightVersion=${versions.data?.[0]?.version}`,
           }}
         >
-          Compare Versions
+          比较版本
         </Button>
         {!isReadOnly && (
           <>
@@ -100,13 +100,13 @@ const Details: React.FC = () => {
                 value: subject,
               }}
             >
-              Edit Schema
+              编辑 Schema
             </ActionButton>
             <Dropdown>
               <ActionDropdownItem
                 confirm={
                   <>
-                    Are you sure want to remove <b>{subject}</b> schema?
+                    确认删除 <b>{subject}</b> 的 Schema？
                   </>
                 }
                 onClick={deleteHandler}
@@ -117,7 +117,7 @@ const Details: React.FC = () => {
                   value: subject,
                 }}
               >
-                Remove schema
+                删除 Schema
               </ActionDropdownItem>
             </Dropdown>
           </>
@@ -143,7 +143,7 @@ const Details: React.FC = () => {
       {schema.isSuccess && versions.isSuccess && (
         <>
           {schema.data && <LatestVersionItem schema={schema.data} />}
-          <TableTitle>Old versions</TableTitle>
+          <TableTitle>历史版本</TableTitle>
           <Table
             columns={columns}
             data={versions.data || []}

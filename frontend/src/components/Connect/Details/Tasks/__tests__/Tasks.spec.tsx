@@ -20,7 +20,7 @@ const path = clusterConnectConnectorTasksPath('local', 'ghp', '1');
 
 const restartConnectorMock = jest.fn();
 
-describe('Tasks', () => {
+describe('任务', () => {
   beforeEach(() => {
     (useRestartConnectorTask as jest.Mock).mockImplementation(() => ({
       mutateAsync: restartConnectorMock,
@@ -43,7 +43,7 @@ describe('Tasks', () => {
   it('renders empty table', () => {
     renderComponent();
     expect(screen.getByRole('table')).toBeInTheDocument();
-    expect(screen.getByText('No tasks found')).toBeInTheDocument();
+    expect(screen.getByText('暂无任务')).toBeInTheDocument();
   });
 
   it('renders tasks table', () => {
@@ -52,7 +52,7 @@ describe('Tasks', () => {
 
     expect(
       screen.getByRole('row', {
-        name: '1 kafka-connect0:8083 RUNNING',
+        name: '1 kafka-connect0:8083 运行中（RUNNING）',
       })
     ).toBeInTheDocument();
   });
@@ -64,7 +64,7 @@ describe('Tasks', () => {
     const truncatedTrace = trace.toString().substring(0, 100 - 3);
 
     const thirdRow = screen.getByRole('row', {
-      name: `3 kafka-connect0:8083 RUNNING ${truncatedTrace}...`,
+      name: `3 kafka-connect0:8083 运行中（RUNNING） ${truncatedTrace}...`,
     });
     expect(thirdRow).toBeInTheDocument();
 
@@ -84,11 +84,11 @@ describe('Tasks', () => {
   describe('Action button', () => {
     const expectDropdownExists = async () => {
       const firstTaskRow = screen.getByRole('row', {
-        name: '1 kafka-connect0:8083 RUNNING',
+        name: '1 kafka-connect0:8083 运行中（RUNNING）',
       });
       expect(firstTaskRow).toBeInTheDocument();
       const extBtn = within(firstTaskRow).getByRole('button', {
-        name: 'Dropdown Toggle',
+        name: '切换下拉菜单',
       });
       expect(extBtn).toBeEnabled();
       await userEvent.click(extBtn);
@@ -99,26 +99,24 @@ describe('Tasks', () => {
       renderComponent(tasks);
       await expectDropdownExists();
       expect(
-        screen.getAllByRole('button', { name: 'Dropdown Toggle' }).length
+        screen.getAllByRole('button', { name: '切换下拉菜单' }).length
       ).toEqual(tasks.length);
       // Action buttons are enabled
       const actionBtn = screen.getAllByRole('menuitem');
-      expect(actionBtn[0]).toHaveTextContent('Restart task');
+      expect(actionBtn[0]).toHaveTextContent('重启任务');
     });
 
     it('works as expected', async () => {
       renderComponent(tasks);
       await expectDropdownExists();
       const actionBtn = screen.getAllByRole('menuitem');
-      expect(actionBtn[0]).toHaveTextContent('Restart task');
+      expect(actionBtn[0]).toHaveTextContent('重启任务');
 
       await userEvent.click(actionBtn[0]);
-      expect(
-        screen.getByText('Are you sure you want to restart the task?')
-      ).toBeInTheDocument();
+      expect(screen.getByText('确认重启此任务？')).toBeInTheDocument();
 
-      expect(screen.getByText('Confirm the action')).toBeInTheDocument();
-      userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+      expect(screen.getByText('确认操作')).toBeInTheDocument();
+      userEvent.click(screen.getByRole('button', { name: '确认' }));
 
       await waitFor(() => expect(restartConnectorMock).toHaveBeenCalled());
     });

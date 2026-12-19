@@ -75,7 +75,7 @@ const ListPage: React.FC = () => {
 
   return (
     <>
-      <ResourcePageHeading text="Topics">
+      <ResourcePageHeading text="Topic 列表">
         <>
           {!isReadOnly && (
             <ActionButton
@@ -87,7 +87,7 @@ const ListPage: React.FC = () => {
                 action: Action.CREATE,
               }}
             >
-              <PlusIcon /> Add a Topic
+              <PlusIcon /> 创建 Topic
             </ActionButton>
           )}
 
@@ -100,7 +100,7 @@ const ListPage: React.FC = () => {
       <ControlPanelWrapper hasInput>
         <Search
           key={clusterName}
-          placeholder="Search by Topic Name"
+          placeholder="按 Topic 名称搜索"
           extraActions={<Fts resourceName="topics" />}
         />
         <label>
@@ -109,7 +109,7 @@ const ListPage: React.FC = () => {
             checked={!searchParams.has('hideInternal')}
             onChange={handleSwitch}
           />
-          Show Internal Topics
+          显示内部 Topic
         </label>
       </ControlPanelWrapper>
       <Suspense fallback={<PageLoader />}>

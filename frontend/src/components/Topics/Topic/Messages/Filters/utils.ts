@@ -70,7 +70,7 @@ export const getSelectedPartitionsFromSeekToParam = (
         if (selectedPartitionIds?.includes(partition)) {
           return {
             value: partition,
-            label: `Partition #${partition.toString()}`,
+            label: `分区 #${partition.toString()}`,
           };
         }
 
@@ -81,7 +81,7 @@ export const getSelectedPartitionsFromSeekToParam = (
 
   return partitions.map(({ partition }) => ({
     value: partition,
-    label: `Partition #${partition.toString()}`,
+    label: `分区 #${partition.toString()}`,
   }));
 };
 

@@ -19,7 +19,7 @@ const SlidingSidebar: React.FC<SlidingSidebarProps> = ({
     <S.Wrapper $open={open}>
       <S.Header>
         <S.HeaderText>{title}</S.HeaderText>
-        <S.CloseIconButtonWrapper onClick={onClose} aria-label="edit">
+        <S.CloseIconButtonWrapper onClick={onClose} aria-label="关闭">
           <CloseCircleIcon />
         </S.CloseIconButtonWrapper>
       </S.Header>

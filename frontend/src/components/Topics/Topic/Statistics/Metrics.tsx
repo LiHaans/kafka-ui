@@ -60,7 +60,7 @@ const Metrics: React.FC = () => {
             value: params.topicName,
           }}
         >
-          Start Analysis
+          开始分析
         </ActionButton>
       </S.ProgressContainer>
     );
@@ -88,10 +88,10 @@ const Metrics: React.FC = () => {
             value: params.topicName,
           }}
         >
-          Stop Analysis
+          停止分析
         </ActionButton>
         <List>
-          <Label>Started at</Label>
+          <Label>开始时间</Label>
           <LabelValue>
             {formatTimestamp({
               timestamp: data.progress.startedAt,
@@ -103,13 +103,13 @@ const Metrics: React.FC = () => {
               timezone: currentTimezone.value,
             })}
           </LabelValue>
-          <Label>Passed since start</Label>
+          <Label>已用时间</Label>
           <LabelValue>
             {calculateTimer(data.progress.startedAt as number)}
           </LabelValue>
-          <Label>Scanned messages</Label>
+          <Label>已扫描消息</Label>
           <LabelValue>{data.progress.msgsScanned}</LabelValue>
-          <Label>Scanned size</Label>
+          <Label>已扫描大小</Label>
           <LabelValue>
             <BytesFormatted value={data.progress.bytesScanned} />
           </LabelValue>
@@ -149,24 +149,22 @@ const Metrics: React.FC = () => {
             value: params.topicName,
           }}
         >
-          Restart Analysis
+          重新分析
         </ActionButton>
       </S.ActionsBar>
       {isEmptyTopic ? (
         <Informers.Wrapper>
-          <Informers.LightText>
-            No data available. The topic appears to be empty.
-          </Informers.LightText>
+          <Informers.LightText>暂无数据，Topic 可能为空。</Informers.LightText>
         </Informers.Wrapper>
       ) : (
         <>
           <Informers.Wrapper>
             <Total {...(totalStats || {})} />
             {totalStats?.keySize && (
-              <SizeStats stats={totalStats.keySize} title="Key size" />
+              <SizeStats stats={totalStats.keySize} title="Key 大小" />
             )}
             {totalStats?.valueSize && (
-              <SizeStats stats={totalStats.valueSize} title="Value size" />
+              <SizeStats stats={totalStats.valueSize} title="Value 大小" />
             )}
           </Informers.Wrapper>
           <PartitionTable data={partitionStats} />

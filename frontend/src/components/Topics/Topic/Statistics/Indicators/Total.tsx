@@ -18,36 +18,24 @@ const Total: React.FC<TopicAnalysisStats> = ({
   const { currentTimezone } = useTimezone();
   const offsets =
     minOffset === undefined || maxOffset === undefined
-      ? 'N/A'
+      ? '未知'
       : `${minOffset} - ${maxOffset}`;
   const timestamps =
     minTimestamp === undefined || maxTimestamp === undefined
-      ? 'N/A'
+      ? '未知'
       : `${formatTimestamp({ timestamp: minTimestamp, timezone: currentTimezone.value })} - ${formatTimestamp({ timestamp: maxTimestamp, timezone: currentTimezone.value })}`;
 
   return (
-    <Metrics.Section title="Messages">
-      <Metrics.Indicator label="Total number">
-        {totalMsgs ?? 0}
-      </Metrics.Indicator>
-      <Metrics.Indicator label="Offsets min-max">{offsets}</Metrics.Indicator>
-      <Metrics.Indicator label="Timestamp min-max">
-        {timestamps}
-      </Metrics.Indicator>
-      <Metrics.Indicator label="Null keys">{nullKeys ?? 0}</Metrics.Indicator>
-      <Metrics.Indicator
-        label="Unique keys"
-        title="Approximate number of unique keys"
-      >
+    <Metrics.Section title="消息">
+      <Metrics.Indicator label="总数">{totalMsgs ?? 0}</Metrics.Indicator>
+      <Metrics.Indicator label="Offset 范围">{offsets}</Metrics.Indicator>
+      <Metrics.Indicator label="时间戳范围">{timestamps}</Metrics.Indicator>
+      <Metrics.Indicator label="空 Key">{nullKeys ?? 0}</Metrics.Indicator>
+      <Metrics.Indicator label="唯一 Key" title="估算的唯一 Key 数量">
         {approxUniqKeys ?? 0}
       </Metrics.Indicator>
-      <Metrics.Indicator label="Null values">
-        {nullValues ?? 0}
-      </Metrics.Indicator>
-      <Metrics.Indicator
-        label="Unique values"
-        title="Approximate number of unique values"
-      >
+      <Metrics.Indicator label="空 Value">{nullValues ?? 0}</Metrics.Indicator>
+      <Metrics.Indicator label="唯一 Value" title="估算的唯一 Value 数量">
         {approxUniqValues ?? 0}
       </Metrics.Indicator>
     </Metrics.Section>

@@ -81,6 +81,7 @@ const InputWithOptions = ({
               value={option.value}
               key={option.value}
               disabled={option.disabled}
+              aria-disabled={option.disabled}
               onClick={() => updateSelectedOption(option)}
               tabIndex={0}
             >

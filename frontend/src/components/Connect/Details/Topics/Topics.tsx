@@ -24,9 +24,7 @@ const Topics = () => {
     topicName,
   }));
 
-  return (
-    <Table columns={columns} data={tableData} emptyMessage="No topics found" />
-  );
+  return <Table columns={columns} data={tableData} emptyMessage="暂无 Topic" />;
 };
 
 export default Topics;

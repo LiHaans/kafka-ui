@@ -39,18 +39,16 @@ const InputCellViewMode: FC<InputCellViewModeProps> = ({
       <ActionButton
         buttonType="primary"
         buttonSize="S"
-        aria-label="editAction"
+        aria-label="编辑配置"
         onClick={onEdit}
         disabled={isReadOnly}
-        message={
-          isReadOnly ? 'Property is read-only' : getDefaultActionMessage()
-        }
+        message={isReadOnly ? '此属性只读' : getDefaultActionMessage()}
         permission={{
           resource: ResourceType.CLUSTERCONFIG,
           action: Action.EDIT,
         }}
       >
-        <EditIcon /> Edit
+        <EditIcon /> 编辑
       </ActionButton>
     </S.ValueWrapper>
   );

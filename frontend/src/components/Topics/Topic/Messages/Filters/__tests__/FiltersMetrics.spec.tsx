@@ -68,37 +68,37 @@ describe('FiltersMetrics', () => {
       const messagesConsumed = 2;
       renderComponent({ consumptionStats: { messagesConsumed } });
       expect(
-        screen.getByText(`${messagesConsumed} messages consumed`)
+        screen.getByText(`${messagesConsumed} 条已消费消息`)
       ).toBeInTheDocument();
     });
 
     it('should check messages consume empty state', () => {
       renderComponent({ consumptionStats: {} });
-      expect(screen.getByText(`messages consumed`)).toBeInTheDocument();
+      expect(screen.getByText(`条已消费消息`)).toBeInTheDocument();
     });
 
     it('should check Bytes consumed text', () => {
       const bytesConsumed = 2;
       renderComponent({ consumptionStats: { bytesConsumed } });
-      expect(screen.getByText(`${bytesConsumed} Bytes`)).toBeInTheDocument();
+      expect(screen.getByText(`${bytesConsumed} 字节`)).toBeInTheDocument();
     });
 
     it('should check Bytes consumed text empty state', () => {
       renderComponent({ consumptionStats: {} });
-      expect(screen.getByText('0 Bytes')).toBeInTheDocument();
+      expect(screen.getByText('0 字节')).toBeInTheDocument();
     });
 
     it('should check filter error is visible', () => {
       const filterApplyErrors = 2;
       renderComponent({ consumptionStats: { filterApplyErrors } });
       expect(
-        screen.getByText(`${filterApplyErrors} errors`)
+        screen.getByText(`${filterApplyErrors} 个错误`)
       ).toBeInTheDocument();
     });
 
     it('should check Bytes consumed text empty state', () => {
       renderComponent({ consumptionStats: {} });
-      expect(screen.queryByTitle('Errors')).not.toBeInTheDocument();
+      expect(screen.queryByTitle('错误')).not.toBeInTheDocument();
     });
 
     it('should check if the abortFetch Data is being called when clicked', async () => {
@@ -109,7 +109,7 @@ describe('FiltersMetrics', () => {
         mode: PollingMode.TAILING,
       });
 
-      const btn = screen.getByText(/stop loading/i);
+      const btn = screen.getByText(/停止加载/i);
       expect(btn).toBeInTheDocument();
 
       await userEvent.click(btn);

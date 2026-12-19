@@ -126,7 +126,7 @@ describe('Table', () => {
     renderComponent({ data: [] });
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getAllByRole('row').length).toEqual(2);
-    expect(screen.getByText('No rows found')).toBeInTheDocument();
+    expect(screen.getByText('暂无数据')).toBeInTheDocument();
   });
 
   it('renders empty table with custom message', () => {
@@ -140,7 +140,7 @@ describe('Table', () => {
   it('renders SizeCell', () => {
     renderComponent();
     expect(screen.getByText('1 KB')).toBeInTheDocument();
-    expect(screen.getByText('3 Bytes')).toBeInTheDocument();
+    expect(screen.getByText('3 字节')).toBeInTheDocument();
     expect(screen.getByText('49 KB')).toBeInTheDocument();
     expect(screen.getByText('1 MB')).toBeInTheDocument();
   });
@@ -170,7 +170,7 @@ describe('Table', () => {
   describe('ExpanderCell', () => {
     it('renders button', async () => {
       renderComponent({ getRowCanExpand: () => true });
-      const btns = screen.getAllByRole('button', { name: 'Expand row' });
+      const btns = screen.getAllByRole('button', { name: '展开行' });
       expect(btns.length).toEqual(data.length);
 
       expect(screen.queryByText('I am expanded row')).not.toBeInTheDocument();
@@ -183,7 +183,7 @@ describe('Table', () => {
     it('does not render button', () => {
       renderComponent({ getRowCanExpand: () => false });
       expect(
-        screen.queryByRole('button', { name: 'Expand row' })
+        screen.queryByRole('button', { name: '展开行' })
       ).not.toBeInTheDocument();
       expect(screen.queryByText('I am expanded row')).not.toBeInTheDocument();
     });
@@ -191,9 +191,9 @@ describe('Table', () => {
 
   it('renders TagCell', () => {
     renderComponent();
-    expect(screen.getByText(data[0].tag)).toBeInTheDocument();
-    expect(screen.getByText(data[1].tag)).toBeInTheDocument();
-    expect(screen.getByText(data[2].tag)).toBeInTheDocument();
+    expect(screen.getByText('运行中（RUNNING）')).toBeInTheDocument();
+    expect(screen.getByText('失败（FAILED）')).toBeInTheDocument();
+    expect(screen.getByText('无成员（EMPTY）')).toBeInTheDocument();
     expect(screen.getByText(data[3].tag)).toBeInTheDocument();
   });
 
@@ -213,8 +213,8 @@ describe('Table', () => {
 
       // Check it renders page buttons
       const firstBtn = screen.getByRole('button', { name: '⇤' });
-      const prevBtn = screen.getByRole('button', { name: '← Previous' });
-      const nextBtn = screen.getByRole('button', { name: 'Next →' });
+      const prevBtn = screen.getByRole('button', { name: '← 上一页' });
+      const nextBtn = screen.getByRole('button', { name: '下一页 →' });
       const lastBtn = screen.getByRole('button', { name: '⇥' });
 
       expect(firstBtn).toBeInTheDocument();
@@ -245,7 +245,7 @@ describe('Table', () => {
 
     describe('Go To page', () => {
       const getGoToPageInput = () =>
-        screen.getByRole('spinbutton', { name: 'Go to page:' });
+        screen.getByRole('spinbutton', { name: '跳转到页码' });
 
       beforeEach(() => {
         renderComponent({ path: '?perPage=1' });
@@ -267,7 +267,7 @@ describe('Table', () => {
         const goToPage = getGoToPageInput();
         await userEvent.type(goToPage, '5');
         expect(goToPage).toHaveValue(15);
-        expect(screen.getByText('No rows found')).toBeInTheDocument();
+        expect(screen.getByText('暂无数据')).toBeInTheDocument();
       });
       it('does not update page on Go To page change if page is not a number', async () => {
         const goToPage = getGoToPageInput();

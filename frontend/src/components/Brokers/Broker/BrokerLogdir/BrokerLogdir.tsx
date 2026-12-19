@@ -12,10 +12,10 @@ const BrokerLogdir: React.FC = () => {
 
   const columns = React.useMemo<ColumnDef<BrokersLogdirs>[]>(
     () => [
-      { header: 'Name', accessorKey: 'name' },
-      { header: 'Error', accessorKey: 'error' },
+      { header: '名称', accessorKey: 'name' },
+      { header: '错误', accessorKey: 'error' },
       {
-        header: 'Topics',
+        header: 'Topic 列表',
         accessorKey: 'topics',
         cell: ({ getValue }) =>
           getValue<BrokersLogdirs['topics']>()?.length || 0,
@@ -23,7 +23,7 @@ const BrokerLogdir: React.FC = () => {
       },
       {
         id: 'partitions',
-        header: 'Partitions',
+        header: '分区数',
         accessorKey: 'topics',
         cell: ({ getValue }) => {
           const topics = getValue<BrokersLogdirs['topics']>();
@@ -45,7 +45,7 @@ const BrokerLogdir: React.FC = () => {
     <Table
       data={data || []}
       columns={columns}
-      emptyMessage="Log dir data not available"
+      emptyMessage="暂无日志目录数据"
       enableSorting
     />
   );

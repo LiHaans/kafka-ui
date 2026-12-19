@@ -108,14 +108,14 @@ const MessageContent: React.FC<MessageContentProps> = ({
                 type="button"
                 onClick={handleHeadersTabClick}
               >
-                Headers
+                消息头
               </S.Tab>
               <Button
                 type="button"
                 buttonSize="M"
                 buttonType="text"
                 onClick={copyToClipboard}
-                aria-label={`Copy ${activeTab} to clipboard`}
+                aria-label={`复制 ${activeTab} 到剪贴板`}
               >
                 <ClipboardIcon />
               </Button>
@@ -128,7 +128,7 @@ const MessageContent: React.FC<MessageContentProps> = ({
           </S.ContentBox>
           <S.MetadataWrapper>
             <S.Metadata>
-              <S.MetadataLabel>Timestamp</S.MetadataLabel>
+              <S.MetadataLabel>时间戳</S.MetadataLabel>
               <span>
                 <S.MetadataValue>
                   {formatTimestamp({
@@ -137,17 +137,17 @@ const MessageContent: React.FC<MessageContentProps> = ({
                     withMilliseconds: true,
                   })}
                 </S.MetadataValue>
-                <S.MetadataMeta>Timestamp type: {timestampType}</S.MetadataMeta>
+                <S.MetadataMeta>时间戳类型 {timestampType}</S.MetadataMeta>
               </span>
             </S.Metadata>
             <Serde
-              title="Key Serde"
+              title="Key SerDe"
               serde={keySerde}
               size={keySize}
               properties={keyDeserializeProperties}
             />
             <Serde
-              title="Value Serde"
+              title="Value SerDe"
               serde={valueSerde}
               size={contentSize}
               properties={valueDeserializeProperties}

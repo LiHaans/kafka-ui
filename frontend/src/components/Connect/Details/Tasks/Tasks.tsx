@@ -21,10 +21,10 @@ const Tasks: React.FC = () => {
   const columns = React.useMemo<ColumnDef<Task>[]>(
     () => [
       { header: 'ID', accessorKey: 'status.id' },
-      { header: 'Worker', accessorKey: 'status.workerId' },
-      { header: 'State', accessorKey: 'status.state', cell: TagCell },
+      { header: '工作节点', accessorKey: 'status.workerId' },
+      { header: '状态', accessorKey: 'status.state', cell: TagCell },
       {
-        header: 'Trace',
+        header: '跟踪信息',
         accessorKey: 'status.trace',
         enableSorting: false,
         cell: ({ getValue }) => {
@@ -48,7 +48,7 @@ const Tasks: React.FC = () => {
     <Table
       columns={columns}
       data={data}
-      emptyMessage="No tasks found"
+      emptyMessage="暂无任务"
       enableSorting
       getRowCanExpand={(row) => {
         const { trace } = row.original.status;

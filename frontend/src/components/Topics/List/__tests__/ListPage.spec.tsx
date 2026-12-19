@@ -35,7 +35,7 @@ describe('ListPage Component', () => {
       renderComponent();
     });
     it('handles switch of Internal Topics visibility', async () => {
-      const switchInput = screen.getByLabelText('Show Internal Topics');
+      const switchInput = screen.getByLabelText('显示内部 Topic');
       expect(switchInput).toBeInTheDocument();
 
       expect(global.localStorage.getItem('hideInternalTopics')).toBeNull();

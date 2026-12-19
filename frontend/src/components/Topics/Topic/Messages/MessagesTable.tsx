@@ -89,21 +89,19 @@ const MessagesTable: React.FC<MessagesTableProps> = ({
           <tr>
             <TableHeaderCell> </TableHeaderCell>
             <TableHeaderCell title="Offset" />
-            <TableHeaderCell title="Partition" />
-            <TableHeaderCell title="Timestamp" />
+            <TableHeaderCell title="分区" />
+            <TableHeaderCell title="时间戳" />
             <TableHeaderCell
               title="Key"
-              previewText={`Preview ${
-                keyFilters.length ? `(${keyFilters.length} selected)` : ''
+              previewText={`预览 ${
+                keyFilters.length ? `(${keyFilters.length} 项已选)` : ''
               }`}
               onPreview={() => setPreviewFor('key')}
             />
             <TableHeaderCell
               title="Value"
-              previewText={`Preview ${
-                contentFilters.length
-                  ? `(${contentFilters.length} selected)`
-                  : ''
+              previewText={`预览 ${
+                contentFilters.length ? `(${contentFilters.length} 项已选)` : ''
               }`}
               onPreview={() => setPreviewFor('content')}
             />
@@ -133,7 +131,7 @@ const MessagesTable: React.FC<MessagesTableProps> = ({
           )}
           {messages.length === 0 && !isFetching && (
             <tr>
-              <td colSpan={10}>No messages found</td>
+              <td colSpan={10}>暂无消息</td>
             </tr>
           )}
         </tbody>
@@ -146,7 +144,7 @@ const MessagesTable: React.FC<MessagesTableProps> = ({
             buttonSize="L"
             onClick={paginate}
           >
-            Next →
+            下一页 →
           </Button>
         </S.Pages>
       </S.Pagination>

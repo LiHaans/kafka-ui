@@ -122,10 +122,7 @@ describe('Topics hooks', () => {
         retentionMs: 0,
         retentionBytes: 0,
         maxMessageBytes: 0,
-        customParams: {
-          byIndex: {},
-          allIndexes: [],
-        },
+        customParams: [],
       };
       await act(() => {
         result.current.mutateAsync(formData);

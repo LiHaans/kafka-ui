@@ -26,7 +26,7 @@ const KSQL = () => {
       <SectionHeader
         title="KSQL DB"
         adding={!configOpen}
-        addButtonText="Configure KSQL DB"
+        addButtonText="配置 KSQL DB"
         onClick={toggleConfig}
       />
       {configOpen && (
@@ -38,8 +38,8 @@ const KSQL = () => {
             placeholder="http://localhost:8088"
             withError
           />
-          <Credentials prefix="ksql" title="Is KSQL DB secured with auth?" />
-          <SSLForm prefix="ksql.keystore" title="KSQL DB Keystore" />
+          <Credentials prefix="ksql" title="KSQL DB 是否启用认证？" />
+          <SSLForm prefix="ksql.keystore" title="KSQL DB 密钥库" />
         </>
       )}
     </>

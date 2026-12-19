@@ -38,8 +38,8 @@ const ClusterConfigForm = React.lazy(() => import('widgets/ClusterConfigForm'));
 const ErrorPage = React.lazy(() => import('components/ErrorPage/ErrorPage'));
 
 const queryCache = new QueryCache({
-  onError: (error) => {
-    showServerError(error as unknown as Response);
+  onError: (error, query) => {
+    if (!query.meta?.inlineError) showServerError(error);
   },
 });
 
@@ -55,11 +55,6 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       networkMode: 'offlineFirst',
-    },
-    mutations: {
-      onError(error) {
-        showServerError(error as unknown as Response);
-      },
     },
   },
 });
@@ -98,9 +93,7 @@ const App: React.FC = () => {
                         />
                         <Route
                           path={accessErrorPage}
-                          element={
-                            <ErrorPage status={403} text="Access is Denied" />
-                          }
+                          element={<ErrorPage status={403} text="访问被拒绝" />}
                         />
                         <Route path={errorPage} element={<ErrorPage />} />
                         <Route

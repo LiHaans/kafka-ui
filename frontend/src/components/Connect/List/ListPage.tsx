@@ -38,7 +38,7 @@ const ListPage: React.FC = () => {
       <S.Search hasInput>
         <Search
           key={clusterName}
-          placeholder="Search by Connect Name, Status or Type"
+          placeholder="按连接名称、状态或类型搜索"
           extraActions={<Fts resourceName="connects" />}
         />
       </S.Search>

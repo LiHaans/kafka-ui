@@ -28,17 +28,17 @@ const AuthenticationMethods: React.FC<{ method: string }> = ({ method }) => {
       return (
         <>
           <Input
-            label="Kerberos service name"
+            label="Kerberos 服务名称"
             type="text"
             name="auth.props.saslKerberosServiceName"
             withError
           />
-          <Checkbox name="auth.props.storeKey" label="Store Key" />
-          <Fileupload name="auth.props.keyTabFile" label="Key Tab (optional)" />
+          <Checkbox name="auth.props.storeKey" label="存储密钥" />
+          <Fileupload name="auth.props.keyTabFile" label="密钥表（可选）" />
           <Input
             type="text"
             name="auth.props.principal"
-            label="Principal *"
+            label="主体 Principal *"
             withError
           />
         </>
@@ -46,7 +46,7 @@ const AuthenticationMethods: React.FC<{ method: string }> = ({ method }) => {
     case 'SASL/OAUTHBEARER':
       return (
         <Input
-          label="Unsecured Login String Claim_sub *"
+          label="未签名登录声明 sub *"
           type="text"
           name="auth.props.unsecuredLoginStringClaim_sub"
           withError
@@ -61,13 +61,13 @@ const AuthenticationMethods: React.FC<{ method: string }> = ({ method }) => {
       return (
         <>
           <Input
-            label="Token Id"
+            label="令牌 ID"
             type="text"
             name="auth.props.tokenId"
             withError
           />
           <Input
-            label="Token Value *"
+            label="令牌值 *"
             type="text"
             name="auth.props.tokenValue"
             withError
@@ -78,25 +78,25 @@ const AuthenticationMethods: React.FC<{ method: string }> = ({ method }) => {
       return (
         <>
           <Input
-            label="AWS Profile Name"
+            label="AWS 配置名称"
             type="text"
             name="auth.props.awsProfileName"
             withError
           />
           <Input
-            label="AWS Role Arn"
+            label="AWS 角色 ARN"
             type="text"
             name="auth.props.awsRoleArn"
             withError
           />
           <Input
-            label="AWS Role Session Name"
+            label="AWS 角色会话名称"
             type="text"
             name="auth.props.awsRoleSessionName"
             withError
           />
           <Input
-            label="AWS STS Region"
+            label="AWS STS 区域"
             type="text"
             name="auth.props.awsStsRegion"
             withError
@@ -104,7 +104,7 @@ const AuthenticationMethods: React.FC<{ method: string }> = ({ method }) => {
         </>
       );
     case 'mTLS':
-      return <SSLForm prefix="auth.keystore" title="Keystore" />;
+      return <SSLForm prefix="auth.keystore" title="密钥库" />;
     default:
       return null;
   }

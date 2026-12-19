@@ -32,6 +32,9 @@ export const NavbarBrand = styled.div`
 export const SocialLink = styled.a(
   ({ theme: { icons } }) => css`
     display: block;
+    @media (max-width: 820px) {
+      display: none;
+    }
     margin-top: 5px;
     cursor: pointer;
     fill: ${icons.discord.normal};
@@ -71,6 +74,17 @@ export const NavbarSocial = styled.div`
   align-items: center;
   gap: 10px;
   margin: 5px 10px 5px;
+  @media (max-width: 650px) {
+    gap: 4px;
+    > :first-child {
+      display: none;
+    }
+  }
+  @media (max-width: 360px) {
+    > :nth-child(2) {
+      display: none;
+    }
+  }
 `;
 
 export const NavbarItem = styled.div`
@@ -81,6 +95,9 @@ export const NavbarItem = styled.div`
   align-items: center;
   line-height: 1.5;
   padding: 0.5rem 0.75rem;
+  @media (max-width: 960px) {
+    display: none;
+  }
 `;
 
 export const Hyperlink = styled(Link)(
@@ -100,6 +117,11 @@ export const Hyperlink = styled(Link)(
     font-style: normal;
     font-weight: bold;
     font-size: 22px;
+    @media (max-width: 600px) {
+      font-size: 17px;
+      gap: 4px;
+      padding-inline: 3px;
+    }
     line-height: 16px;
     color: ${theme.default.color.normal};
 

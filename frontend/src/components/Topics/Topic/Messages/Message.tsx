@@ -135,7 +135,7 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
             {keySerde === 'Fallback' && (
               <Tooltip
                 value={<WarningRedIcon />}
-                content="Fallback serde was used"
+                content="已使用备用 SerDe"
                 placement="left"
               />
             )}
@@ -148,7 +148,7 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
                 {valueSerde === 'Fallback' && (
                   <Tooltip
                     value={<WarningRedIcon />}
-                    content="Fallback serde was used"
+                    content="已使用备用 SerDe"
                     placement="left"
                   />
                 )}
@@ -159,17 +159,14 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
         <td style={{ width: '5%' }}>
           <div style={{ visibility: vEllipsisOpen ? 'visible' : 'hidden' }}>
             <Dropdown>
-              <DropdownItem
-                aria-label="Copy to clipboard"
-                onClick={copyToClipboard}
-              >
-                Copy to clipboard
+              <DropdownItem aria-label="复制到剪贴板" onClick={copyToClipboard}>
+                复制到剪贴板
               </DropdownItem>
-              <DropdownItem aria-label="Save as a file" onClick={saveFile}>
-                Save as a file
+              <DropdownItem aria-label="保存为文件" onClick={saveFile}>
+                保存为文件
               </DropdownItem>
               <ActionDropdownItem
-                aria-label="Reproduce message"
+                aria-label="重新发送消息"
                 onClick={() => {
                   openSidebarWithMessage(message);
                 }}
@@ -179,7 +176,7 @@ const Message: React.FC<Props> = ({ message, keyFilters, contentFilters }) => {
                   value: topicName,
                 }}
               >
-                Reproduce message
+                重新发送消息
               </ActionDropdownItem>
             </Dropdown>
           </div>

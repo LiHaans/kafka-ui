@@ -82,7 +82,7 @@ export const useDeleteConsumerGroupMutation = ({
       api.deleteConsumerGroup({ clusterName, id: consumerGroupID }),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Consumer ${consumerGroupID} group deleted`,
+        message: `消费组 ${consumerGroupID}已删除`,
       });
       queryClient.invalidateQueries({
         queryKey: ['clusters', clusterName, 'consumerGroups'],
@@ -105,7 +105,7 @@ export const useResetConsumerGroupOffsetsMutation = ({
       }),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Consumer ${consumerGroupID} group offsets reset`,
+        message: `消费组 ${consumerGroupID} Offset 已重置`,
       });
       queryClient.invalidateQueries({
         queryKey: ['clusters', clusterName, 'consumerGroups'],
@@ -128,7 +128,7 @@ export const useDeleteConsumerGroupOffsetsMutation = ({
       }),
     onSuccess: (_, topicName) => {
       showSuccessAlert({
-        message: `Consumer ${consumerGroupID} group offsets in topic ${topicName} deleted`,
+        message: `消费组 ${consumerGroupID}在 Topic ${topicName} 上的 Offset 已删除`,
       });
       queryClient.invalidateQueries({
         queryKey: ['clusters', clusterName, 'consumerGroups'],

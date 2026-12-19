@@ -90,7 +90,7 @@ const Topic: React.FC = () => {
     topicName,
   });
 
-  const { isReadOnly, isTopicDeletionAllowed } =
+  const { isReadOnly, isTopicDeletionAllowed, hasAclViewConfigured } =
     React.useContext(ClusterContext);
 
   const deleteTopicHandler = async () => {
@@ -109,7 +109,7 @@ const Topic: React.FC = () => {
     <>
       <ResourcePageHeading
         text={topicName}
-        backText="Topics"
+        backText="Topic 列表"
         backTo={clusterTopicsPath(clusterName)}
         documentTitle={getTopicPageTitle(pathname, clusterName, topicName)}
       >
@@ -124,7 +124,7 @@ const Topic: React.FC = () => {
             value: topicName,
           }}
         >
-          Produce Message
+          发送消息
         </ActionButton>
         <Dropdown disabled={isReadOnly || data?.internal}>
           <ActionDropdownItem
@@ -135,17 +135,17 @@ const Topic: React.FC = () => {
               value: topicName,
             }}
           >
-            Edit settings
+            编辑设置
             <DropdownItemHint>
-              Pay attention! This operation has
+              注意，此操作将造成
               <br />
-              especially important consequences.
+              不可逆的影响。
             </DropdownItemHint>
           </ActionDropdownItem>
 
           <ActionDropdownItem
             onClick={clearTopicMessagesHandler}
-            confirm="Are you sure want to clear topic messages?"
+            confirm="确认清空此 Topic 的消息？此操作无法撤销。"
             disabled={!canCleanup}
             danger
             permission={{
@@ -154,11 +154,11 @@ const Topic: React.FC = () => {
               value: topicName,
             }}
           >
-            Clear messages
+            清空消息
             <DropdownItemHint>
-              Clearing messages is only allowed for topics
+              仅支持清空采用
               <br />
-              with DELETE policy
+              delete 策略的 Topic
             </DropdownItemHint>
           </ActionDropdownItem>
 
@@ -166,7 +166,7 @@ const Topic: React.FC = () => {
             onClick={recreateTopic.mutateAsync}
             confirm={
               <>
-                Are you sure want to recreate <b>{topicName}</b> topic?
+                确认重建 <b>{topicName}</b> ？原有消息将丢失。
               </>
             }
             danger
@@ -176,13 +176,13 @@ const Topic: React.FC = () => {
               value: topicName,
             }}
           >
-            Recreate Topic
+            重建 Topic
           </ActionDropdownItem>
           <ActionDropdownItem
             onClick={deleteTopicHandler}
             confirm={
               <>
-                Are you sure want to remove <b>{topicName}</b> topic?
+                确认删除 <b>{topicName}</b> ？原有消息将丢失。
               </>
             }
             disabled={!isTopicDeletionAllowed}
@@ -193,12 +193,12 @@ const Topic: React.FC = () => {
               value: topicName,
             }}
           >
-            Remove Topic
+            删除 Topic
             {!isTopicDeletionAllowed && (
               <DropdownItemHint>
-                The topic deletion is restricted at the broker
+                Broker 已禁止删除 Topic
                 <br />
-                configuration level (delete.topic.enable = false)
+                （delete.topic.enable = false）
               </DropdownItemHint>
             )}
           </ActionDropdownItem>
@@ -223,7 +223,7 @@ const Topic: React.FC = () => {
               className={({ isActive }) => (isActive ? 'is-active' : '')}
               end
             >
-              Overview
+              概览
             </NavLink>
             <ActionNavLink
               to={clusterTopicMessagesRelativePath}
@@ -234,19 +234,19 @@ const Topic: React.FC = () => {
                 value: topicName,
               }}
             >
-              Messages
+              消息
             </ActionNavLink>
             <NavLink
               to={clusterTopicConsumerGroupsRelativePath}
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              Consumers
+              消费组（Consumer Group）
             </NavLink>
             <NavLink
               to={clusterTopicSettingsRelativePath}
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              Settings
+              设置
             </NavLink>
             <ActionNavLink
               to={clusterTopicStatisticsRelativePath}
@@ -257,18 +257,20 @@ const Topic: React.FC = () => {
                 value: topicName,
               }}
             >
-              Statistics
+              统计
             </ActionNavLink>
-            <ActionNavLink
-              to={clusterTopicAclsRelativePath}
-              className={({ isActive }) => (isActive ? 'is-active' : '')}
-              permission={{
-                resource: ResourceType.ACL,
-                action: Action.VIEW,
-              }}
-            >
-              ACLs
-            </ActionNavLink>
+            {hasAclViewConfigured && (
+              <ActionNavLink
+                to={clusterTopicAclsRelativePath}
+                className={({ isActive }) => (isActive ? 'is-active' : '')}
+                permission={{
+                  resource: ResourceType.ACL,
+                  action: Action.VIEW,
+                }}
+              >
+                ACL 授权
+              </ActionNavLink>
+            )}
             {isConnectorsAvailable && (
               <ActionNavLink
                 to={clusterTopicConnectorsRelativePath}
@@ -279,7 +281,7 @@ const Topic: React.FC = () => {
                   value: topicName,
                 }}
               >
-                Connectors
+                连接器
               </ActionNavLink>
             )}
           </Navbar>
@@ -303,7 +305,16 @@ const Topic: React.FC = () => {
                   path={clusterTopicStatisticsRelativePath}
                   element={<Statistics />}
                 />
-                <Route path={clusterTopicAclsRelativePath} element={<Acls />} />
+                <Route
+                  path={clusterTopicAclsRelativePath}
+                  element={
+                    hasAclViewConfigured ? (
+                      <Acls />
+                    ) : (
+                      <p>当前集群未提供 ACL 查询能力</p>
+                    )
+                  }
+                />
                 {isConnectorsAvailable && (
                   <Route
                     path={clusterTopicConnectorsRelativePath}
@@ -319,7 +330,7 @@ const Topic: React.FC = () => {
       <SlidingSidebar
         open={isSidebarOpen}
         onClose={handleCloseSidebar}
-        title="Produce Message"
+        title="发送消息"
       >
         <Suspense fallback={<PageLoader />}>
           <SendMessage

@@ -41,9 +41,9 @@ const ResetOffsets: React.FC = () => {
       <ResourcePageHeading
         text={consumerGroupID}
         backTo={clusterConsumerGroupsPath(routerParams.clusterName)}
-        backText="Consumers"
+        backText="消费组（Consumer Group）"
         documentTitle={buildPageTitle(
-          'Reset Offsets',
+          '重置 Offset',
           consumerGroupID,
           routerParams.clusterName
         )}

@@ -35,7 +35,7 @@ const BatchActionsbar: React.FC<BatchActionsbarProps> = ({
     await clearMessages.mutateAsync(topicName);
   };
   const deleteTopicsHandler = () => {
-    confirm('Are you sure you want to remove selected topics?', async () => {
+    confirm('确认删除所选 Topic 及其全部消息？', async () => {
       try {
         await Promise.all(
           selectedTopics.map((topicName) => deleteTopic.mutateAsync(topicName))
@@ -48,23 +48,20 @@ const BatchActionsbar: React.FC<BatchActionsbarProps> = ({
   };
 
   const purgeTopicsHandler = () => {
-    confirm(
-      'Are you sure you want to purge messages of selected topics?',
-      async () => {
-        try {
-          await Promise.all(
-            selectedTopics.map((topicName) =>
-              clearTopicMessagesHandler(topicName)
-            )
-          );
-          resetRowSelection();
-        } catch {
-          // do nothing;
-        } finally {
-          client.invalidateQueries({ queryKey: topicKeys.all(clusterName) });
-        }
+    confirm('确认清空所选 Topic 的全部消息？', async () => {
+      try {
+        await Promise.all(
+          selectedTopics.map((topicName) =>
+            clearTopicMessagesHandler(topicName)
+          )
+        );
+        resetRowSelection();
+      } catch {
+        // do nothing;
+      } finally {
+        client.invalidateQueries({ queryKey: topicKeys.all(clusterName) });
       }
-    );
+    });
   };
 
   type Tuple = [string, string];
@@ -142,7 +139,7 @@ const BatchActionsbar: React.FC<BatchActionsbarProps> = ({
         disabled={!selectedTopics.length}
         canDoAction={canDeleteSelectedTopics}
       >
-        Delete selected topics
+        删除所选 Topic
       </ActionCanButton>
       <ActionCanButton
         buttonSize="M"
@@ -151,7 +148,7 @@ const BatchActionsbar: React.FC<BatchActionsbarProps> = ({
         canDoAction={canCopySelectedTopic}
         to={getCopyTopicPath()}
       >
-        Copy selected topic
+        复制所选 Topic
       </ActionCanButton>
       <ActionCanButton
         buttonSize="M"
@@ -160,7 +157,7 @@ const BatchActionsbar: React.FC<BatchActionsbarProps> = ({
         disabled={!selectedTopics.length}
         canDoAction={canPurgeSelectedTopics}
       >
-        Purge messages of selected topics
+        清空所选 Topic 的消息
       </ActionCanButton>
     </>
   );

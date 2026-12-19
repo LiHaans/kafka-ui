@@ -1,169 +1,76 @@
 import React from 'react';
 import { ColumnDef } from '@tanstack/react-table';
-import {
-  Action,
-  KafkaAcl,
-  KafkaAclNamePatternType,
-  KafkaAclPermissionEnum,
-  ResourceType,
-} from 'generated-sources';
+import { Link } from 'react-router-dom';
+import { KafkaAcl } from 'generated-sources';
+import { clusterACLPath } from 'lib/paths';
 import BreakableTextCell from 'components/common/NewTable/BreakableTextCell';
-import { ActionPermissionWrapper } from 'components/common/ActionComponent';
-import DeleteIcon from 'components/common/Icons/DeleteIcon';
-import { DefaultTheme } from 'styled-components';
+import { key } from 'components/ACLPage/lib/bindings';
+import { Help, label, patternLabel } from 'components/ACLPage/List/shared';
 
 import * as S from './Table.styled';
 
-const createPrincipalCell = (): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Principal',
-    accessorKey: 'principal',
-    size: 257,
-    cell: BreakableTextCell,
-  };
-};
-
-const createResourceCell = (): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Resource',
-    accessorKey: 'resourceType',
-    cell: ({ getValue }) => (
-      <S.EnumCell>{getValue<string>().toLowerCase()}</S.EnumCell>
-    ),
-    filterFn: 'arrIncludesSome',
-    meta: {
-      filterVariant: 'multi-select',
-    },
-    size: 145,
-  };
-};
-
-const createPatternCell = (): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Pattern',
+export const topicColumns = (clusterName: string): ColumnDef<KafkaAcl>[] => [
+  { header: '授权主体', accessorKey: 'principal', cell: BreakableTextCell },
+  {
+    header: '原始资源 / 匹配方式',
     accessorKey: 'resourceName',
-    cell: ({ getValue, row }) => {
-      let chipType;
-      if (row.original.namePatternType === KafkaAclNamePatternType.PREFIXED) {
-        chipType = 'default';
-      }
-
-      if (row.original.namePatternType === KafkaAclNamePatternType.LITERAL) {
-        chipType = 'secondary';
-      }
-      return (
-        <S.PatternCell>
-          {getValue<string>()}
-          {chipType ? (
-            <S.Chip chipType={chipType}>
-              {row.original.namePatternType.toLowerCase()}
-            </S.Chip>
-          ) : null}
-        </S.PatternCell>
-      );
-    },
+    cell: ({ row: { original } }) => (
+      <S.PatternCell>
+        {original.resourceName}
+        <S.Chip $chipType="secondary">{patternLabel(original)}</S.Chip>
+        <Help
+          param={original.resourceName === '*' ? '*' : original.namePatternType}
+        />
+      </S.PatternCell>
+    ),
     filterFn: 'includesString',
-    meta: {
-      filterVariant: 'text',
-    },
-    size: 257,
-  };
-};
-const createHostCell = (): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Host',
+    meta: { filterVariant: 'text' },
+    size: 230,
+  },
+  {
+    header: '来源 IP',
     accessorKey: 'host',
-    size: 257,
     filterFn: 'includesString',
-    meta: {
-      filterVariant: 'text',
-    },
-  };
-};
-const createOperationCell = (): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Operation',
+    meta: { filterVariant: 'text' },
+  },
+  {
+    header: '操作',
     accessorKey: 'operation',
-    cell: ({ getValue }) => (
-      <S.EnumCell>{getValue<string>().toLowerCase()}</S.EnumCell>
+    cell: ({ row: { original } }) => (
+      <>
+        {label(original.operation)}（{original.operation}）
+        <Help param={original.operation} type={original.resourceType} />
+      </>
     ),
     filterFn: 'arrIncludesSome',
-    meta: {
-      filterVariant: 'multi-select',
-    },
-    size: 121,
-  };
-};
-const createParmissionCell = (): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Permission',
+    meta: { filterVariant: 'multi-select' },
+    size: 200,
+  },
+  {
+    header: '效果',
     accessorKey: 'permission',
-    cell: ({ getValue }) => (
+    size: 100,
+    cell: ({ row: { original } }) => (
       <S.Chip
-        chipType={
-          getValue<string>() === KafkaAclPermissionEnum.ALLOW
-            ? 'success'
-            : 'danger'
-        }
+        $chipType={original.permission === 'ALLOW' ? 'success' : 'danger'}
       >
-        {getValue<string>().toLowerCase()}
+        {label(original.permission)}
       </S.Chip>
     ),
-    size: 111,
-  };
-};
-
-const createNameCell = ({
-  topicName,
-}: {
-  topicName: string;
-}): ColumnDef<KafkaAcl> => {
-  return {
-    header: 'Name',
-    accessorKey: 'name',
-    cell: () => {
-      return <div>{topicName}</div>;
-    },
-  };
-};
-
-const createActionsCell = ({
-  onDelete,
-  theme,
-}: {
-  onDelete: (acl: KafkaAcl | null) => void;
-  theme: DefaultTheme;
-}): ColumnDef<KafkaAcl> => {
-  return {
-    id: 'delete',
-    cell: ({ row }) => {
+  },
+  {
+    id: 'binding',
+    cell: ({ row: { original } }) => {
+      const params = new URLSearchParams({
+        principal: original.principal,
+        binding: key(original),
+      });
       return (
-        <ActionPermissionWrapper
-          onAction={() => onDelete(row.original)}
-          permission={{
-            resource: ResourceType.ACL,
-            action: Action.EDIT,
-          }}
-        >
-          <S.DeleteCell>
-            <div className="show-on-hover">
-              <DeleteIcon fill={theme.acl.table.deleteIcon} />
-            </div>
-          </S.DeleteCell>
-        </ActionPermissionWrapper>
+        <Link to={`${clusterACLPath(clusterName)}?${params}`}>
+          在 ACL 授权中查看
+        </Link>
       );
     },
-    size: 76,
-  };
-};
-
-export {
-  createPrincipalCell,
-  createResourceCell,
-  createPatternCell,
-  createHostCell,
-  createOperationCell,
-  createParmissionCell,
-  createActionsCell,
-  createNameCell,
-};
+    size: 165,
+  },
+];

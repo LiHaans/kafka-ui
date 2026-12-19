@@ -6,11 +6,8 @@ import * as S from './SkewHeader.styled';
 
 const SkewHeader: React.FC = () => (
   <S.CellWrapper>
-    Replicas skew
-    <Tooltip
-      value={<InfoIcon />}
-      content="The divergence from the average brokers' value"
-    />
+    副本分布偏差
+    <Tooltip value={<InfoIcon />} content="与各 Broker 平均值的偏差" />
   </S.CellWrapper>
 );
 

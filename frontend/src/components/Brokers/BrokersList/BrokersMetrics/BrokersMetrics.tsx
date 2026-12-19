@@ -35,28 +35,26 @@ export const BrokersMetrics = ({
 
   return (
     <Metrics.Wrapper>
-      <Metrics.Section title="Uptime">
-        <Metrics.Indicator label="Broker Count">
-          {brokerCount}
-        </Metrics.Indicator>
+      <Metrics.Section title="运行时间">
+        <Metrics.Indicator label="Broker 数量">{brokerCount}</Metrics.Indicator>
 
         <Metrics.Indicator
-          label="Active Controller"
+          label="活动 Controller"
           isAlert={isActiveControllerUnKnown}
         >
           {isActiveControllerUnKnown ? (
-            <S.DangerText>No Active Controller</S.DangerText>
+            <S.DangerText>无活动 Controller</S.DangerText>
           ) : (
             activeControllers
           )}
         </Metrics.Indicator>
 
-        <Metrics.Indicator label="Version">{version}</Metrics.Indicator>
+        <Metrics.Indicator label="版本">{version}</Metrics.Indicator>
       </Metrics.Section>
 
-      <Metrics.Section title="Partitions">
+      <Metrics.Section title="分区数">
         <Metrics.Indicator
-          label="Online"
+          label="在线"
           isAlert
           alertType={partitionIsOffline ? 'error' : 'success'}
         >
@@ -66,14 +64,14 @@ export const BrokersMetrics = ({
             onlinePartitionCount
           )}
           <Metrics.LightText>
-            {` of ${(onlinePartitionCount || 0) + (offlinePartitionCount || 0)}
+            {` / ${(onlinePartitionCount || 0) + (offlinePartitionCount || 0)}
               `}
           </Metrics.LightText>
         </Metrics.Indicator>
 
         <Metrics.Indicator
           label="URP"
-          title="Under replicated partitions"
+          title="副本不足的分区"
           isAlert
           alertType={!underReplicatedPartitionCount ? 'success' : 'error'}
         >
@@ -87,7 +85,7 @@ export const BrokersMetrics = ({
         </Metrics.Indicator>
 
         <Metrics.Indicator
-          label="In Sync Replicas"
+          label="同步副本"
           isAlert
           alertType={areAllInSync ? 'success' : 'error'}
         >
@@ -96,14 +94,14 @@ export const BrokersMetrics = ({
           ) : (
             <Metrics.RedText>{inSyncReplicasCount}</Metrics.RedText>
           )}
-          <Metrics.LightText> of {replicas}</Metrics.LightText>
+          <Metrics.LightText> / {replicas}</Metrics.LightText>
         </Metrics.Indicator>
 
-        <Metrics.Indicator label="Out Of Sync Replicas">
+        <Metrics.Indicator label="未同步副本">
           {outOfSyncReplicasCount}
         </Metrics.Indicator>
 
-        <Metrics.Indicator label="Controller Type">
+        <Metrics.Indicator label="Controller 类型">
           {(() => {
             switch (controller) {
               case ControllerType.KRAFT:
@@ -111,7 +109,7 @@ export const BrokersMetrics = ({
               case ControllerType.ZOOKEEPER:
                 return 'ZooKeeper';
               default:
-                return 'Unknown';
+                return '未知';
             }
           })()}
         </Metrics.Indicator>

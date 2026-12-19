@@ -11,7 +11,7 @@ export const formatTimestamp = ({
   timezone?: string;
   withMilliseconds?: boolean;
 }): string => {
-  if (!timestamp) {
+  if (timestamp === undefined || timestamp === '') {
     return '';
   }
 
@@ -22,19 +22,20 @@ export const formatTimestamp = ({
   }
 
   // browser support
-  const language = navigator.language || navigator.languages[0];
+  const language = 'zh-CN';
 
   const finalTimezone = timezone || getSystemTimezone().value;
 
   const formatOptions: Intl.DateTimeFormatOptions = {
     ...format,
+    hour12: false,
     timeZone: finalTimezone,
   };
 
   let formattedTimestamp = date.toLocaleString(language || [], formatOptions);
 
   if (withMilliseconds) {
-    formattedTimestamp += `.${date.getMilliseconds()}`;
+    formattedTimestamp += `.${String(date.getMilliseconds()).padStart(3, '0')}`;
   }
 
   return formattedTimestamp;
@@ -48,15 +49,15 @@ export const formatMilliseconds = (input = 0) => {
   const hours = Math.floor(minutes / 60);
 
   if (hours > 0) {
-    return `${hours}h ${minutes % 60}m`;
+    return `${hours} 小时 ${minutes % 60} 分钟`;
   }
 
   if (minutes > 0) {
-    return `${minutes}m ${seconds % 60}s`;
+    return `${minutes} 分钟 ${seconds % 60} 秒`;
   }
 
   if (seconds > 0) {
-    return `${seconds}s`;
+    return `${seconds} 秒`;
   }
 
   return `${milliseconds}ms`;
@@ -81,7 +82,7 @@ export const calculateTimer = (startedAt: number) => {
 export const timeAgo = (
   timestamp: number | string | Date | undefined
 ): string => {
-  if (!timestamp) {
+  if (timestamp === undefined || timestamp === '') {
     return '';
   }
 
@@ -97,7 +98,7 @@ export const timeAgo = (
   const diffHours = Math.floor(diffMinutes / 60);
   const diffDays = Math.floor(diffHours / 24);
 
-  const language = navigator.language || navigator.languages[0];
+  const language = 'zh-CN';
   const rtf = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
 
   if (diffSeconds < 60) {

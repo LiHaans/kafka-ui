@@ -1,3 +1,10 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
+import { schemaLabel } from 'lib/parameterHelp/schema';
+import {
+  useGetGlobalCompatibilityLayer,
+  useCreateSchema,
+  useUpdateSchemaCompatibilityLayer,
+} from 'lib/hooks/api/schemas';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm, Controller, FormProvider } from 'react-hook-form';
@@ -21,10 +28,6 @@ import useAppParams from 'lib/hooks/useAppParams';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { FormError } from 'components/common/Input/Input.styled';
 import { ErrorMessage } from '@hookform/error-message';
-import {
-  useCreateSchema,
-  useUpdateSchemaCompatibilityLayer,
-} from 'lib/hooks/api/schemas';
 import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
 
 import * as S from './Edit.styled';
@@ -51,7 +54,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
       newSchema:
         schema?.schemaType === SchemaType.PROTOBUF
           ? yup.string().required()
-          : yup.string().required().isJsonObject('Schema syntax is not valid'),
+          : yup.string().required().isJsonObject('Schema 语法无效'),
     });
   const methods = useForm<NewSchemaSubjectRaw>({
     mode: 'onChange',
@@ -69,6 +72,10 @@ const Form: React.FC<FormProps> = ({ schema }) => {
     control,
     handleSubmit,
   } = methods;
+  const global = useGetGlobalCompatibilityLayer(clusterName, {
+    meta: { inlineError: true },
+    retry: false,
+  });
   const onSubmit = async (props: NewSchemaSubjectRaw) => {
     if (!schema) return;
 
@@ -95,7 +102,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
   return (
     <FormProvider {...methods}>
       <ResourcePageHeading
-        text={`${subject} Edit`}
+        text={`${subject} 编辑`}
         backText="Schema Registry"
         backTo={clusterSchemasPath(clusterName)}
       />
@@ -103,7 +110,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
         <form onSubmit={handleSubmit(onSubmit)}>
           <div>
             <div>
-              <InputLabel>Type</InputLabel>
+              <InputLabel>类型</InputLabel>
               <Controller
                 control={control}
                 rules={{ required: true }}
@@ -125,7 +132,12 @@ const Form: React.FC<FormProps> = ({ schema }) => {
             </div>
 
             <div>
-              <InputLabel>Compatibility level</InputLabel>
+              <InputLabel>兼容级别</InputLabel>
+              <ParameterHelp
+                domain="schema"
+                param={methods.watch('compatibilityLevel') || 'subject'}
+                globalLevel={global.data?.compatibility}
+              />
               <Controller
                 control={control}
                 name="compatibilityLevel"
@@ -138,7 +150,10 @@ const Form: React.FC<FormProps> = ({ schema }) => {
                     disabled={isSubmitting}
                     options={Object.keys(
                       CompatibilityLevelCompatibilityEnum
-                    ).map((level) => ({ value: level, label: level }))}
+                    ).map((level) => ({
+                      value: level,
+                      label: schemaLabel(level),
+                    }))}
                   />
                 )}
               />
@@ -147,7 +162,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
           <S.EditorsWrapper>
             <div>
               <S.EditorContainer>
-                <h4>Latest schema</h4>
+                <h4>最新 Schema</h4>
                 <Editor
                   schemaType={schema?.schemaType}
                   isFixedHeight
@@ -161,7 +176,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
             </div>
             <div>
               <S.EditorContainer>
-                <h4>New schema</h4>
+                <h4>新 Schema</h4>
                 <Controller
                   control={control}
                   name="newSchema"
@@ -185,7 +200,7 @@ const Form: React.FC<FormProps> = ({ schema }) => {
                 type="submit"
                 disabled={!isDirty || isSubmitting || !!errors.newSchema}
               >
-                Submit
+                提交
               </Button>
             </div>
           </S.EditorsWrapper>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { useFormContext } from 'react-hook-form';
-import { MILLISECONDS_IN_WEEK } from 'lib/constants';
 
 import * as S from './TopicForm.styled';
 
@@ -12,7 +11,7 @@ export interface Props {
 
 const TimeToRetainBtn: React.FC<Props> = ({ inputName, text, value }) => {
   const { setValue, watch } = useFormContext();
-  const watchedValue = watch(inputName, MILLISECONDS_IN_WEEK.toString());
+  const watchedValue = watch(inputName);
 
   return (
     <S.Button
@@ -21,6 +20,7 @@ const TimeToRetainBtn: React.FC<Props> = ({ inputName, text, value }) => {
       onClick={() =>
         setValue(inputName, value, {
           shouldDirty: true,
+          shouldValidate: true,
         })
       }
     >

@@ -31,12 +31,12 @@ describe('TopicConsumerGroups', () => {
 
   it('renders empty table if consumer groups payload is empty', async () => {
     await renderComponent([]);
-    expect(screen.getByText('No active consumer groups')).toBeInTheDocument();
+    expect(screen.getByText('暂无活跃消费组')).toBeInTheDocument();
   });
 
   it('renders empty table if consumer groups payload is undefined', async () => {
     await renderComponent();
-    expect(screen.getByText('No active consumer groups')).toBeInTheDocument();
+    expect(screen.getByText('暂无活跃消费组')).toBeInTheDocument();
   });
 
   it('renders table of consumer groups', async () => {

@@ -11,7 +11,7 @@ describe('dateTimeHelpers', () => {
     });
 
     it('should output the correct date', () => {
-      const language = navigator.language || navigator.languages[0];
+      const language = 'zh-CN';
       const date = new Date();
       expect(formatTimestamp({ timestamp: date })).toBe(
         date.toLocaleString(language || [], { hourCycle: 'h23' })

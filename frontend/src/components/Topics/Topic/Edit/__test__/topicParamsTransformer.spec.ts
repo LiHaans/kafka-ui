@@ -1,8 +1,8 @@
 import topicParamsTransformer, {
   getValue,
+  TOPIC_EDIT_FORM_DEFAULT_PROPS,
 } from 'components/Topics/Topic/Edit/topicParamsTransformer';
 import { externalTopicPayload, topicConfigPayload } from 'lib/fixtures/topics';
-import { TOPIC_EDIT_FORM_DEFAULT_PROPS } from 'components/Topics/Topic/Edit/Edit';
 
 const defaultValue = 3232326;
 describe('getValue', () => {
@@ -33,6 +33,7 @@ describe('topicParamsTransformer', () => {
     ).toEqual({
       ...TOPIC_EDIT_FORM_DEFAULT_PROPS,
       name: externalTopicPayload.name,
+      customParams: [{ name: 'compression.type', value: 'producer' }],
     });
   });
   it('returns default partitions config', () => {
@@ -43,11 +44,11 @@ describe('topicParamsTransformer', () => {
       ).partitions
     ).toEqual(TOPIC_EDIT_FORM_DEFAULT_PROPS.partitions);
   });
-  it('returns empty list of custom params', () => {
+  it('keeps an explicit override equal to the inherited value', () => {
     expect(
       topicParamsTransformer(externalTopicPayload, topicConfigPayload)
         .customParams
-    ).toEqual([]);
+    ).toEqual([{ name: 'compression.type', value: 'producer' }]);
   });
   it('returns list of custom params', () => {
     expect(

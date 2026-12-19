@@ -94,31 +94,31 @@ const PreviewModal: React.FC<InfoModalProps> = ({
         </S.EditForm>
       ))}
       <div>
-        <InputLabel htmlFor="previewFormField">Field</InputLabel>
+        <InputLabel htmlFor="previewFormField">字段</InputLabel>
         <Input
           autoFocus
           type="text"
           id="previewFormField"
           min="1"
           value={field}
-          placeholder="Field"
+          placeholder="字段"
           onChange={({ target }) => setField(target?.value)}
         />
-        <FormError>{errors.includes('field') && 'Field is required'}</FormError>
+        <FormError>{errors.includes('field') && '请填写字段'}</FormError>
       </div>
       <div>
-        <InputLabel htmlFor="previewFormJsonPath">Json path</InputLabel>
+        <InputLabel htmlFor="previewFormJsonPath">JSON 路径</InputLabel>
         <Input
           type="text"
           id="previewFormJsonPath"
           min="1"
           value={path}
-          placeholder="Json Path"
+          placeholder="JSON 路径"
           onChange={({ target }) => setPath(target?.value)}
         />
         <FormError>
-          {errors.includes('path') && 'Json path is required'}
-          {errors.includes('invalidPath') && 'Invalid JSONPath syntax'}
+          {errors.includes('path') && '请输入 JSON 路径'}
+          {errors.includes('invalidPath') && 'JSONPath 语法无效'}
         </FormError>
       </div>
       <S.ButtonWrapper>
@@ -128,7 +128,7 @@ const PreviewModal: React.FC<InfoModalProps> = ({
           type="button"
           onClick={toggleIsOpen}
         >
-          Close
+          关闭
         </Button>
         <Button
           buttonSize="M"
@@ -136,7 +136,7 @@ const PreviewModal: React.FC<InfoModalProps> = ({
           type="button"
           onClick={handleOk}
         >
-          Save
+          保存
         </Button>
       </S.ButtonWrapper>
     </S.PreviewModal>

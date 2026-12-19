@@ -14,8 +14,8 @@ import {
 
 describe('pageTitles', () => {
   it('builds titles from non-empty parts', () => {
-    expect(buildPageTitle('Messages', '', 'orders')).toBe(
-      'Messages | orders | Kafbat UI'
+    expect(buildPageTitle('消息', '', 'orders')).toBe(
+      '消息 | orders | Kafbat UI'
     );
   });
 
@@ -26,7 +26,7 @@ describe('pageTitles', () => {
         'local',
         'orders'
       )
-    ).toBe('Messages | orders | local | Kafbat UI');
+    ).toBe('消息 | orders | local | Kafbat UI');
   });
 
   it('maps connector detail routes to section titles', () => {
@@ -37,18 +37,18 @@ describe('pageTitles', () => {
         'main-connect',
         'sink-a'
       )
-    ).toBe('Config | sink-a | local | Kafbat UI');
+    ).toBe('配置 | sink-a | local | Kafbat UI');
   });
 
   it('maps kafka connect list routes to page titles', () => {
     expect(
       getKafkaConnectPageTitle(clusterConnectorsRelativePath, 'local')
-    ).toBe('Connectors | Kafka Connect | local | Kafbat UI');
+    ).toBe('连接器 | Kafka Connect | local | Kafbat UI');
   });
 
   it('maps ksqldb routes to page titles', () => {
     expect(getKsqlDbPageTitle(clusterKsqlDbQueryPath('local'), 'local')).toBe(
-      'Query | KSQL DB | local | Kafbat UI'
+      '查询 | KSQL DB | local | Kafbat UI'
     );
   });
 });

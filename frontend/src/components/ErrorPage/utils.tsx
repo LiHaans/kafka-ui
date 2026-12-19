@@ -10,27 +10,27 @@ export const getErrorInfoByCode = (
   switch (code) {
     case 404:
       return {
-        title: 'Resource not found',
+        title: '未找到资源',
         icon: <NotFoundErrorIcon />,
-        text: `Information about the ${resourceName || 'resource'} cannot be found.`,
+        text: `找不到 ${resourceName || '资源'} 的相关信息。`,
       };
     case 403:
       return {
-        title: 'Access Denied',
+        title: '访问被拒绝',
         icon: <AccessErrorIcon />,
-        text: 'You do not have permission to view this page.',
+        text: '您没有权限查看此页面。',
       };
     case 500:
       return {
-        title: 'Unexpected error',
+        title: '操作异常',
         icon: <UnexpectedErrorIcon />,
-        text: 'An unexpected error occurred. Please try again.',
+        text: '发生意外错误，请稍后重试。',
       };
     default:
       return {
-        title: 'Unexpected error',
+        title: '操作异常',
         icon: <UnexpectedErrorIcon />,
-        text: 'An unexpected error occurred. Please try again.',
+        text: '发生意外错误，请稍后重试。',
       };
   }
 };

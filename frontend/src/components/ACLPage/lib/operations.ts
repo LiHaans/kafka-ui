@@ -1,0 +1,25 @@
+export const operations: Record<string, string[]> = {
+  TOPIC: [
+    'READ',
+    'WRITE',
+    'DESCRIBE',
+    'CREATE',
+    'DELETE',
+    'ALTER',
+    'DESCRIBE_CONFIGS',
+    'ALTER_CONFIGS',
+  ],
+  GROUP: ['READ', 'DESCRIBE', 'DELETE'],
+  CLUSTER: [
+    'DESCRIBE',
+    'CREATE',
+    'ALTER',
+    'DESCRIBE_CONFIGS',
+    'ALTER_CONFIGS',
+    'CLUSTER_ACTION',
+    'IDEMPOTENT_WRITE',
+  ],
+  TRANSACTIONAL_ID: ['WRITE', 'DESCRIBE'],
+  DELEGATION_TOKEN: ['DESCRIBE'],
+  USER: ['CREATE_TOKENS', 'DESCRIBE_TOKENS'],
+};

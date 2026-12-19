@@ -72,7 +72,7 @@ describe('List', () => {
         renderComponent();
       });
       it('renders empty table', () => {
-        expect(screen.getByText('No schemas found')).toBeInTheDocument();
+        expect(screen.getByText('暂无 Schema')).toBeInTheDocument();
       });
     });
     describe('responded with schemas', () => {

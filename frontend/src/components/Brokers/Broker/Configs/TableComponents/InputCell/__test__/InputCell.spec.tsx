@@ -46,27 +46,24 @@ describe('InputCell', () => {
 
   it('switches to InputCellEditMode upon triggering an edit action', async () => {
     const user = userEvent.setup();
-    await user.click(screen.getByLabelText('editAction'));
+    await user.click(screen.getByLabelText('编辑配置'));
     expect(
-      screen.getByRole('textbox', { name: /inputValue/i })
+      screen.getByRole('textbox', { name: /配置值/i })
     ).toBeInTheDocument();
   });
 
   it('calls onUpdate callback with the new value when saved', async () => {
     const user = userEvent.setup();
-    await user.click(screen.getByLabelText('editAction')); // Enter edit mode
-    await user.type(
-      screen.getByRole('textbox', { name: /inputValue/i }),
-      '123'
-    );
-    await user.click(screen.getByRole('button', { name: /confirmAction/i }));
+    await user.click(screen.getByLabelText('编辑配置')); // Enter edit mode
+    await user.type(screen.getByRole('textbox', { name: /配置值/i }), '123');
+    await user.click(screen.getByRole('button', { name: /保存配置/i }));
     expect(mockOnUpdate).toHaveBeenCalledWith(name, 'initialValue123');
   });
 
   it('returns to InputCellViewMode upon canceling an edit', async () => {
     const user = userEvent.setup();
-    await user.click(screen.getByLabelText('editAction')); // Enter edit mode
-    await user.click(screen.getByRole('button', { name: /cancelAction/i }));
+    await user.click(screen.getByLabelText('编辑配置')); // Enter edit mode
+    await user.click(screen.getByRole('button', { name: /取消编辑/i }));
     expect(screen.getByText(initialValue)).toBeInTheDocument(); // Back to view mode
   });
 });

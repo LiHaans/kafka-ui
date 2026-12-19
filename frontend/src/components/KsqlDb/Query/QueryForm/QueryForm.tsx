@@ -120,7 +120,7 @@ const QueryForm: React.FC<QueryFormProps> = ({
                   buttonType="primary"
                   buttonSize="S"
                 >
-                  Clear
+                  清空
                 </Button>
               </S.KSQLInputHeader>
               <Controller
@@ -153,7 +153,7 @@ const QueryForm: React.FC<QueryFormProps> = ({
             </S.Fieldset>
 
             <S.Fieldset>
-              Stream properties:
+              流属性
               {fields.map((field, index) => (
                 <S.InputsContainer key={field.id}>
                   <Input
@@ -171,7 +171,7 @@ const QueryForm: React.FC<QueryFormProps> = ({
                     withError
                   />
                   <IconButtonWrapper
-                    aria-label="deleteProperty"
+                    aria-label="删除属性"
                     onClick={removeProperty(index)}
                   >
                     <CloseCircleIcon aria-hidden />
@@ -186,7 +186,7 @@ const QueryForm: React.FC<QueryFormProps> = ({
                 onClick={appendProperty}
               >
                 <PlusIcon />
-                Add Stream Property
+                添加流属性
               </Button>
             </S.Fieldset>
           </S.KSQLInputsWrapper>
@@ -197,7 +197,7 @@ const QueryForm: React.FC<QueryFormProps> = ({
               disabled={fetching || !isDirty || !hasResults}
               onClick={handleClear}
             >
-              Clear results
+              清空结果
             </Button>
             <Button
               buttonType="primary"
@@ -206,7 +206,7 @@ const QueryForm: React.FC<QueryFormProps> = ({
               disabled={fetching}
               onClick={handleFocus}
             >
-              Execute
+              执行
             </Button>
           </S.ButtonsContainer>
         </form>

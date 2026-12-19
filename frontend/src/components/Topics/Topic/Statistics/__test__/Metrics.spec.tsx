@@ -21,7 +21,7 @@ jest.mock('lib/hooks/api/topics', () => ({
   useAnalyzeTopic: jest.fn(),
 }));
 
-describe('Metrics', () => {
+describe('指标', () => {
   const renderComponent = () => {
     const path = clusterTopicStatisticsPath(clusterName, topicName);
     return render(
@@ -52,7 +52,7 @@ describe('Metrics', () => {
     });
 
     it('renders Stop Analysis button', async () => {
-      const btn = screen.getByRole('button', { name: 'Stop Analysis' });
+      const btn = screen.getByRole('button', { name: '停止分析' });
       expect(btn).toBeInTheDocument();
       await userEvent.click(btn);
       expect(cancelMock).toHaveBeenCalled();
@@ -65,7 +65,7 @@ describe('Metrics', () => {
     });
 
     it('calculate Timer ', () => {
-      expect(screen.getByText('Passed since start')).toBeInTheDocument();
+      expect(screen.getByText('已用时间')).toBeInTheDocument();
     });
   });
 
@@ -81,14 +81,14 @@ describe('Metrics', () => {
       renderComponent();
     });
     it('renders metrics', async () => {
-      const btn = screen.getByRole('button', { name: 'Restart Analysis' });
+      const btn = screen.getByRole('button', { name: '重新分析' });
       expect(btn).toBeInTheDocument();
       expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
       expect(screen.getAllByRole('group').length).toEqual(3);
       expect(screen.getByRole('table')).toBeInTheDocument();
     });
     it('renders restarts analisis', async () => {
-      const btn = screen.getByRole('button', { name: 'Restart Analysis' });
+      const btn = screen.getByRole('button', { name: '重新分析' });
       await waitFor(() => userEvent.click(btn));
       expect(restartMock).toHaveBeenCalled();
     });
@@ -96,14 +96,14 @@ describe('Metrics', () => {
       expect(screen.getByRole('table')).toBeInTheDocument();
       const rows = screen.getAllByRole('row');
       expect(rows.length).toEqual(3);
-      const btns = screen.getAllByRole('button', { name: 'Expand row' });
+      const btns = screen.getAllByRole('button', { name: '展开行' });
       expect(btns.length).toEqual(2);
-      expect(screen.queryByText('Partition stats')).not.toBeInTheDocument();
+      expect(screen.queryByText('分区统计')).not.toBeInTheDocument();
 
       await userEvent.click(btns[0]);
-      expect(screen.getAllByText('Partition stats').length).toEqual(1);
+      expect(screen.getAllByText('分区统计').length).toEqual(1);
       await userEvent.click(btns[1]);
-      expect(screen.getAllByText('Partition stats').length).toEqual(2);
+      expect(screen.getAllByText('分区统计').length).toEqual(2);
     });
   });
 
@@ -124,7 +124,7 @@ describe('Metrics', () => {
     }));
     renderComponent();
     expect(
-      screen.getByRole('button', { name: 'Start Analysis' })
+      screen.getByRole('button', { name: '开始分析' })
     ).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();

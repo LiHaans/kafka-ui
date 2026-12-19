@@ -21,7 +21,7 @@ interface SearchProps {
 }
 
 const Search: React.FC<SearchProps> = ({
-  placeholder = 'Search',
+  placeholder = '搜索',
   disabled = false,
   value,
   onChange,

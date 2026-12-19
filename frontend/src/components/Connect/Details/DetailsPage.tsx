@@ -44,7 +44,7 @@ const DetailsPage: React.FC = () => {
       <ResourcePageHeading
         text={connectorName}
         backTo={clusterConnectorsPath(clusterName)}
-        backText="Connectors"
+        backText="连接器"
         documentTitle={getConnectDetailsPageTitle(
           pathname,
           clusterName,
@@ -65,7 +65,7 @@ const DetailsPage: React.FC = () => {
           className={({ isActive }) => (isActive ? 'is-active' : '')}
           end
         >
-          Tasks
+          任务
         </NavLink>
         <NavLink
           to={clusterConnectConnectorConfigPath(
@@ -75,7 +75,7 @@ const DetailsPage: React.FC = () => {
           )}
           className={({ isActive }) => (isActive ? 'is-active' : '')}
         >
-          Config
+          配置
         </NavLink>
         <NavLink
           to={clusterConnectConnectorTopicsPath(
@@ -85,7 +85,7 @@ const DetailsPage: React.FC = () => {
           )}
           className={({ isActive }) => (isActive ? 'is-active' : '')}
         >
-          Topics
+          Topic 列表
         </NavLink>
       </Navbar>
 
@@ -99,7 +99,7 @@ const DetailsPage: React.FC = () => {
             connector.refetch();
             tasks.refetch();
           }}
-          resourceName={`Connector ${connectorName}`}
+          resourceName={`连接器 ${connectorName}`}
         />
       )}
 

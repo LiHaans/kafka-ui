@@ -39,18 +39,18 @@ jest.mock('lib/hooks/api/kafkaConnect', () => ({
 }));
 
 const expectActionButtonsExists = () => {
-  expect(screen.getByText('Restart Connector')).toBeInTheDocument();
-  expect(screen.getByText('Restart All Tasks')).toBeInTheDocument();
-  expect(screen.getByText('Restart Failed Tasks')).toBeInTheDocument();
-  expect(screen.getByText('Reset Offsets')).toBeInTheDocument();
-  expect(screen.getByText('Delete')).toBeInTheDocument();
+  expect(screen.getByText('重启连接器')).toBeInTheDocument();
+  expect(screen.getByText('重启所有任务')).toBeInTheDocument();
+  expect(screen.getByText('重启失败的任务')).toBeInTheDocument();
+  expect(screen.getByText('重置 Offset')).toBeInTheDocument();
+  expect(screen.getByText('删除')).toBeInTheDocument();
 };
 const afterClickDropDownButton = async () => {
   const dropDownButton = screen.getAllByRole('button');
   await userEvent.click(dropDownButton[1]);
 };
 const afterClickRestartButton = async () => {
-  const dropDownButton = screen.getByText('Restart');
+  const dropDownButton = screen.getByText('重启');
   await userEvent.click(dropDownButton);
 };
 describe('Actions', () => {
@@ -84,13 +84,13 @@ describe('Actions', () => {
       renderComponent();
       await afterClickRestartButton();
       expect(screen.getAllByRole('menuitem').length).toEqual(4);
-      expect(screen.getByText('Resume')).toBeInTheDocument();
-      expect(screen.queryByText('Pause')).not.toBeInTheDocument();
-      expect(screen.queryByText('Stop')).not.toBeInTheDocument();
+      expect(screen.getByText('恢复')).toBeInTheDocument();
+      expect(screen.queryByText('暂停')).not.toBeInTheDocument();
+      expect(screen.queryByText('停止')).not.toBeInTheDocument();
       await afterClickDropDownButton();
-      expect(screen.getByText('Reset Offsets')).toBeInTheDocument();
+      expect(screen.getByText('重置 Offset')).toBeInTheDocument();
       expect(
-        screen.getByRole('menuitem', { name: 'Reset Offsets' })
+        screen.getByRole('menuitem', { name: '重置 Offset' })
       ).toHaveAttribute('aria-disabled');
       expectActionButtonsExists();
     });
@@ -102,13 +102,13 @@ describe('Actions', () => {
       renderComponent();
       await afterClickRestartButton();
       expect(screen.getAllByRole('menuitem').length).toEqual(4);
-      expect(screen.getByText('Resume')).toBeInTheDocument();
-      expect(screen.queryByText('Pause')).not.toBeInTheDocument();
-      expect(screen.queryByText('Stop')).not.toBeInTheDocument();
+      expect(screen.getByText('恢复')).toBeInTheDocument();
+      expect(screen.queryByText('暂停')).not.toBeInTheDocument();
+      expect(screen.queryByText('停止')).not.toBeInTheDocument();
       await afterClickDropDownButton();
-      expect(screen.getByText('Reset Offsets')).toBeInTheDocument();
+      expect(screen.getByText('重置 Offset')).toBeInTheDocument();
       expect(
-        screen.getByRole('menuitem', { name: 'Reset Offsets' })
+        screen.getByRole('menuitem', { name: '重置 Offset' })
       ).not.toHaveAttribute('aria-disabled');
       expectActionButtonsExists();
     });
@@ -120,13 +120,13 @@ describe('Actions', () => {
       renderComponent();
       await afterClickRestartButton();
       expect(screen.getAllByRole('menuitem').length).toEqual(3);
-      expect(screen.queryByText('Resume')).not.toBeInTheDocument();
-      expect(screen.queryByText('Pause')).not.toBeInTheDocument();
-      expect(screen.queryByText('Stop')).not.toBeInTheDocument();
+      expect(screen.queryByText('恢复')).not.toBeInTheDocument();
+      expect(screen.queryByText('暂停')).not.toBeInTheDocument();
+      expect(screen.queryByText('停止')).not.toBeInTheDocument();
       await afterClickDropDownButton();
-      expect(screen.getByText('Reset Offsets')).toBeInTheDocument();
+      expect(screen.getByText('重置 Offset')).toBeInTheDocument();
       expect(
-        screen.getByRole('menuitem', { name: 'Reset Offsets' })
+        screen.getByRole('menuitem', { name: '重置 Offset' })
       ).toHaveAttribute('aria-disabled');
       expectActionButtonsExists();
     });
@@ -138,13 +138,13 @@ describe('Actions', () => {
       renderComponent();
       await afterClickRestartButton();
       expect(screen.getAllByRole('menuitem').length).toEqual(3);
-      expect(screen.queryByText('Resume')).not.toBeInTheDocument();
-      expect(screen.queryByText('Pause')).not.toBeInTheDocument();
-      expect(screen.queryByText('Stop')).not.toBeInTheDocument();
+      expect(screen.queryByText('恢复')).not.toBeInTheDocument();
+      expect(screen.queryByText('暂停')).not.toBeInTheDocument();
+      expect(screen.queryByText('停止')).not.toBeInTheDocument();
       await afterClickDropDownButton();
-      expect(screen.getByText('Reset Offsets')).toBeInTheDocument();
+      expect(screen.getByText('重置 Offset')).toBeInTheDocument();
       expect(
-        screen.getByRole('menuitem', { name: 'Reset Offsets' })
+        screen.getByRole('menuitem', { name: '重置 Offset' })
       ).toHaveAttribute('aria-disabled');
       expectActionButtonsExists();
     });
@@ -156,13 +156,13 @@ describe('Actions', () => {
       renderComponent();
       await afterClickRestartButton();
       expect(screen.getAllByRole('menuitem').length).toEqual(5);
-      expect(screen.queryByText('Resume')).not.toBeInTheDocument();
-      expect(screen.getByText('Pause')).toBeInTheDocument();
-      expect(screen.getByText('Stop')).toBeInTheDocument();
+      expect(screen.queryByText('恢复')).not.toBeInTheDocument();
+      expect(screen.getByText('暂停')).toBeInTheDocument();
+      expect(screen.getByText('停止')).toBeInTheDocument();
       await afterClickDropDownButton();
-      expect(screen.getByText('Reset Offsets')).toBeInTheDocument();
+      expect(screen.getByText('重置 Offset')).toBeInTheDocument();
       expect(
-        screen.getByRole('menuitem', { name: 'Reset Offsets' })
+        screen.getByRole('menuitem', { name: '重置 Offset' })
       ).toHaveAttribute('aria-disabled');
       expectActionButtonsExists();
     });
@@ -178,7 +178,7 @@ describe('Actions', () => {
         renderComponent();
         await afterClickDropDownButton();
         await waitFor(async () =>
-          userEvent.click(screen.getByRole('menuitem', { name: 'Delete' }))
+          userEvent.click(screen.getByRole('menuitem', { name: '删除' }))
         );
         expect(screen.getByRole('dialog')).toBeInTheDocument();
       });
@@ -190,9 +190,7 @@ describe('Actions', () => {
         renderComponent();
         await afterClickDropDownButton();
         await waitFor(async () =>
-          userEvent.click(
-            screen.getByRole('menuitem', { name: 'Reset Offsets' })
-          )
+          userEvent.click(screen.getByRole('menuitem', { name: '重置 Offset' }))
         );
         expect(screen.getByRole('dialog')).toBeInTheDocument();
       });
@@ -205,7 +203,7 @@ describe('Actions', () => {
         renderComponent();
         await afterClickRestartButton();
         await userEvent.click(
-          screen.getByRole('menuitem', { name: 'Restart Connector' })
+          screen.getByRole('menuitem', { name: '重启连接器' })
         );
         expect(restartConnector).toHaveBeenCalledWith(ConnectorAction.RESTART);
       });
@@ -218,7 +216,7 @@ describe('Actions', () => {
         renderComponent();
         await afterClickRestartButton();
         await userEvent.click(
-          screen.getByRole('menuitem', { name: 'Restart All Tasks' })
+          screen.getByRole('menuitem', { name: '重启所有任务' })
         );
         expect(restartAllTasks).toHaveBeenCalledWith(
           ConnectorAction.RESTART_ALL_TASKS
@@ -233,7 +231,7 @@ describe('Actions', () => {
         renderComponent();
         await afterClickRestartButton();
         await userEvent.click(
-          screen.getByRole('menuitem', { name: 'Restart Failed Tasks' })
+          screen.getByRole('menuitem', { name: '重启失败的任务' })
         );
         expect(restartFailedTasks).toHaveBeenCalledWith(
           ConnectorAction.RESTART_FAILED_TASKS
@@ -247,7 +245,7 @@ describe('Actions', () => {
         }));
         renderComponent();
         await afterClickRestartButton();
-        await userEvent.click(screen.getByRole('menuitem', { name: 'Pause' }));
+        await userEvent.click(screen.getByRole('menuitem', { name: '暂停' }));
         expect(pauseConnector).toHaveBeenCalledWith(ConnectorAction.PAUSE);
       });
 
@@ -258,7 +256,7 @@ describe('Actions', () => {
         }));
         renderComponent();
         await afterClickRestartButton();
-        await userEvent.click(screen.getByRole('menuitem', { name: 'Stop' }));
+        await userEvent.click(screen.getByRole('menuitem', { name: '停止' }));
         expect(stopConnector).toHaveBeenCalledWith(ConnectorAction.STOP);
       });
 
@@ -272,7 +270,7 @@ describe('Actions', () => {
         }));
         renderComponent();
         await afterClickRestartButton();
-        await userEvent.click(screen.getByRole('menuitem', { name: 'Resume' }));
+        await userEvent.click(screen.getByRole('menuitem', { name: '恢复' }));
         expect(resumeConnector).toHaveBeenCalledWith(ConnectorAction.RESUME);
       });
 
@@ -286,7 +284,7 @@ describe('Actions', () => {
         }));
         renderComponent();
         await afterClickRestartButton();
-        await userEvent.click(screen.getByRole('menuitem', { name: 'Resume' }));
+        await userEvent.click(screen.getByRole('menuitem', { name: '恢复' }));
         expect(resumeConnector).toHaveBeenCalledWith(ConnectorAction.RESUME);
       });
     });

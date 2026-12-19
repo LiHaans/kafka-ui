@@ -26,24 +26,24 @@ const Authentication: React.FC = () => {
   return (
     <>
       <SectionHeader
-        title="Authentication"
+        title="身份验证"
         adding={!configOpen}
-        addButtonText="Configure Authentication"
+        addButtonText="配置身份验证"
         onClick={toggle}
       />
       {configOpen && (
         <>
           <ControlledSelect
             name="auth.method"
-            label="Authentication Method"
-            placeholder="Select authentication method"
+            label="认证方式"
+            placeholder="选择认证方式"
             options={AUTH_OPTIONS}
           />
           {hasSecurityProtocolField && (
             <ControlledSelect
               name="auth.securityProtocol"
-              label="Security Protocol"
-              placeholder="Select security protocol"
+              label="安全协议"
+              placeholder="选择安全协议"
               options={SECURITY_PROTOCOL_OPTIONS}
             />
           )}

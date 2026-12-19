@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React from 'react';
 import { type BrokerConfig, ConfigSource } from 'generated-sources';
 import { createColumnHelper } from '@tanstack/react-table';
@@ -18,7 +19,9 @@ const filterConfigsBySearchQuery =
   (searchQuery: string) => (config: BrokerConfig) => {
     const nameMatch = getConfigFieldMatch(config.name, searchQuery);
     const valueMatch =
-      config.value && getConfigFieldMatch(config.value, searchQuery);
+      !config.isSensitive &&
+      config.value &&
+      getConfigFieldMatch(config.value, searchQuery);
 
     return nameMatch ? true : valueMatch;
   };
@@ -47,9 +50,21 @@ export const getBrokerConfigsTableColumns = (
   const columnHelper = createColumnHelper<BrokerConfigsTableRow>();
 
   return [
-    columnHelper.accessor('name', { header: 'Key' }),
+    columnHelper.accessor('name', {
+      header: '参数名',
+      cell: ({ row }) => (
+        <>
+          {row.original.name}
+          <ParameterHelp
+            domain="broker"
+            param={row.original.name}
+            config={row.original}
+          />
+        </>
+      ),
+    }),
     columnHelper.accessor('value', {
-      header: 'Value',
+      header: '当前值',
       cell: (props) => (
         <BrokerConfigTableComponents.InputCell
           {...props}
@@ -83,14 +98,14 @@ export const getConfigDisplayValue = (
   unit: ConfigUnit | undefined
 ) => {
   if (isSensitive) {
-    return { displayValue: '**********', title: 'Sensitive Value' };
+    return { displayValue: '**********', title: '敏感值' };
   }
 
   if (unit === 'bytes') {
     const intValue = parseInt(value, 10);
     return {
       displayValue: intValue > 0 ? <BytesFormatted value={intValue} /> : value,
-      title: intValue > 0 ? `Bytes: ${value}` : value.toString(),
+      title: intValue > 0 ? `字节数 ${value}` : value.toString(),
     };
   }
 

@@ -12,7 +12,7 @@ const AclsTable: FC<AclsTableProps> = ({ acls, columns }) => {
     <Table
       columns={columns}
       data={acls}
-      emptyMessage="No ACL items found"
+      emptyMessage="暂无 ACL 规则"
       filterPersister={filterPersister}
       enableSorting
     />

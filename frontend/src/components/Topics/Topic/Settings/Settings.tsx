@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React from 'react';
 import Table from 'components/common/NewTable';
 import { RouteParamsClusterTopic } from 'lib/paths';
@@ -38,21 +39,29 @@ const KeyCell: React.FC<CellContext<TopicConfig, unknown>> = ({
   row,
   renderValue,
 }) => {
-  const { defaultValue, value } = row.original;
-  const hasCustomValue = !!defaultValue && value !== defaultValue;
+  const hasCustomValue = row.original.source === 'DYNAMIC_TOPIC_CONFIG';
 
   return (
-    <S.Value $hasCustomValue={hasCustomValue}>{renderValue<string>()}</S.Value>
+    <>
+      <S.Value $hasCustomValue={hasCustomValue}>
+        {renderValue<string>()}
+      </S.Value>
+      <ParameterHelp
+        domain="topic"
+        param={row.original.name}
+        config={row.original}
+      />
+    </>
   );
 };
 
 const ValueCell: React.FC<CellContext<TopicConfig, unknown>> = ({ row }) => {
-  const { name, value, defaultValue, isSensitive } = row.original;
-  const hasCustomValue = !!defaultValue && value !== defaultValue;
+  const { name, value, isSensitive } = row.original;
+  const hasCustomValue = row.original.source === 'DYNAMIC_TOPIC_CONFIG';
 
   if (isSensitive) {
     return (
-      <S.Value $hasCustomValue={hasCustomValue} title="Sensitive Value">
+      <S.Value $hasCustomValue={hasCustomValue} title="敏感值">
         **********
       </S.Value>
     );
@@ -72,15 +81,14 @@ const ValueCell: React.FC<CellContext<TopicConfig, unknown>> = ({ row }) => {
 const DefaultValueCell: React.FC<CellContext<TopicConfig, unknown>> = ({
   row,
 }) => {
-  const { name, value, defaultValue, isSensitive } = row.original;
-  const hasCustomValue = !!defaultValue && value !== defaultValue;
-
-  if (!hasCustomValue) {
-    return <S.DefaultValue />;
-  }
+  const { name, isSensitive } = row.original;
+  const defaultValue =
+    row.original.source === 'DEFAULT_CONFIG'
+      ? row.original.value
+      : row.original.defaultValue;
 
   if (isSensitive) {
-    return <S.DefaultValue title="Sensitive Value">**********</S.DefaultValue>;
+    return <S.DefaultValue title="敏感值">**********</S.DefaultValue>;
   }
 
   const unit = getConfigUnit(name);
@@ -88,7 +96,7 @@ const DefaultValueCell: React.FC<CellContext<TopicConfig, unknown>> = ({
 
   return (
     <S.ValueWrapper>
-      <S.DefaultValue>{defaultValue}</S.DefaultValue>
+      <S.DefaultValue>{defaultValue ?? '未知'}</S.DefaultValue>
       {formattedValue && <S.FormattedValue>{formattedValue}</S.FormattedValue>}
     </S.ValueWrapper>
   );
@@ -101,17 +109,17 @@ const Settings: React.FC = () => {
   const columns = React.useMemo<ColumnDef<TopicConfig>[]>(
     () => [
       {
-        header: 'Key',
+        header: '参数名',
         accessorKey: 'name',
         cell: KeyCell,
       },
       {
-        header: 'Value',
+        header: '当前值',
         accessorKey: 'value',
         cell: ValueCell,
       },
       {
-        header: 'Default Value',
+        header: '默认值',
         accessorKey: 'defaultValue',
         cell: DefaultValueCell,
       },

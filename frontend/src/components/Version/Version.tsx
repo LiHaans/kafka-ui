@@ -31,9 +31,7 @@ const Version: React.FC = () => {
     <S.Wrapper>
       {isLatestRelease === false && (
         <S.OutdatedWarning
-          title={`Your app version is outdated. Latest version is ${
-            versionTag || 'UNKNOWN'
-          }`}
+          title={`当前版本较旧，最新版本为 ${versionTag || 'UNKNOWN'}`}
         >
           <WarningIcon />
         </S.OutdatedWarning>
@@ -42,7 +40,7 @@ const Version: React.FC = () => {
       {commitId && (
         <div>
           <S.CurrentCommitLink
-            title="Current commit"
+            title="当前提交"
             target="__blank"
             href={gitCommitPath(commitId)}
           >

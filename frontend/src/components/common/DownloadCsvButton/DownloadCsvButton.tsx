@@ -47,10 +47,10 @@ export function DownloadCsvButton({
       onClick={handleDownload}
     >
       {isDownloading ? (
-        'Downloading...'
+        '正在下载…'
       ) : (
         <>
-          <ExportIcon /> Export CSV
+          <ExportIcon /> 导出 CSV
         </>
       )}
     </Button>

@@ -1,7 +1,6 @@
 import {
   ApplicationConfigPropertiesKafkaMaskingTypeEnum,
   ConfigurationParameters,
-  ConsumerGroupState,
 } from 'generated-sources';
 
 declare global {
@@ -39,7 +38,7 @@ export const TOPIC_CUSTOM_PARAMS: Record<string, string> = {
   preallocate: 'false',
   'min.cleanable.dirty.ratio': '0.5',
   'index.interval.bytes': '4096',
-  'unclean.leader.election.enable': 'true',
+  'unclean.leader.election.enable': 'false',
   'retention.bytes': '-1',
   'delete.retention.ms': '86400000',
   'segment.ms': '604800000',
@@ -91,7 +90,7 @@ export const AUTH_OPTIONS = [
   { value: 'SASL/PLAIN', label: 'SASL/PLAIN' },
   { value: 'SASL/SCRAM-256', label: 'SASL/SCRAM-256' },
   { value: 'SASL/SCRAM-512', label: 'SASL/SCRAM-512' },
-  { value: 'Delegation tokens', label: 'Delegation tokens' },
+  { value: 'Delegation tokens', label: '委派令牌' },
   { value: 'SASL/LDAP', label: 'SASL/LDAP' },
   { value: 'SASL/AWS IAM', label: 'SASL/AWS IAM' },
   { value: 'SASL/Azure Entra', label: 'SASL/Azure Entra' },
@@ -110,28 +109,17 @@ export const METRICS_OPTIONS = [
 export const MASKING_OPTIONS = [
   {
     value: ApplicationConfigPropertiesKafkaMaskingTypeEnum.MASK,
-    label: 'MASK',
+    label: '掩码',
   },
   {
     value: ApplicationConfigPropertiesKafkaMaskingTypeEnum.REMOVE,
-    label: 'REMOVE',
+    label: '移除',
   },
   {
     value: ApplicationConfigPropertiesKafkaMaskingTypeEnum.REPLACE,
-    label: 'REPLACE',
+    label: '替换',
   },
 ];
-
-export const CONSUMER_GROUP_STATE_TOOLTIPS: Record<ConsumerGroupState, string> =
-  {
-    EMPTY: 'The group exists but has no members.',
-    STABLE: 'Consumers are happily consuming and have assigned partitions.',
-    PREPARING_REBALANCE:
-      'Something has changed, and the reassignment of partitions is required.',
-    COMPLETING_REBALANCE: 'Partition reassignment is in progress.',
-    DEAD: 'The group is going to be removed. It might be due to the inactivity, or the group is being migrated to different group coordinator.',
-    UNKNOWN: '',
-  } as const;
 
 /**
  * @description !! Note !!

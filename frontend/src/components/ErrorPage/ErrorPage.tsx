@@ -16,7 +16,7 @@ interface Props {
 const ErrorPage: React.FC<Props> = ({
   status,
   text,
-  btnText = 'Refresh',
+  btnText = '刷新',
   onClick,
   offsetY = 154,
   resourceName,

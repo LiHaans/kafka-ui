@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import { ErrorMessage } from '@hookform/error-message';
 import { Button } from 'components/common/Button/Button';
 import Input from 'components/common/Input/Input';
@@ -25,89 +26,69 @@ const DangerZone: React.FC<DangerZoneProps> = ({
   defaultReplicationFactor,
 }) => {
   const params = useAppParams<RouteParamsClusterTopic>();
-  const [partitions, setPartitions] = React.useState<number>(defaultPartitions);
-  const [replicationFactor, setReplicationFactor] = React.useState<number>(
-    defaultReplicationFactor
-  );
   const increaseTopicPartitionsCount = useIncreaseTopicPartitionsCount(params);
   const updateTopicReplicationFactor = useUpdateTopicReplicationFactor(params);
 
   const partitionsMethods = useForm({
     defaultValues: {
-      partitions,
+      partitions: defaultPartitions,
     },
   });
 
   const replicationFactorMethods = useForm({
     defaultValues: {
-      replicationFactor,
+      replicationFactor: defaultReplicationFactor,
     },
   });
 
   const confirm = useConfirm();
-  const confirmPartitionsChange = () =>
-    confirm(
-      `Are you sure you want to increase the number of partitions?
-        Do it only if you 100% know what you are doing!`,
-      () =>
-        increaseTopicPartitionsCount.mutateAsync(
-          partitionsMethods.getValues('partitions')
-        )
-    );
-  const confirmReplicationFactorChange = () =>
-    confirm('Are you sure you want to update the replication factor?', () =>
-      updateTopicReplicationFactor.mutateAsync(
-        replicationFactorMethods.getValues('replicationFactor')
-      )
-    );
-
-  const validatePartitions = (data: { partitions: number }) => {
-    if (data.partitions < defaultPartitions) {
+  const validatePartitions = ({ partitions }: { partitions: number }) => {
+    if (partitions <= defaultPartitions) {
       partitionsMethods.setError('partitions', {
         type: 'manual',
-        message: 'You can only increase the number of partitions!',
+        message: '分区数量只能增加！',
       });
-    } else {
-      setPartitions(data.partitions);
-      confirmPartitionsChange();
+      return;
     }
+    confirm(
+      `确认将分区数增至 ${partitions}？分区数量无法减少，按 Key 路由的结果可能改变。`,
+      () => increaseTopicPartitionsCount.mutateAsync(partitions)
+    );
   };
-
-  const validateReplicationFactor = (data: { replicationFactor: number }) => {
-    try {
-      setReplicationFactor(data.replicationFactor);
-      confirmReplicationFactorChange();
-    } catch {
-      // do nothing
-    }
-  };
+  const validateReplicationFactor = ({
+    replicationFactor,
+  }: {
+    replicationFactor: number;
+  }) =>
+    confirm(`确认将副本因子改为 ${replicationFactor}？`, () =>
+      updateTopicReplicationFactor.mutateAsync(replicationFactor)
+    );
 
   return (
     <S.Wrapper>
-      <S.Title>Danger Zone</S.Title>
-      <S.Warning>
-        Change these parameters only if you are absolutely sure what you are
-        doing.
-      </S.Warning>
+      <S.Title>高风险操作</S.Title>
+      <S.Warning>变更可能影响可用性及消息顺序，请先确认影响范围。</S.Warning>
       <div>
         <FormProvider {...partitionsMethods}>
           <S.Form
             onSubmit={partitionsMethods.handleSubmit(validatePartitions)}
-            aria-label="Edit number of partitions"
+            aria-label="修改分区数"
           >
             <div>
-              <InputLabel htmlFor="partitions">
-                Number of partitions *
-              </InputLabel>
+              <InputLabel htmlFor="partitions">分区数 *</InputLabel>
+              <ParameterHelp domain="topic" param="partitions" />
               <Input
                 inputSize="M"
                 type="number"
                 id="partitions"
                 name="partitions"
                 hookFormOptions={{
-                  required: 'Partiotions are required',
+                  valueAsNumber: true,
+                  validate: (v) =>
+                    (Number.isInteger(v) && v > 0) || '请输入正整数',
+                  required: '请输入分区数',
                 }}
-                placeholder="Number of partitions"
+                placeholder="分区数"
               />
             </div>
             <div>
@@ -117,7 +98,7 @@ const DangerZone: React.FC<DangerZoneProps> = ({
                 type="submit"
                 disabled={!partitionsMethods.formState.isDirty}
               >
-                Submit
+                提交
               </Button>
             </div>
           </S.Form>
@@ -133,20 +114,22 @@ const DangerZone: React.FC<DangerZoneProps> = ({
             onSubmit={replicationFactorMethods.handleSubmit(
               validateReplicationFactor
             )}
-            aria-label="Edit replication factor"
+            aria-label="修改副本因子"
           >
             <div>
-              <InputLabel htmlFor="replicationFactor">
-                Replication Factor *
-              </InputLabel>
+              <InputLabel htmlFor="replicationFactor">副本因子 *</InputLabel>
+              <ParameterHelp domain="topic" param="replicationFactor" />
               <Input
                 id="replicationFactor"
                 inputSize="M"
                 type="number"
-                placeholder="Replication Factor"
+                placeholder="副本因子"
                 name="replicationFactor"
                 hookFormOptions={{
-                  required: 'Replication Factor are required',
+                  valueAsNumber: true,
+                  validate: (v) =>
+                    (Number.isInteger(v) && v > 0) || '请输入正整数',
+                  required: '请输入副本因子',
                 }}
               />
             </div>
@@ -157,7 +140,7 @@ const DangerZone: React.FC<DangerZoneProps> = ({
                 type="submit"
                 disabled={!replicationFactorMethods.formState.isDirty}
               >
-                Submit
+                提交
               </Button>
             </div>
           </S.Form>

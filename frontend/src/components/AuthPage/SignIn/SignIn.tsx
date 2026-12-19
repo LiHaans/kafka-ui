@@ -13,7 +13,7 @@ interface Props {
 function SignInForm({ authType, oAuthProviders }: Props) {
   return (
     <S.SignInStyled>
-      <S.SignInTitle>Sign in</S.SignInTitle>
+      <S.SignInTitle>登录</S.SignInTitle>
       {(authType === AuthType.LDAP || authType === AuthType.LOGIN_FORM) && (
         <BasicSignIn />
       )}

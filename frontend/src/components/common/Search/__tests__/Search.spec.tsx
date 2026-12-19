@@ -17,7 +17,7 @@ jest.mock('react-router-dom', () => ({
 
 const placeholder = 'I am a search placeholder';
 
-describe('Search', () => {
+describe('搜索', () => {
   beforeEach(() => {
     (useSearchParams as jest.Mock).mockImplementation(() => [
       new URLSearchParams(),
@@ -39,7 +39,7 @@ describe('Search', () => {
 
   it('when placeholder is not provided', () => {
     render(<Search />);
-    expect(screen.queryByPlaceholderText('Search')).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText('搜索')).toBeInTheDocument();
   });
 
   it('Clear button is not visible by default', async () => {

@@ -32,7 +32,7 @@ describe('UserInfo', () => {
     const dropdown = screen.getByText(username);
     await userEvent.click(dropdown);
 
-    const logout = screen.getByText('Log out');
+    const logout = screen.getByText('退出登录');
     expect(logout).toBeInTheDocument();
   });
 
@@ -47,7 +47,7 @@ describe('UserInfo', () => {
 
     renderComponent();
 
-    const logout = screen.getByText('Log out');
+    const logout = screen.getByText('退出登录');
     expect(logout).toBeInTheDocument();
   });
 
@@ -64,7 +64,7 @@ describe('UserInfo', () => {
     const dropdown = screen.getByText(username);
     await userEvent.click(dropdown);
 
-    const logout = screen.getByText('Log out');
+    const logout = screen.getByText('退出登录');
     expect(logout).toHaveAttribute('href', '/tt-test01/logout');
   });
 

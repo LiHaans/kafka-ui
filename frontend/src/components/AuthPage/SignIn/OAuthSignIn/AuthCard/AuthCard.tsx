@@ -18,9 +18,7 @@ function AuthCard({ serviceName, authPath, Icon = ServiceImage }: Props) {
         <Icon />
         <S.ServiceDataTextContainer>
           <S.ServiceNameStyled>{serviceName}</S.ServiceNameStyled>
-          <S.ServiceTextStyled>
-            Use an account issued by the organization
-          </S.ServiceTextStyled>
+          <S.ServiceTextStyled>请使用组织分配的账号</S.ServiceTextStyled>
         </S.ServiceDataTextContainer>
       </S.ServiceData>
       <S.ServiceButton
@@ -32,7 +30,7 @@ function AuthCard({ serviceName, authPath, Icon = ServiceImage }: Props) {
         }}
         inProgress={isLoading}
       >
-        {!isLoading && `Log in with ${serviceName}`}
+        {!isLoading && `登录方式 ${serviceName}`}
       </S.ServiceButton>
     </S.AuthCardStyled>
   );

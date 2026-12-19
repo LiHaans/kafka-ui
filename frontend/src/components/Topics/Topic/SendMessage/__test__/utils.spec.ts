@@ -53,13 +53,13 @@ describe('SendMessage utils', () => {
     it('should return parsing error data if schema is not parsed with type of key', () => {
       const schema = '{invalid';
       expect(validateBySchema('My Value', schema, 'key')).toEqual([
-        `Error in parsing the "key" field schema`,
+        `无法解析“key”字段的 Schema`,
       ]);
     });
     it('should return parsing error data if schema is not parsed with type of key', () => {
       const schema = '{invalid';
       expect(validateBySchema('My Value', schema, 'content')).toEqual([
-        `Error in parsing the "content" field schema`,
+        `无法解析“content”字段的 Schema`,
       ]);
     });
     it('should return empty error data if schema type is string', () => {
@@ -68,17 +68,17 @@ describe('SendMessage utils', () => {
     });
     it('returns errors on invalid input data', () => {
       expect(validateBySchema('0', defaultSchema, 'key')).toEqual([
-        'Key/minimum - must be >= 1',
+        'Key/minimum 不符合 Schema 约束',
       ]);
     });
     it('returns error on broken key value', () => {
       expect(validateBySchema('{120', defaultSchema, 'key')).toEqual([
-        'Error in parsing the "key" field value',
+        '无法解析“key”字段值',
       ]);
     });
     it('returns error on broken content value', () => {
       expect(validateBySchema('{120', defaultSchema, 'content')).toEqual([
-        'Error in parsing the "content" field value',
+        '无法解析“content”字段值',
       ]);
     });
 

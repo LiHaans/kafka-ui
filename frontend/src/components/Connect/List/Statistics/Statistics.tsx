@@ -17,13 +17,13 @@ const ConnectorsStatistics: FC<ConnectorsStatisticsProps> = ({ isLoading }) => {
   return (
     <Statistics.Container role="group">
       <Statistics.Item
-        title="Connectors"
+        title="连接器"
         count={statistics.connectorsCount}
         warningCount={statistics.failedConnectorsCount}
         isLoading={isLoading}
       />
       <Statistics.Item
-        title="Tasks"
+        title="任务"
         count={statistics.tasksCount}
         warningCount={statistics.failedTasksCount}
         isLoading={isLoading}

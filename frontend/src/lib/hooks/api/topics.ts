@@ -1,4 +1,8 @@
-import React from 'react';
+import {
+  configFields,
+  TopicFormData,
+  TopicFormDataRaw,
+} from 'lib/interfaces/topic';
 import {
   consumerGroupsApiClient,
   messagesApiClient as messagesApi,
@@ -27,18 +31,8 @@ import {
   ListTopicAclsRequest,
   KafkaAcl,
 } from 'generated-sources';
-import {
-  apiFetch,
-  ServerResponse,
-  showServerError,
-  showSuccessAlert,
-} from 'lib/errorHandling';
+import { apiFetch, ServerResponse, showSuccessAlert } from 'lib/errorHandling';
 import { ClusterName } from 'lib/interfaces/cluster';
-import {
-  TopicFormData,
-  TopicFormDataRaw,
-  TopicFormFormattedParams,
-} from 'lib/interfaces/topic';
 
 export const topicKeys = {
   all: (clusterName: ClusterName) =>
@@ -126,53 +120,28 @@ export function useTopicAcls(
   });
 }
 
-const topicReducer = (
-  result: TopicFormFormattedParams,
-  customParam: TopicConfig
-) => {
-  return {
-    ...result,
-    [customParam.name]: customParam.value,
-  };
+const customConfigs = (params: TopicFormData['customParams'] = []) =>
+  Object.fromEntries(params.map(({ name, value }) => [name, value]));
+
+export const formatTopicUpdate = (form: TopicFormDataRaw): TopicUpdate => {
+  const configs = customConfigs(form.customParams);
+  Object.entries(configFields).forEach(([field, name]) => {
+    const value = form[field as keyof typeof configFields];
+    if (value != null && value !== '') configs[name] = String(value);
+  });
+  return { configs };
 };
-const formatTopicCreation = (form: TopicFormData): TopicCreation => {
-  const {
+
+export const formatTopicCreation = (form: TopicFormData): TopicCreation => {
+  const { name, partitions, replicationFactor } = form;
+  return {
     name,
     partitions,
-    replicationFactor,
-    cleanupPolicy,
-    retentionMs,
-    maxMessageBytes,
-    minInSyncReplicas,
-    customParams,
-  } = form;
-
-  const configs = {
-    'cleanup.policy': cleanupPolicy,
-    'retention.ms': retentionMs.toString(),
-    'max.message.bytes': maxMessageBytes.toString(),
-    'min.insync.replicas': minInSyncReplicas.toString(),
-    ...Object.values(customParams || {}).reduce(topicReducer, {}),
+    ...formatTopicUpdate(form),
+    ...(replicationFactor != null && String(replicationFactor) !== ''
+      ? { replicationFactor: Number(replicationFactor) }
+      : {}),
   };
-
-  const cleanConfigs = () => {
-    return Object.fromEntries(
-      Object.entries(configs).filter(([, val]) => val !== '')
-    );
-  };
-
-  const topicsvalue = {
-    name,
-    partitions,
-    configs: cleanConfigs(),
-  };
-
-  return replicationFactor.toString() !== ''
-    ? {
-        ...topicsvalue,
-        replicationFactor,
-      }
-    : topicsvalue;
 };
 
 export function useCreateTopicMutation(clusterName: ClusterName) {
@@ -201,28 +170,6 @@ export function useCreateTopic(clusterName: ClusterName) {
   };
 }
 
-const formatTopicUpdate = (form: TopicFormDataRaw): TopicUpdate => {
-  const {
-    cleanupPolicy,
-    retentionBytes,
-    retentionMs,
-    maxMessageBytes,
-    minInSyncReplicas,
-    customParams,
-  } = form;
-
-  return {
-    configs: {
-      ...Object.values(customParams || {}).reduce(topicReducer, {}),
-      'cleanup.policy': cleanupPolicy,
-      'retention.ms': retentionMs,
-      'retention.bytes': retentionBytes,
-      'max.message.bytes': maxMessageBytes,
-      'min.insync.replicas': minInSyncReplicas,
-    },
-  };
-};
-
 export function useUpdateTopic(props: GetTopicDetailsRequest) {
   const client = useQueryClient();
   return useMutation({
@@ -234,7 +181,7 @@ export function useUpdateTopic(props: GetTopicDetailsRequest) {
     },
     onSuccess: () => {
       showSuccessAlert({
-        message: `Topic successfully updated.`,
+        message: `Topic 已更新`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(props.clusterName) });
     },
@@ -250,7 +197,7 @@ export function useIncreaseTopicPartitionsCount(props: GetTopicDetailsRequest) {
       }),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Number of partitions successfully increased`,
+        message: `已增加分区`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(props.clusterName) });
     },
@@ -266,7 +213,7 @@ export function useUpdateTopicReplicationFactor(props: GetTopicDetailsRequest) {
       }),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Replication factor successfully updated`,
+        message: `副本因子已更新`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(props.clusterName) });
     },
@@ -279,7 +226,7 @@ export function useDeleteTopic(clusterName: ClusterName) {
       api.deleteTopic({ clusterName, topicName }),
     onSuccess: (_, topicName) => {
       showSuccessAlert({
-        message: `Topic ${topicName} successfully deleted!`,
+        message: `Topic ${topicName} 已删除！`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(clusterName) });
     },
@@ -303,7 +250,7 @@ export function useClearTopicMessages(
     onSuccess: (topicName) => {
       showSuccessAlert({
         id: `message-${topicName}-${clusterName}-${partitions}`,
-        message: `${topicName} messages have been successfully cleared!`,
+        message: `${topicName} 的消息已清空！`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(clusterName) });
     },
@@ -316,7 +263,7 @@ export function useRecreateTopic(props: GetTopicDetailsRequest) {
     mutationFn: () => api.recreateTopic(props),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Topic ${props.topicName} successfully recreated!`,
+        message: `Topic ${props.topicName} 已重建！`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(props.clusterName) });
     },
@@ -330,12 +277,9 @@ export function useSendMessage(props: GetTopicDetailsRequest) {
       messagesApi.sendTopicMessages({ ...props, createTopicMessage: message }),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Message successfully sent`,
+        message: `消息已发送`,
       });
       client.invalidateQueries({ queryKey: topicKeys.all(props.clusterName) });
-    },
-    onError: (e) => {
-      showServerError(e as unknown as Response);
     },
   });
 }
@@ -353,12 +297,6 @@ export function useTopicAnalysis(
     throwOnError: true,
     retry: false,
   });
-
-  React.useEffect(() => {
-    if (queryResult.error) {
-      showServerError(queryResult.error as unknown as Response);
-    }
-  }, [queryResult.error]);
 
   return queryResult;
 }
@@ -378,7 +316,7 @@ export function useCancelTopicAnalysis(props: GetTopicDetailsRequest) {
     mutationFn: () => api.cancelTopicAnalysis(props),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Topic analysis canceled`,
+        message: `已取消 Topic 分析`,
       });
       client.invalidateQueries({ queryKey: topicKeys.statistics(props) });
     },

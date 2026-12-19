@@ -32,7 +32,7 @@ const ActionsCell: React.FC<CellContext<Partition, unknown>> = ({ row }) => {
           value: topicName,
         }}
       >
-        Clear Messages
+        清空消息
       </ActionDropdownItem>
     </Dropdown>
   );

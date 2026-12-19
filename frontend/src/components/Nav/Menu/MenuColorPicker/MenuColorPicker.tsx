@@ -28,11 +28,7 @@ const MenuColorPicker = ({ setColorKey }: MenuColorPickerProps) => {
   };
 
   return (
-    <Dropdown
-      aria-label="Color Picker Dropdown"
-      offsetY={5}
-      label={<ColorPickerIcon />}
-    >
+    <Dropdown aria-label="颜色选择菜单" offsetY={5} label={<ColorPickerIcon />}>
       <S.Container>
         {COLOR_KEYS.map((key) => (
           <S.ColorCircle

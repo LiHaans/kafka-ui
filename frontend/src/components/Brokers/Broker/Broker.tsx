@@ -48,7 +48,7 @@ const Broker: React.FC = () => {
       <ResourcePageHeading
         text={`Broker ${brokerId}`}
         backTo={clusterBrokersPath(clusterName)}
-        backText="Brokers"
+        backText="Broker 列表"
       />
 
       {(isLoading || isRefetching) && <PageLoader />}
@@ -65,19 +65,19 @@ const Broker: React.FC = () => {
         <>
           <Metrics.Wrapper>
             <Metrics.Section>
-              <Metrics.Indicator label="Segment Size">
+              <Metrics.Indicator label="日志段大小">
                 <BytesFormatted
                   value={brokerDiskUsage?.segmentSize}
                   precision={2}
                 />
               </Metrics.Indicator>
-              <Metrics.Indicator label="Segment Count">
+              <Metrics.Indicator label="日志段数量">
                 {brokerDiskUsage?.segmentCount}
               </Metrics.Indicator>
-              <Metrics.Indicator label="Port">
+              <Metrics.Indicator label="端口">
                 {brokerItem?.port}
               </Metrics.Indicator>
-              <Metrics.Indicator label="Host">
+              <Metrics.Indicator label="主机名">
                 {brokerItem?.host}
               </Metrics.Indicator>
             </Metrics.Section>
@@ -89,13 +89,13 @@ const Broker: React.FC = () => {
               className={({ isActive }) => (isActive ? 'is-active' : '')}
               end
             >
-              Log directories
+              日志目录
             </NavLink>
             <NavLink
               to={clusterBrokerConfigsPath(clusterName, brokerId)}
               className={({ isActive }) => (isActive ? 'is-active' : '')}
             >
-              Configs
+              配置
             </NavLink>
             <ActionNavLink
               to={clusterBrokerMetricsPath(clusterName, brokerId)}
@@ -105,7 +105,7 @@ const Broker: React.FC = () => {
                 action: Action.VIEW,
               }}
             >
-              Metrics
+              指标
             </ActionNavLink>
           </Navbar>
           <Suspense fallback={<PageLoader />}>

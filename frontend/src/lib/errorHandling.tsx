@@ -1,3 +1,4 @@
+import { errorMessage } from 'lib/zhCN/errors';
 import React from 'react';
 import Alert from 'components/common/Alert/Alert';
 import toast, { ToastType } from 'react-hot-toast';
@@ -5,6 +6,8 @@ import { ErrorResponse } from 'generated-sources';
 
 export interface ServerResponse {
   status?: number;
+  code?: number;
+  requestId?: string;
   statusText: string;
   url?: string;
   message?: ErrorResponse['message'];
@@ -12,28 +15,29 @@ export interface ServerResponse {
 export type ToastTypes = ToastType | 'warning';
 
 export const getResponse = async (error: unknown): Promise<ServerResponse> => {
-  if (error instanceof Response) {
-    let body;
-
+  const raw = (error as { response?: Response })?.response ?? error;
+  const response =
+    typeof Response !== 'undefined' && raw instanceof Response
+      ? raw
+      : undefined;
+  let body = raw as Partial<ServerResponse>;
+  if (response) {
     try {
-      body = await error.json();
+      body = await response.clone().json();
     } catch {
-      // do nothing
+      // The body may have been consumed already, or be an HTML gateway error.
+      body = {};
     }
-
-    const apiError: ServerResponse = {
-      status: error.status,
-      statusText: error.statusText,
-      url: error.url,
-      message: body?.message,
-    };
-
-    return apiError;
   }
-
+  const status = response?.status ?? body?.status;
+  const message = errorMessage(body?.code, status, body?.requestId);
   return {
-    statusText: 'Unknown error',
-    message: error instanceof Error ? error.message : 'Unknown error',
+    status,
+    code: body?.code,
+    requestId: body?.requestId,
+    statusText: message,
+    message,
+    url: response?.url ?? body?.url,
   };
 };
 
@@ -71,33 +75,19 @@ export const showAlert = (
 export const showSuccessAlert = (options: AlertOptions) => {
   showAlert('success', {
     ...options,
-    title: options.title || 'Success',
+    title: options.title || '成功',
   });
 };
 
 export const showServerError = async (
-  response: Response,
+  error: unknown,
   options?: AlertOptions
 ) => {
-  let body: Record<string, string> = {};
-  try {
-    body = await response.json();
-  } catch {
-    // do nothing;
-  }
-  if (response.status) {
-    showAlert('error', {
-      id: response.url,
-      title: `${response.status} ${response.statusText}`,
-      message: body?.message || 'An error occurred',
-      ...options,
-    });
-  } else {
-    showAlert('error', {
-      id: 'server-error',
-      title: `Something went wrong`,
-      message: 'An error occurred',
-      ...options,
-    });
-  }
+  const { message, url } = await getResponse(error);
+  showAlert('error', {
+    id: url || 'server-error',
+    title: '操作失败',
+    message,
+    ...options,
+  });
 };

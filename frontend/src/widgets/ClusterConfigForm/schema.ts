@@ -1,11 +1,11 @@
 import { object, string, number, array, boolean, mixed, lazy } from 'yup';
 import { ApplicationConfigPropertiesKafkaMaskingTypeEnum } from 'generated-sources';
 
-const requiredString = string().required('required field');
+const requiredString = string().required('此项必填');
 
 const portSchema = number()
-  .positive('positive only')
-  .typeError('numbers only')
+  .positive('必须为正数')
+  .typeError('只能输入数字')
   .required('required');
 
 const bootstrapServerSchema = object({
@@ -18,7 +18,7 @@ const sslSchema = lazy((value) => {
     return object({
       location: string().when('password', {
         is: (v: string) => !!v,
-        then: (schema) => schema.required('required field'),
+        then: (schema) => schema.required('此项必填'),
       }),
       password: string(),
     });
@@ -33,11 +33,11 @@ const urlWithAuthSchema = lazy((value) => {
       isAuth: boolean(),
       username: string().when('isAuth', {
         is: true,
-        then: (schema) => schema.required('required field'),
+        then: (schema) => schema.required('此项必填'),
       }),
       password: string().when('isAuth', {
         is: true,
-        then: (schema) => schema.required('required field'),
+        then: (schema) => schema.required('此项必填'),
       }),
       keystore: sslSchema,
     });
@@ -72,11 +72,11 @@ const kafkaConnectSchema = object({
   isAuth: boolean(),
   username: string().when('isAuth', {
     is: true,
-    then: (schema) => schema.required('required field'),
+    then: (schema) => schema.required('此项必填'),
   }),
   password: string().when('isAuth', {
     is: true,
-    then: (schema) => schema.required('required field'),
+    then: (schema) => schema.required('此项必填'),
   }),
   keystore: sslSchema,
 });
@@ -91,16 +91,16 @@ const kafkaConnectsSchema = lazy((value) => {
 const metricsSchema = lazy((value) => {
   if (typeof value === 'object') {
     return object({
-      type: string().oneOf(['JMX', 'PROMETHEUS']).required('required field'),
+      type: string().oneOf(['JMX', 'PROMETHEUS']).required('此项必填'),
       port: portSchema,
       isAuth: boolean(),
       username: string().when('isAuth', {
         is: true,
-        then: (schema) => schema.required('required field'),
+        then: (schema) => schema.required('此项必填'),
       }),
       password: string().when('isAuth', {
         is: true,
-        then: (schema) => schema.required('required field'),
+        then: (schema) => schema.required('此项必填'),
       }),
       keystore: sslSchema,
     });
@@ -158,7 +158,7 @@ const authSchema = lazy((value) => {
   if (typeof value === 'object') {
     return object({
       method: string()
-        .required('required field')
+        .required('此项必填')
         .oneOf([
           'SASL/JAAS',
           'SASL/GSSAPI',
@@ -190,7 +190,7 @@ const authSchema = lazy((value) => {
               'SASL/GCP IAM',
             ].includes(v);
           },
-          then: (schema) => schema.required('required field'),
+          then: (schema) => schema.required('此项必填'),
         }),
       keystore: lazy((_, { parent }) => {
         if (parent.method === 'mTLS') {
@@ -210,12 +210,12 @@ const authSchema = lazy((value) => {
 const maskingSchema = object({
   type: mixed<ApplicationConfigPropertiesKafkaMaskingTypeEnum>()
     .oneOf(Object.values(ApplicationConfigPropertiesKafkaMaskingTypeEnum))
-    .required('required field'),
+    .required('此项必填'),
   fields: array().of(
     object().shape({
       value: string().test(
         'fieldsOrPattern',
-        'Either fields or fieldsNamePattern is required',
+        '请填写字段或字段名匹配模式',
         (value, { path, parent, ...ctx }) => {
           const maskingItem = ctx.from?.[1].value;
 
@@ -245,7 +245,7 @@ const maskingSchema = object({
   ),
   fieldsNamePattern: string().test(
     'fieldsOrPattern',
-    'Either fields or fieldsNamePattern is required',
+    '请填写字段或字段名匹配模式',
     (value, { parent }) => {
       const hasValidFields =
         parent.fields &&
@@ -273,10 +273,8 @@ const maskingsSchema = lazy((value) => {
 });
 
 const formSchema = object({
-  name: string()
-    .required('required field')
-    .min(3, 'Cluster name must be at least 3 characters'),
-  readOnly: boolean().required('required field'),
+  name: string().required('此项必填').min(3, '集群名称至少需 3 个字符'),
+  readOnly: boolean().required('此项必填'),
   bootstrapServers: array().of(bootstrapServerSchema).min(1),
   truststore: sslSchema,
   auth: authSchema,

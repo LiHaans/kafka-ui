@@ -11,18 +11,18 @@ describe('format Milliseconds', () => {
   it('hours > 0', () => {
     const result = formatMilliseconds(10000000);
 
-    expect(result).toEqual('2h 46m');
+    expect(result).toEqual('2 小时 46 分钟');
   });
   it('minutes > 0', () => {
     const result = formatMilliseconds(1000000);
 
-    expect(result).toEqual('16m 40s');
+    expect(result).toEqual('16 分钟 40 秒');
   });
 
   it('seconds > 0', () => {
     const result = formatMilliseconds(10000);
 
-    expect(result).toEqual('10s');
+    expect(result).toEqual('10 秒');
   });
 
   it('milliseconds > 0', () => {
@@ -52,7 +52,7 @@ describe('calculate timer', () => {
 });
 
 describe('timeAgo', () => {
-  const language = navigator.language || navigator.languages[0];
+  const language = 'zh-CN';
   const rtf = new Intl.RelativeTimeFormat(language, { numeric: 'auto' });
 
   it('returns empty string for undefined timestamp', () => {

@@ -34,8 +34,8 @@ const New: React.FC = () => {
 
   const name = params.get(Filters.NAME) || '';
   const partitionCount = params.get(Filters.PARTITION_COUNT) || 1;
-  const replicationFactor = params.get(Filters.REPLICATION_FACTOR) || 1;
-  const inSyncReplicas = params.get(Filters.INSYNC_REPLICAS) || 1;
+  const replicationFactor = params.get(Filters.REPLICATION_FACTOR);
+  const inSyncReplicas = params.get(Filters.INSYNC_REPLICAS);
   const cleanUpPolicy = params.get(Filters.CLEANUP_POLICY) || 'Delete';
 
   const onSubmit = async (data: TopicFormData) => {
@@ -50,8 +50,8 @@ const New: React.FC = () => {
   return (
     <>
       <ResourcePageHeading
-        text={search ? 'Copy' : 'Create'}
-        backText="Topics"
+        text={search ? '复制' : '创建'}
+        backText="Topic 列表"
         backTo={clusterTopicsPath(clusterName)}
       />
       <FormProvider {...methods}>
@@ -59,8 +59,10 @@ const New: React.FC = () => {
           topicName={name}
           cleanUpPolicy={cleanUpPolicy}
           partitionCount={Number(partitionCount)}
-          replicationFactor={Number(replicationFactor)}
-          inSyncReplicas={Number(inSyncReplicas)}
+          replicationFactor={
+            replicationFactor ? Number(replicationFactor) : undefined
+          }
+          inSyncReplicas={inSyncReplicas ? Number(inSyncReplicas) : undefined}
           isSubmitting={createTopic.isPending}
           onSubmit={methods.handleSubmit(onSubmit)}
         />

@@ -36,8 +36,8 @@ const Serdes = () => {
   return (
     <>
       <SectionHeader
-        title="Serdes"
-        addButtonText="Configure Serdes"
+        title="序列化和反序列化"
+        addButtonText="配置 SerDe"
         adding={!hasFields}
         onClick={toggleConfig}
       />
@@ -48,50 +48,50 @@ const Serdes = () => {
               <FlexRow>
                 <FlexGrow1>
                   <Input
-                    label="Name *"
+                    label="名称 *"
                     name={`serde.${index}.name`}
-                    placeholder="Name"
+                    placeholder="名称"
                     type="text"
-                    hint="Serde name"
+                    hint="SerDe 名称"
                     withError
                   />
                   <Input
-                    label="Class Name *"
+                    label="类名 *"
                     name={`serde.${index}.className`}
                     placeholder="className"
                     type="text"
-                    hint="Serde class name"
+                    hint="SerDe 类名"
                     withError
                   />
                   <Input
-                    label="File Path *"
+                    label="文件路径 *"
                     name={`serde.${index}.filePath`}
-                    placeholder="serde file path"
+                    placeholder="SerDe 文件路径"
                     type="text"
-                    hint="Serde file path"
+                    hint="SerDe 文件路径"
                     withError
                   />
                   <Input
-                    label="Topic Keys Pattern *"
+                    label="Topic Key 匹配模式 *"
                     name={`serde.${index}.topicKeysPattern`}
                     placeholder="topicKeysPattern"
                     type="text"
-                    hint="Serde topic keys pattern"
+                    hint="SerDe Topic Key 匹配模式"
                     withError
                   />
                   <Input
-                    label="Topic Values Pattern *"
+                    label="Topic Value 匹配模式 *"
                     name={`serde.${index}.topicValuesPattern`}
                     placeholder="topicValuesPattern"
                     type="text"
-                    hint="Serde topic values pattern"
+                    hint="SerDe Topic Value 匹配模式"
                     withError
                   />
                   <hr />
                   <PropertiesFields nestedId={index} />
                 </FlexGrow1>
                 <S.RemoveButton onClick={() => remove(index)}>
-                  <IconButtonWrapper aria-label="deleteProperty">
+                  <IconButtonWrapper aria-label="删除属性">
                     <CloseCircleIcon aria-hidden />
                   </IconButtonWrapper>
                 </S.RemoveButton>
@@ -107,7 +107,7 @@ const Serdes = () => {
             onClick={handleAppend}
           >
             <PlusIcon />
-            Add Serde
+            添加 SerDe
           </Button>
         </S.GroupFieldWrapper>
       )}

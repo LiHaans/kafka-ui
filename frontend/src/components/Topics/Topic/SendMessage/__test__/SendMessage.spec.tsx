@@ -136,7 +136,7 @@ const renderAndSubmitData = async (error: string[] = []) => {
 
   (validateBySchema as Mock).mockImplementation(() => error);
   const submitButton = screen.getByRole('button', {
-    name: 'Produce Message',
+    name: '发送消息',
   });
   await waitFor(() => expect(submitButton).toBeEnabled());
   await userEvent.click(submitButton);
@@ -194,24 +194,24 @@ describe('SendMessage', () => {
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Partition',
+          name: '分区',
         })
-      ).toHaveTextContent('Partition #3');
+      ).toHaveTextContent('分区 #3');
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Key Serde',
+          name: 'Key SerDe',
         })
       ).toHaveTextContent(messageData.keySerde);
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Value Serde',
+          name: 'Value SerDe',
         })
       ).toHaveTextContent(messageData.valueSerde);
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -234,7 +234,7 @@ describe('SendMessage', () => {
       await renderComponent(partialData);
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -253,9 +253,9 @@ describe('SendMessage', () => {
       await renderComponent(messageData);
 
       const partitionDropdown = screen.getByRole('listbox', {
-        name: 'Partition',
+        name: '分区',
       });
-      expect(partitionDropdown).toHaveTextContent('Partition #3');
+      expect(partitionDropdown).toHaveTextContent('分区 #3');
     });
 
     it('should close sidebar after submitting', async () => {
@@ -266,7 +266,7 @@ describe('SendMessage', () => {
       await renderComponent(messageData);
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -282,24 +282,24 @@ describe('SendMessage', () => {
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Partition',
+          name: '分区',
         })
-      ).toHaveTextContent('Partition #0');
+      ).toHaveTextContent('分区 #0');
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Key Serde',
+          name: 'Key SerDe',
         })
       ).toHaveTextContent('Int32');
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Value Serde',
+          name: 'Value SerDe',
         })
       ).toHaveTextContent('Int64');
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -323,7 +323,7 @@ describe('SendMessage', () => {
       await renderComponent(null);
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -340,7 +340,7 @@ describe('SendMessage', () => {
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Key Serde',
+          name: 'Key SerDe',
         })
       ).toHaveTextContent('String');
     });
@@ -350,7 +350,7 @@ describe('SendMessage', () => {
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Value Serde',
+          name: 'Value SerDe',
         })
       ).toHaveTextContent('String');
     });
@@ -360,13 +360,13 @@ describe('SendMessage', () => {
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Key Serde',
+          name: 'Key SerDe',
         })
       ).toHaveTextContent('String');
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Value Serde',
+          name: 'Value SerDe',
         })
       ).toHaveTextContent('String');
     });
@@ -375,7 +375,7 @@ describe('SendMessage', () => {
       await renderComponent(null, 'keySerde=String&valueSerde=String');
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -398,13 +398,13 @@ describe('SendMessage', () => {
       // messageData should win over URL params
       expect(
         screen.getByRole('listbox', {
-          name: 'Key Serde',
+          name: 'Key SerDe',
         })
       ).toHaveTextContent('Int32');
 
       expect(
         screen.getByRole('listbox', {
-          name: 'Value Serde',
+          name: 'Value SerDe',
         })
       ).toHaveTextContent('Int64');
     });
@@ -421,7 +421,7 @@ describe('SendMessage', () => {
       await renderComponent();
 
       // Select SchemaRegistry for key
-      await userEvent.click(screen.getByRole('listbox', { name: 'Key Serde' }));
+      await userEvent.click(screen.getByRole('listbox', { name: 'Key SerDe' }));
       await userEvent.click(
         screen.getByRole('option', { name: 'SchemaRegistry' })
       );
@@ -437,7 +437,7 @@ describe('SendMessage', () => {
 
       // Select SchemaRegistry for value
       await userEvent.click(
-        screen.getByRole('listbox', { name: 'Value Serde' })
+        screen.getByRole('listbox', { name: 'Value SerDe' })
       );
       await userEvent.click(
         screen.getByRole('option', { name: 'SchemaRegistry' })
@@ -460,7 +460,7 @@ describe('SendMessage', () => {
       await renderComponent();
 
       // Select SchemaRegistry for key
-      await userEvent.click(screen.getByRole('listbox', { name: 'Key Serde' }));
+      await userEvent.click(screen.getByRole('listbox', { name: 'Key SerDe' }));
       await userEvent.click(
         screen.getByRole('option', { name: 'SchemaRegistry' })
       );
@@ -470,11 +470,11 @@ describe('SendMessage', () => {
         expect(screen.getByText('subject')).toBeInTheDocument();
       });
 
-      const keySubjectInput = screen.getByPlaceholderText('Search subject...');
+      const keySubjectInput = screen.getByPlaceholderText('搜索 subject...');
       await userEvent.type(keySubjectInput, 'user-key');
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 
@@ -491,7 +491,7 @@ describe('SendMessage', () => {
 
       // Select SchemaRegistry for value
       await userEvent.click(
-        screen.getByRole('listbox', { name: 'Value Serde' })
+        screen.getByRole('listbox', { name: 'Value SerDe' })
       );
       await userEvent.click(
         screen.getByRole('option', { name: 'SchemaRegistry' })
@@ -503,13 +503,13 @@ describe('SendMessage', () => {
       });
 
       const valueSubjectInputs =
-        screen.getAllByPlaceholderText('Search subject...');
+        screen.getAllByPlaceholderText('搜索 subject...');
       const valueSubjectInput =
         valueSubjectInputs[valueSubjectInputs.length - 1];
       await userEvent.type(valueSubjectInput, 'user-value');
 
       const submitButton = screen.getByRole('button', {
-        name: 'Produce Message',
+        name: '发送消息',
       });
       await userEvent.click(submitButton);
 

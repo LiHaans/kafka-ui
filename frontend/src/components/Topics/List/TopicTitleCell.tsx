@@ -16,7 +16,7 @@ export const TopicTitleCell: React.FC<CellContext<Topic, unknown>> = ({
     >
       {internal && (
         <Tag color="gray" style={{ marginRight: '0.75em' }}>
-          IN
+          内部
         </Tag>
       )}
       {name}

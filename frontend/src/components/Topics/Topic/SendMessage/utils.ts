@@ -4,7 +4,7 @@ import {
   TopicSerdeSuggestion,
 } from 'generated-sources';
 import jsf from 'json-schema-faker';
-import Ajv, { DefinedError } from 'ajv';
+import Ajv from 'ajv';
 import Ajv2019 from 'ajv/dist/2019';
 import Ajv2020 from 'ajv/dist/2020';
 import * as draft6MetaSchema from 'ajv/dist/refs/json-schema-draft-06.json';
@@ -43,7 +43,7 @@ export const getDefaultValues = (serdes: TopicSerdeSuggestion) => {
 
 export const getPartitionOptions = (partitions: Partition[]) =>
   partitions.map(({ partition }) => ({
-    label: `Partition #${partition}`,
+    label: `分区 #${partition}`,
     value: partition,
   }));
 
@@ -92,7 +92,7 @@ export const validateBySchema = (
   try {
     parsedSchema = JSON.parse(schema);
   } catch {
-    return [`Error in parsing the "${type}" field schema`];
+    return [`无法解析“${type}”字段的 Schema`];
   }
   if (parsedSchema.type === 'string') {
     return [];
@@ -100,7 +100,7 @@ export const validateBySchema = (
   try {
     parsedValue = JSON.parse(value);
   } catch {
-    return [`Error in parsing the "${type}" field value`];
+    return [`无法解析“${type}”字段值`];
   }
   try {
     const schemaRef = parsedSchema.$schema;
@@ -110,13 +110,12 @@ export const validateBySchema = (
     validate(parsedValue);
     if (validate.errors) {
       errors = validate.errors.map(
-        ({ schemaPath, message }) =>
-          `${schemaPath.replace('#', upperFirst(type))} - ${message}`
+        ({ schemaPath }) =>
+          `${schemaPath.replace('#', upperFirst(type))} 不符合 Schema 约束`
       );
     }
-  } catch (e) {
-    const err = e as DefinedError;
-    return [`${upperFirst(type)} ${err.message}`];
+  } catch {
+    return [`${upperFirst(type)} 校验失败`];
   }
 
   return errors;

@@ -48,7 +48,7 @@ export const TopicsTable = ({
       getRowCanExpand={() => true}
       columns={columns}
       data={tableData}
-      emptyMessage="No topics"
+      emptyMessage="暂无 Topic"
       renderSubComponent={(row) => {
         const { topicName } = row.row.original;
         return (

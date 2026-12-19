@@ -45,32 +45,25 @@ describe('New', () => {
     await act(() => {
       renderComponent(clusterTopicNewPath(clusterName));
     });
-    expect(screen.getByRole('heading', { name: 'Create' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '创建' })).toBeInTheDocument();
   });
 
   it('checks header for copy', async () => {
     await act(() => {
       renderComponent(`${clusterTopicCopyPath(clusterName)}?name=test`);
     });
-    expect(screen.getByRole('heading', { name: 'Copy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '复制' })).toBeInTheDocument();
   });
   it('validates form', async () => {
     renderComponent(clusterTopicNewPath(clusterName));
-    await userEvent.type(screen.getByPlaceholderText('Topic Name'), topicName);
-    await userEvent.clear(screen.getByPlaceholderText('Topic Name'));
+    await userEvent.type(screen.getByPlaceholderText('Topic 名称'), topicName);
+    await userEvent.clear(screen.getByPlaceholderText('Topic 名称'));
     await userEvent.tab();
-    await expect(
-      screen.getByText('Topic Name is required')
-    ).toBeInTheDocument();
-    await userEvent.type(
-      screen.getByLabelText('Number of Partitions *'),
-      minValue
-    );
-    await userEvent.clear(screen.getByLabelText('Number of Partitions *'));
+    await expect(screen.getByText('请填写 Topic 名称')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('分区数 *'), minValue);
+    await userEvent.clear(screen.getByLabelText('分区数 *'));
     await userEvent.tab();
-    await expect(
-      screen.getByText('Number of Partitions is required and must be a number')
-    ).toBeInTheDocument();
+    await expect(screen.getByText('请输入有效的分区数')).toBeInTheDocument();
 
     expect(createTopicMock).not.toHaveBeenCalled();
     expect(mockNavigate).not.toHaveBeenCalled();
@@ -78,21 +71,18 @@ describe('New', () => {
   it('validates form invalid name', async () => {
     renderComponent(clusterTopicNewPath(clusterName));
     await userEvent.type(
-      screen.getByPlaceholderText('Topic Name'),
+      screen.getByPlaceholderText('Topic 名称'),
       'Invalid,Name'
     );
     expect(
-      screen.getByText('Only alphanumeric, _, -, and . allowed')
+      screen.getByText('仅允许字母、数字、下划线、横线及句点')
     ).toBeInTheDocument();
   });
   it('submits valid form', async () => {
     renderComponent(clusterTopicNewPath(clusterName));
-    await userEvent.type(screen.getByPlaceholderText('Topic Name'), topicName);
-    await userEvent.type(
-      screen.getByLabelText('Number of Partitions *'),
-      minValue
-    );
-    await userEvent.click(screen.getByText('Create topic'));
+    await userEvent.type(screen.getByPlaceholderText('Topic 名称'), topicName);
+    await userEvent.type(screen.getByLabelText('分区数 *'), minValue);
+    await userEvent.click(screen.getByText('创建 Topic'));
     expect(createTopicMock).toHaveBeenCalledTimes(1);
     expect(mockNavigate).toHaveBeenLastCalledWith(`../${topicName}`);
   });

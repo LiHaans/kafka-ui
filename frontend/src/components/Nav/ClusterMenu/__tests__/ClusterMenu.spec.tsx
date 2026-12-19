@@ -26,9 +26,9 @@ describe('ClusterMenu', () => {
     />
   );
   const getMenuItems = () => screen.getAllByRole('menuitem');
-  const getBrokers = () => screen.getByTitle('Brokers');
-  const getTopics = () => screen.getByTitle('Topics');
-  const getConsumers = () => screen.getByTitle('Consumers');
+  const getBrokers = () => screen.getByTitle('Broker 列表');
+  const getTopics = () => screen.getByTitle('Topic 列表');
+  const getConsumers = () => screen.getByTitle('消费组');
   const getKafkaConnect = () => screen.getByTitle('Kafka Connect');
   const getCluster = () => screen.getByText(onlineClusterPayload.name);
 

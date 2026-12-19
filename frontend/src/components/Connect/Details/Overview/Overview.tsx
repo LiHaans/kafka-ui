@@ -1,3 +1,4 @@
+import { enumLabel } from 'lib/zhCN/labels';
 import React, { useState } from 'react';
 import * as C from 'components/common/Tag/Tag.styled';
 import * as Metrics from 'components/common/Metrics';
@@ -35,35 +36,37 @@ const Overview: React.FC<{ tasks: Task[]; connector: Connector }> = ({
       <Metrics.Wrapper>
         <Metrics.Section>
           {connector.status?.workerId && (
-            <Metrics.Indicator label="Worker">
+            <Metrics.Indicator label="工作节点">
               {connector.status.workerId}
             </Metrics.Indicator>
           )}
-          <Metrics.Indicator label="Type">{connector.type}</Metrics.Indicator>
+          <Metrics.Indicator label="类型">
+            {enumLabel(connector.type)}
+          </Metrics.Indicator>
           {connector.config['connector.class'] && (
-            <Metrics.Indicator label="Class">
+            <Metrics.Indicator label="类名">
               {connector.config['connector.class']}
             </Metrics.Indicator>
           )}
-          <Metrics.Indicator label="State">
+          <Metrics.Indicator label="状态">
             <C.Tag
               color={getTagColor(connector.status.state)}
               clickable={canShowTrace(connector)}
               onClick={handleStateClick}
             >
-              {connector.status.state}
+              {enumLabel(connector.status.state)}
             </C.Tag>
           </Metrics.Indicator>
-          <Metrics.Indicator label="Tasks Running">{running}</Metrics.Indicator>
+          <Metrics.Indicator label="运行中任务">{running}</Metrics.Indicator>
           <Metrics.Indicator
-            label="Tasks Failed"
+            label="失败任务"
             isAlert
             alertType={failed > 0 ? 'error' : 'success'}
           >
             {failed}
           </Metrics.Indicator>
           {connector.consumer && clusterName && (
-            <Metrics.Indicator label="Consumer Group">
+            <Metrics.Indicator label="消费组（Consumer Group）">
               <Link
                 to={clusterConsumerGroupDetailsPath(
                   clusterName,
@@ -81,19 +84,19 @@ const Overview: React.FC<{ tasks: Task[]; connector: Connector }> = ({
         <Modal
           isOpen={showTraceModal}
           onClose={() => setShowTraceModal(false)}
-          title="Connector Error Details"
+          title="连接器错误详情"
           footer={
             <Button
               buttonType="primary"
               buttonSize="M"
               onClick={() => setShowTraceModal(false)}
             >
-              Close
+              关闭
             </Button>
           }
         >
           {connector.status.workerId && (
-            <S.WorkerInfo>Worker: {connector.status.workerId}</S.WorkerInfo>
+            <S.WorkerInfo>工作节点 {connector.status.workerId}</S.WorkerInfo>
           )}
 
           {connector.status.trace && (

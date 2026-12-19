@@ -2,6 +2,9 @@ import React from 'react';
 
 export interface ContextProps {
   isReadOnly: boolean;
+  hasAclViewConfigured?: boolean;
+  hasAclEditConfigured?: boolean;
+  version?: string;
   hasKafkaConnectConfigured: boolean;
   hasSchemaRegistryConfigured: boolean;
   isTopicDeletionAllowed: boolean;

@@ -3,100 +3,83 @@ import { render, WithRoute } from 'lib/testHelpers';
 import { screen } from '@testing-library/dom';
 import userEvent from '@testing-library/user-event';
 import { clusterACLPath } from 'lib/paths';
+import ClusterContext, {
+  initialValue,
+} from 'components/contexts/ClusterContext';
 import ACList from 'components/ACLPage/List/List';
-import { useAcls, useCreateCustomAcl, useDeleteAcl } from 'lib/hooks/api/acl';
+import * as aclHooks from 'lib/hooks/api/acl';
 import { aclPayload } from 'lib/fixtures/acls';
 
-jest.mock('lib/hooks/api/acl', () => ({
-  useAcls: jest.fn(),
-  useDeleteAcl: jest.fn(),
-  useCreateCustomAcl: jest.fn(),
-}));
+jest.mock('lib/hooks/api/acl', () => ({ useAcls: jest.fn() }));
 
 describe('ACLList Component', () => {
   const clusterName = 'local';
-  const renderComponent = () =>
+  const renderComponent = (editable = false) =>
     render(
       <WithRoute path={clusterACLPath()}>
-        <ACList />
+        <ClusterContext.Provider
+          value={{ ...initialValue, hasAclEditConfigured: editable }}
+        >
+          <ACList />
+        </ClusterContext.Provider>
       </WithRoute>,
-      {
-        initialEntries: [clusterACLPath(clusterName)],
-      }
+      { initialEntries: [clusterACLPath(clusterName)] }
     );
 
-  describe('ACLList', () => {
-    describe('when the acls are loaded', () => {
-      beforeEach(() => {
-        (useAcls as jest.Mock).mockImplementation(() => ({
-          data: aclPayload,
-          isSuccess: true,
-        }));
-        (useDeleteAcl as jest.Mock).mockImplementation(() => ({
-          deleteResource: jest.fn(),
-        }));
-        (useCreateCustomAcl as jest.Mock).mockImplementation(() => ({
-          createResource: jest.fn(),
-        }));
-      });
+  it('shows the loading and empty states', () => {
+    (aclHooks.useAcls as jest.Mock).mockReturnValue({ isPending: true });
+    const view = renderComponent();
+    expect(screen.getByRole('status')).toHaveTextContent('正在读取授权规则');
+    view.unmount();
+    (aclHooks.useAcls as jest.Mock).mockReturnValue({ data: [] });
+    renderComponent(true);
+    expect(screen.getByText('暂无 ACL 规则')).toBeVisible();
+    expect(screen.getByRole('button', { name: '输入主体授权' })).toBeEnabled();
+  });
 
-      it('renders ACLList with records', async () => {
-        renderComponent();
-        expect(screen.getByRole('table')).toBeInTheDocument();
-        expect(screen.getAllByRole('row').length).toEqual(4);
-      });
-
-      it('shows delete icon on hover', async () => {
-        const { container } = renderComponent();
-        const [trElement] = screen.getAllByRole('row');
-        await userEvent.hover(trElement);
-        const deleteElement = container.querySelector('svg');
-        expect(deleteElement).not.toHaveStyle({
-          fill: 'transparent',
-        });
-      });
-
-      it('header has button for create ACL', () => {
-        renderComponent();
-        const button = screen.getByText('Create ACL');
-        expect(button).toBeInTheDocument();
-      });
-
-      it('form not in the document', async () => {
-        renderComponent();
-        const form = screen.queryByTestId('aclForm');
-        expect(form).not.toBeInTheDocument();
-      });
-
-      describe('after acl button click', () => {
-        it('form is in the document', async () => {
-          renderComponent();
-          const button = screen.getByText('Create ACL');
-          await userEvent.click(button);
-          const form = screen.queryByTestId('aclForm');
-          expect(form).toBeInTheDocument();
-        });
-      });
+  it('previews exact revocation after unchecking the last original operation', async () => {
+    (aclHooks.useAcls as jest.Mock).mockReturnValue({
+      data: [{ ...aclPayload[0], principal: 'User:alice' }],
     });
+    renderComponent(true);
+    await userEvent.click(screen.getByRole('button', { name: '编辑权限' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: /读取.*READ/ }));
+    expect(screen.getByText(/已清空操作/)).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: '预览变更' }));
+    expect(
+      screen.getByRole('button', { name: '确认新增 0 条，删除 1 条' })
+    ).toBeEnabled();
+    await userEvent.click(screen.getByRole('button', { name: '返回修改' }));
+    expect(
+      screen.getByRole('checkbox', { name: /读取.*READ/ })
+    ).not.toBeChecked();
+  });
 
-    describe('when it has no acls', () => {
-      beforeEach(() => {
-        (useAcls as jest.Mock).mockImplementation(() => ({
-          data: [],
-          isSuccess: true,
-        }));
-        (useDeleteAcl as jest.Mock).mockImplementation(() => ({
-          deleteResource: jest.fn(),
-        }));
-      });
+  it('protects checked operations when switching templates before filling names', async () => {
+    (aclHooks.useAcls as jest.Mock).mockReturnValue({ data: [] });
+    renderComponent(true);
+    await userEvent.click(screen.getByRole('button', { name: '新增授权' }));
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: /写入.*WRITE/ })
+    );
+    await userEvent.selectOptions(screen.getByLabelText('授权模板'), 'consume');
+    expect(screen.getByRole('dialog')).toHaveTextContent('切换模板会替换');
+  });
 
-      it('renders empty ACLList with message', async () => {
-        renderComponent();
-        expect(screen.getByRole('table')).toBeInTheDocument();
-        expect(
-          screen.getByRole('row', { name: 'No ACL items found' })
-        ).toBeInTheDocument();
-      });
-    });
+  it('lists principals and opens rule matrix', async () => {
+    (aclHooks.useAcls as jest.Mock).mockImplementation(() => ({
+      data: aclPayload,
+      isSuccess: true,
+      refetch: jest.fn(),
+    }));
+    renderComponent();
+    expect(screen.getByText('ACL 授权')).toBeInTheDocument();
+    expect(screen.getByText('只读')).toBeVisible();
+    expect(
+      screen.queryByRole('button', { name: '新增授权' })
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /User 2/ }));
+    expect(screen.getByText('Topic · 前缀匹配')).toBeInTheDocument();
+    expect(screen.getByText(/权限矩阵/)).toBeInTheDocument();
   });
 });

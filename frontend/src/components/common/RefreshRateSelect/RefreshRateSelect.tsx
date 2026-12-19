@@ -3,11 +3,11 @@ import Select from 'components/common/Select/Select';
 import { useLocalStorage } from 'lib/hooks/useLocalStorage';
 
 const options = [
-  { value: 0, label: 'Off' },
-  { value: 2, label: '2 sec' },
-  { value: 5, label: '5 sec' },
-  { value: 10, label: '10 sec' },
-  { value: 15, label: '15 sec' },
+  { value: 0, label: '关闭' },
+  { value: 2, label: '2 秒' },
+  { value: 5, label: '5 秒' },
+  { value: 10, label: '10 秒' },
+  { value: 15, label: '15 秒' },
 ];
 
 type RefreshRateSelectProps = {
@@ -22,7 +22,7 @@ export const RefreshRateSelect = ({ storageKey }: RefreshRateSelectProps) => {
 
   return (
     <Select
-      formatSelectedOption={(option) => `Refresh rate: ${option.label}`}
+      formatSelectedOption={(option) => `刷新间隔 ${option.label}`}
       minWidth="180px"
       selectSize="M"
       onChange={setRate}

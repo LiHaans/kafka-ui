@@ -40,24 +40,22 @@ const KafkaCluster: React.FC = () => {
 
   return (
     <>
-      <Heading level={3}>Kafka Cluster</Heading>
+      <Heading level={3}>Kafka 集群</Heading>
       <Input
-        label="Cluster name *"
+        label="集群名称 *"
         type="text"
         name="name"
         withError
-        hint="this name will help you recognize the cluster in the application interface"
+        hint="用于在管理界面中区分不同集群"
       />
       <Checkbox
         name="readOnly"
-        label="Read-only mode"
-        hint="allows you to run an application in read-only mode for a specific cluster"
+        label="只读模式"
+        hint="禁止对该集群执行写操作"
       />
       <div>
-        <InputLabel htmlFor="bootstrapServers">Bootstrap Servers *</InputLabel>
-        <InputHint>
-          the list of Kafka brokers that you want to connect to
-        </InputHint>
+        <InputLabel htmlFor="bootstrapServers">引导服务器 *</InputLabel>
+        <InputHint>要连接的 Kafka Broker 列表</InputHint>
         <S.GroupFieldWrapper>
           {fields.map((field, index) => (
             <S.BootstrapServer key={field.id}>
@@ -73,14 +71,14 @@ const KafkaCluster: React.FC = () => {
               <div>
                 <Input
                   name={`bootstrapServers.${index}.port`}
-                  placeholder="Port"
+                  placeholder="端口"
                   type="number"
                   positiveOnly
                   withError
                 />
               </div>
               <S.BootstrapServerActions
-                aria-label="deleteProperty"
+                aria-label="删除属性"
                 onClick={() => remove(index)}
               >
                 <CloseCircleIcon aria-hidden />
@@ -98,19 +96,19 @@ const KafkaCluster: React.FC = () => {
               onClick={() => append({ host: '', port: '' })}
             >
               <PlusIcon />
-              Add Bootstrap Server
+              添加引导服务器
             </Button>
           </div>
         </S.GroupFieldWrapper>
       </div>
       <hr />
       <SectionHeader
-        title="Truststore"
-        addButtonText="Configure Truststore"
+        title="信任库"
+        addButtonText="配置信任库"
         adding={!hasTrustStore}
         onClick={toggleSection('truststore')}
       />
-      {hasTrustStore && <SSLForm prefix="truststore" title="Truststore" />}
+      {hasTrustStore && <SSLForm prefix="truststore" title="信任库" />}
     </>
   );
 };

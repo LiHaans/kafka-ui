@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React, { PropsWithChildren } from 'react';
 import { SortOrder } from 'generated-sources';
 import * as S from 'components/common/table/TableHeaderCell/TableHeaderCell.styled';
@@ -53,6 +54,10 @@ const TableHeaderCell: React.FC<PropsWithChildren<TableHeaderCellProps>> = (
       <S.Title isOrdered={isOrdered} {...orderableProps}>
         {title}
       </S.Title>
+      {orderValue &&
+        ['partition', 'consumerLag', 'currentOffset', 'endOffset'].includes(
+          orderValue
+        ) && <ParameterHelp domain="group" param={orderValue} />}
 
       {previewText && (
         <S.Preview

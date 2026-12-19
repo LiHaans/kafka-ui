@@ -78,7 +78,7 @@ describe('Filters component', () => {
 
   it('shows refresh button', () => {
     renderComponent();
-    expect(screen.getByText('Refresh')).toBeInTheDocument();
+    expect(screen.getByText('刷新')).toBeInTheDocument();
   });
 
   describe('Filter Input default elements', () => {
@@ -109,22 +109,22 @@ describe('Filters component', () => {
     });
 
     it('search input and selectable mode', async () => {
-      const searchInput = screen.getByPlaceholderText('Search');
+      const searchInput = screen.getByPlaceholderText('搜索');
       expect(searchInput).toHaveValue('');
       await userEvent.type(searchInput, inputValue);
       expect(searchInput).toHaveValue(inputValue);
     });
 
     it('offset input from offset option', async () => {
-      await selectDropdownAndCheckInput('From offset', 'Offset');
+      await selectDropdownAndCheckInput('从指定 Offset', 'Offset');
     });
 
     it('timestamp input since time', async () => {
-      await selectDropdownAndCheckInput('Since time', 'Select timestamp');
+      await selectDropdownAndCheckInput('从指定时间', '选择时间戳');
     });
 
     it('timestamp input since time', async () => {
-      await selectDropdownAndCheckInput('To time', 'Select timestamp');
+      await selectDropdownAndCheckInput('到指定时间', '选择时间戳');
     });
   });
 
@@ -138,9 +138,9 @@ describe('Filters component', () => {
       const option = screen.getAllByRole('option');
 
       await userEvent.click(seekTypeSelect);
-      await userEvent.selectOptions(seekTypeSelect, ['From offset']);
+      await userEvent.selectOptions(seekTypeSelect, ['从指定 Offset']);
 
-      expect(option[0]).toHaveTextContent('From offset');
+      expect(option[0]).toHaveTextContent('从指定 Offset');
       const timestampInput = screen.getByPlaceholderText('Offset');
       expect(timestampInput).toHaveValue('');
       await userEvent.type(timestampInput, inputValue);
@@ -148,7 +148,7 @@ describe('Filters component', () => {
       expect(timestampInput).toHaveValue(inputValue);
 
       await userEvent.click(seekTypeSelect);
-      await userEvent.selectOptions(seekTypeSelect, ['To offset']);
+      await userEvent.selectOptions(seekTypeSelect, ['到指定 Offset']);
 
       expect(timestampInput).toHaveValue(inputValue);
     });
@@ -203,7 +203,7 @@ describe('Filters component', () => {
         });
 
         // DatePicker uses format "MMM d, yyyy HH:mm" - verify timestamp input has a value
-        const timestampInput = screen.getByPlaceholderText('Select timestamp');
+        const timestampInput = screen.getByPlaceholderText('选择时间戳');
         expect(timestampInput).not.toHaveValue('');
       });
 
@@ -214,7 +214,7 @@ describe('Filters component', () => {
         });
 
         // DatePicker uses format "MMM d, yyyy HH:mm" - verify timestamp input has a value
-        const timestampInput = screen.getByPlaceholderText('Select timestamp');
+        const timestampInput = screen.getByPlaceholderText('选择时间戳');
         expect(timestampInput).not.toHaveValue('');
       });
     });
@@ -222,7 +222,7 @@ describe('Filters component', () => {
     it('should check the search value', () => {
       const searchFilter = 'searchFilter';
       renderComponent({}, { [MessagesFilterKeys.stringFilter]: searchFilter });
-      expect(screen.getByPlaceholderText('Search')).toHaveValue(searchFilter);
+      expect(screen.getByPlaceholderText('搜索')).toHaveValue(searchFilter);
     });
 
     describe('Serde dropdown', () => {

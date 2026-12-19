@@ -20,11 +20,6 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
 }));
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useNavigate: () => mockNavigate,
-}));
-
 jest.mock('components/Topics/Topic/Edit/DangerZone/DangerZone', () => () => (
   <>DangerZone</>
 ));
@@ -36,6 +31,7 @@ jest.mock('lib/hooks/api/topics', () => ({
 }));
 
 const updateTopicMock = jest.fn();
+const refetch = jest.fn();
 
 const renderComponent = () => {
   const path = clusterTopicEditPath(clusterName, topicName);
@@ -49,11 +45,14 @@ const renderComponent = () => {
 
 describe('Edit Component', () => {
   beforeEach(() => {
+    updateTopicMock.mockClear();
+    refetch.mockResolvedValue({ data: topicConfigPayload });
     (useTopicDetails as jest.Mock).mockImplementation(() => ({
       data: internalTopicPayload,
     }));
     (useTopicConfig as jest.Mock).mockImplementation(() => ({
       data: topicConfigPayload,
+      refetch,
     }));
     (useUpdateTopic as jest.Mock).mockImplementation(() => ({
       isLoading: false,
@@ -66,11 +65,27 @@ describe('Edit Component', () => {
     expect(screen.getByText(`DangerZone`)).toBeInTheDocument();
   });
 
+  it.each([
+    [undefined, '无法核对最新配置'],
+    [[{ ...topicConfigPayload[0], value: 'gzip' }], '编辑期间动态配置已变更'],
+  ] as const)(
+    'blocks saving when the latest overrides are missing or changed (%j)',
+    async (data, message) => {
+      refetch.mockResolvedValueOnce({ data });
+      await userEvent.type(
+        screen.getByRole('spinbutton', { name: '最小同步副本数' }),
+        '1'
+      );
+      await userEvent.click(screen.getByRole('button', { name: '更新 Topic' }));
+      expect(await screen.findByText(new RegExp(message))).toBeVisible();
+      expect(updateTopicMock).not.toHaveBeenCalled();
+    }
+  );
+
   it('submits form correctly', async () => {
-    renderComponent();
-    const btn = screen.getAllByText(/Update topic/i)[0];
+    const btn = screen.getAllByText(/更新 Topic/i)[0];
     const field = screen.getByRole('spinbutton', {
-      name: 'Min In Sync Replicas Min In Sync Replicas',
+      name: '最小同步副本数',
     });
     await userEvent.type(field, '1');
     await userEvent.click(btn);

@@ -1,3 +1,5 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
+import { schemaLabel } from 'lib/parameterHelp/schema';
 import React from 'react';
 import {
   Action,
@@ -24,7 +26,10 @@ function isCompatibilityLevelCompatibilityEnum(
 const GlobalSchemaSelector: React.FC = () => {
   const { clusterName } = useAppParams<ClusterNameRoute>();
   const { data: currentCompatibilityLevel, isFetching } =
-    useGetGlobalCompatibilityLayer(clusterName);
+    useGetGlobalCompatibilityLayer(clusterName, {
+      meta: { inlineError: true },
+      retry: false,
+    });
   const { mutateAsync } = useUpdateGlobalSchemaCompatibilityLevel(clusterName);
   const confirm = useConfirm();
 
@@ -34,9 +39,8 @@ const GlobalSchemaSelector: React.FC = () => {
     const nextLevel = level;
     confirm(
       <>
-        Are you sure you want to update the global compatibility level and set
-        it to <b>{nextLevel}</b>? This may affect the compatibility levels of
-        the schemas.
+        确认将全局兼容级别设为 <b>{nextLevel}</b>
+        ？这会影响所有未单独配置兼容级别的 Subject。
       </>,
       async () => {
         await mutateAsync({
@@ -46,19 +50,32 @@ const GlobalSchemaSelector: React.FC = () => {
     );
   };
 
-  if (!currentCompatibilityLevel) return null;
+  if (!currentCompatibilityLevel)
+    return (
+      <div>
+        全局兼容级别未知
+        <ParameterHelp domain="schema" param="global" />
+      </div>
+    );
 
   return (
     <S.Wrapper>
-      <div>Global Compatibility Level: </div>
+      <div>
+        全局兼容级别{' '}
+        <ParameterHelp
+          domain="schema"
+          param={currentCompatibilityLevel.compatibility || 'global'}
+          globalLevel={currentCompatibilityLevel.compatibility}
+        />
+      </div>
       <ActionSelect
         selectSize="M"
         defaultValue={currentCompatibilityLevel.compatibility}
-        minWidth="200px"
+        minWidth="300px"
         onChange={handleChangeCompatibilityLevel}
         disabled={isFetching}
         options={Object.keys(CompatibilityLevelCompatibilityEnum).map(
-          (level) => ({ value: level, label: level })
+          (level) => ({ value: level, label: schemaLabel(level) })
         )}
         permission={{
           resource: ResourceType.SCHEMA,

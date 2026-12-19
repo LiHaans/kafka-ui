@@ -58,7 +58,7 @@ const Diff: React.FC = () => {
   return (
     <>
       <ResourcePageHeading
-        text={`${subject} compare versions`}
+        text={`${subject} 比较版本`}
         backText="Schema Registry"
         backTo={clusterSchemasPath(clusterName)}
       />
@@ -67,7 +67,7 @@ const Diff: React.FC = () => {
         buttonSize="S"
         onClick={() => navigate(-1)}
       >
-        Back
+        返回
       </BackButton>
       <S.Section>
         {!areVersionsFetching && versions ? (
@@ -107,7 +107,7 @@ const Diff: React.FC = () => {
                         disabled={isSubmitting}
                         options={versions.map((type) => ({
                           value: type.version,
-                          label: `Version ${type.version}`,
+                          label: `版本 ${type.version}`,
                         }))}
                       />
                     )}
@@ -150,7 +150,7 @@ const Diff: React.FC = () => {
                         disabled={isSubmitting}
                         options={versions.map((type) => ({
                           value: type.version,
-                          label: `Version ${type.version}`,
+                          label: `版本 ${type.version}`,
                         }))}
                       />
                     )}

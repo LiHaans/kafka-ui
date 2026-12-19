@@ -54,9 +54,9 @@ describe('SavedFilter Component', () => {
     });
 
     it('should check the rendering of the empty filter', () => {
-      expect(screen.getByText('No saved filter(s)')).toBeInTheDocument();
+      expect(screen.getByText('暂无已保存的过滤器')).toBeInTheDocument();
 
-      expect(screen.getByText(/clear all/i)).toBeDisabled();
+      expect(screen.getByText(/全部清除/i)).toBeDisabled();
     });
   });
 
@@ -124,21 +124,21 @@ describe('SavedFilter Component', () => {
       const modelDialog = screen.getByRole('dialog');
       expect(modelDialog).toBeInTheDocument();
       expect(
-        within(modelDialog).getByText(`Are you sure want to remove ${id1}?`)
+        within(modelDialog).getByText(`确认删除 ${id1}？`)
       ).toBeInTheDocument();
     });
 
     it('Close Confirmations deletion modal with button', async () => {
       const modelDialog = screen.getByRole('dialog');
       const cancelButton = within(modelDialog).getByRole('button', {
-        name: /Cancel/i,
+        name: /取消/i,
       });
       await waitFor(() => userEvent.click(cancelButton));
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('Delete the saved filter', async () => {
-      await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+      await userEvent.click(screen.getByRole('button', { name: '确认' }));
       expect(setSmartFilterMock).toHaveBeenCalledTimes(1);
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });

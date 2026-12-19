@@ -54,7 +54,7 @@ describe('getConfigDisplayValue', () => {
     const result = getConfigDisplayValue(true, 'testValue', undefined);
     expect(result).toEqual({
       displayValue: '**********',
-      title: 'Sensitive Value',
+      title: '敏感值',
     });
   });
 
@@ -64,7 +64,7 @@ describe('getConfigDisplayValue', () => {
     );
     expect(container).toHaveTextContent('1 KB');
     expect(getConfigDisplayValue(false, '1024', 'bytes').title).toBe(
-      'Bytes: 1024'
+      '字节数 1024'
     );
   });
 

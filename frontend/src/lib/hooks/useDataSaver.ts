@@ -14,14 +14,13 @@ const useDataSaver = (
       showSuccessAlert({
         id: subject,
         title: '',
-        message: 'Copied successfully!',
+        message: '已复制到剪贴板',
       });
     } else {
       showAlert('warning', {
         id: subject,
-        title: 'Warning',
-        message:
-          'Copying to clipboard is unavailable due to unsecured (non-HTTPS) connection',
+        title: '警告',
+        message: '当前连接未启用 HTTPS，无法使用剪贴板。',
       });
     }
   };

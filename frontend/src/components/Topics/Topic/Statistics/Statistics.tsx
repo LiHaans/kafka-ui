@@ -35,7 +35,7 @@ const Statistics: React.FC = () => {
                   value: params.topicName,
                 }}
               >
-                Start Analysis
+                开始分析
               </ActionButton>
             </S.ProgressContainer>
           )}

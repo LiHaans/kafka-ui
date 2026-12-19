@@ -1,3 +1,4 @@
+import { phaseZh } from 'lib/zhCN/errors';
 import React, { useCallback, useRef } from 'react';
 import { fetchEventSource } from '@microsoft/fetch-event-source';
 import {
@@ -44,8 +45,6 @@ export const useTopicMessages = ({
   // get initial properties
 
   const abortFetchData = useCallback(() => {
-    if (abortController.current.signal.aborted) return;
-
     setIsFetching(false);
     abortController.current.abort();
     abortController.current = new AbortController();
@@ -116,17 +115,22 @@ export const useTopicMessages = ({
 
       prevCursor.current = currentCursor;
 
+      const controller = abortController.current;
       await fetchEventSource(`${url}?${requestParams.toString()}`, {
         method: 'GET',
-        signal: abortController.current.signal,
+        signal: controller.signal,
         openWhenHidden: true,
         async onopen(response) {
           const { ok, status } = response;
-          if (ok && status === 200) {
+          if (
+            ok &&
+            status === 200 &&
+            !response.headers?.get('content-type')?.includes('text/html')
+          ) {
             // Reset list of messages.
             setMessages([]);
-          } else if (status >= 400 && status < 500 && status !== 429) {
-            showServerError(response);
+          } else {
+            throw response;
           }
         },
         onmessage(event) {
@@ -149,7 +153,8 @@ export const useTopicMessages = ({
               }
               break;
             case TopicMessageEventTypeEnum.PHASE:
-              if (parsedData.phase?.name) setPhase(parsedData.phase.name);
+              if (parsedData.phase?.name)
+                setPhase(phaseZh(parsedData.phase.name));
               break;
             case TopicMessageEventTypeEnum.CONSUMING:
               if (consuming) setConsumptionStats(consuming);
@@ -164,21 +169,16 @@ export const useTopicMessages = ({
         onerror(err) {
           setNextCursor(undefined);
           setIsFetching(false);
-          /**
-           * abortController.current = new AbortController(); rewrites ref, but fetchEventSource still has old ref
-           * that way we cant stop default retry algorythm and stop retry loop
-           */
-          // abortController.current = new AbortController();
-          showServerError(err);
+          throw err;
         },
-      });
+      }).catch(showServerError);
     };
 
     abortFetchData();
     fetchData();
 
     return abortFetchData;
-  }, [searchParams, abortFetchData]);
+  }, [searchParams, abortFetchData, clusterName, topicName]);
 
   return {
     phase,

@@ -9,7 +9,11 @@ const QuestionInfo: React.FC = () => {
   const { toggle, value: isOpen } = useBoolean();
   return (
     <>
-      <S.QuestionIconContainer type="button" aria-label="info" onClick={toggle}>
+      <S.QuestionIconContainer
+        type="button"
+        aria-label="过滤器说明"
+        onClick={toggle}
+      >
         <QuestionIcon />
       </S.QuestionIconContainer>
       {isOpen && <InfoModal toggleIsOpen={toggle} />}

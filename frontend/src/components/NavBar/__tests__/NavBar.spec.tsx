@@ -22,7 +22,7 @@ describe('NavBar', () => {
   });
 
   it('correctly renders header', () => {
-    const header = screen.getByLabelText('Page Header');
+    const header = screen.getByLabelText('页眉');
     expect(header).toBeInTheDocument();
     expect(within(header).getByText('kafbat UI')).toBeInTheDocument();
     expect(within(header).getByText('UserInfo')).toBeInTheDocument();

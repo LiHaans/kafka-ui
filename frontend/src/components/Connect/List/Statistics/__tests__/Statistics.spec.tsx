@@ -48,7 +48,7 @@ describe('Kafka Connect Connectors Statistics', () => {
       let connectorStatisticsCell: HTMLElement;
       beforeEach(() => {
         connectorStatisticsCell = within(statistics).getByRole('cell', {
-          name: 'Connectors',
+          name: '连接器',
         });
       });
       it('exists', () => {
@@ -64,7 +64,7 @@ describe('Kafka Connect Connectors Statistics', () => {
       let tasksStatisticsCell: HTMLElement;
       beforeEach(() => {
         tasksStatisticsCell = within(statistics).getByRole('cell', {
-          name: 'Tasks',
+          name: '任务',
         });
       });
       it('exists', () => {

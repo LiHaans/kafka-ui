@@ -5,17 +5,17 @@ import { CONFIG_SOURCE_NAME_MAP } from 'components/Brokers/Broker/Configs/lib/co
 
 import * as S from './ConfigSourceHeader.styled';
 
-const tooltipContent = `${CONFIG_SOURCE_NAME_MAP.DYNAMIC_TOPIC_CONFIG} = dynamic topic config that is configured for a specific topic
-${CONFIG_SOURCE_NAME_MAP.DYNAMIC_BROKER_LOGGER_CONFIG} = dynamic broker logger config that is configured for a specific broker
-${CONFIG_SOURCE_NAME_MAP.DYNAMIC_BROKER_CONFIG} = dynamic broker config that is configured for a specific broker
-${CONFIG_SOURCE_NAME_MAP.DYNAMIC_DEFAULT_BROKER_CONFIG} = dynamic broker config that is configured as default for all brokers in the cluster
-${CONFIG_SOURCE_NAME_MAP.STATIC_BROKER_CONFIG} = static broker config provided as broker properties at start up (e.g. server.properties file)
-${CONFIG_SOURCE_NAME_MAP.DEFAULT_CONFIG} = built-in default configuration for configs that have a default value
-${CONFIG_SOURCE_NAME_MAP.UNKNOWN} = source unknown e.g. in the ConfigEntry used for alter requests where source is not set`;
+const tooltipContent = `${CONFIG_SOURCE_NAME_MAP.DYNAMIC_TOPIC_CONFIG} = 针对特定 Topic 的动态配置
+${CONFIG_SOURCE_NAME_MAP.DYNAMIC_BROKER_LOGGER_CONFIG} = 特定 Broker 的动态日志配置
+${CONFIG_SOURCE_NAME_MAP.DYNAMIC_BROKER_CONFIG} = 针对特定 Broker 的动态配置
+${CONFIG_SOURCE_NAME_MAP.DYNAMIC_DEFAULT_BROKER_CONFIG} = 集群所有 Broker 共用的动态默认配置
+${CONFIG_SOURCE_NAME_MAP.STATIC_BROKER_CONFIG} = Broker 启动时加载的静态配置（如 server.properties）
+${CONFIG_SOURCE_NAME_MAP.DEFAULT_CONFIG} = 内置默认值
+${CONFIG_SOURCE_NAME_MAP.UNKNOWN} = 来源未知，例如变更请求未提供来源`;
 
 const ConfigSourceHeader = () => (
   <S.Source>
-    Source
+    来源
     <Tooltip
       value={<InfoIcon />}
       content={tooltipContent}

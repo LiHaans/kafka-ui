@@ -17,9 +17,7 @@ const selectForwardOption = async () => {
   // clicks to open dropdown
   await userEvent.click(within(dropdownElement).getByRole('option'));
   await userEvent.click(
-    within(dropdownElement).getByText(
-      CompatibilityLevelCompatibilityEnum.FORWARD
-    )
+    within(dropdownElement).getByText('FORWARD · 向前兼容')
   );
 };
 
@@ -70,27 +68,27 @@ describe('GlobalSchemaSelector', () => {
   it('shows popup when select value is changed', async () => {
     expectOptionIsSelected(CompatibilityLevelCompatibilityEnum.FULL);
     await selectForwardOption();
-    expect(screen.getByText('Confirm the action')).toBeInTheDocument();
+    expect(screen.getByText('确认操作')).toBeInTheDocument();
   });
 
   it('resets select value when cancel is clicked', async () => {
     await selectForwardOption();
-    await userEvent.click(screen.getByText('Cancel'));
-    expect(screen.queryByText('Confirm the action')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByText('取消'));
+    expect(screen.queryByText('确认操作')).not.toBeInTheDocument();
     expectOptionIsSelected(CompatibilityLevelCompatibilityEnum.FULL);
   });
 
   it('sets new schema when confirm is clicked', async () => {
     await selectForwardOption();
     await waitFor(() => {
-      userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+      userEvent.click(screen.getByRole('button', { name: '确认' }));
     });
     await waitFor(() => {
       expect(updateMockFn).toHaveBeenCalledTimes(1);
     });
 
     await waitFor(() =>
-      expect(screen.queryByText('Confirm the action')).not.toBeInTheDocument()
+      expect(screen.queryByText('确认操作')).not.toBeInTheDocument()
     );
 
     // TODO this should be checked later not that important working as expected

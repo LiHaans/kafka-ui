@@ -1,3 +1,4 @@
+import { configFields } from 'lib/interfaces/topic';
 import * as yup from 'yup';
 
 import { TOPIC_NAME_VALIDATION_PATTERN } from './constants';
@@ -34,8 +35,7 @@ export const isValidJsonObject = (value?: string) => {
 function isJsonObject(this: yup.StringSchema, message?: string) {
   return this.test(
     'isJsonObject',
-    // eslint-disable-next-line no-template-curly-in-string
-    message || '${path} is not JSON object',
+    message || '请输入有效的 JSON 对象',
     isValidJsonObject
   );
 }
@@ -66,33 +66,48 @@ export const topicFormValidationSchema = yup.object().shape({
   name: yup
     .string()
     .max(249)
-    .required('Topic Name is required')
+    .required('请填写 Topic 名称')
+    .notOneOf(['.', '..'], '不能仅使用一个或两个句点')
     .matches(
       TOPIC_NAME_VALIDATION_PATTERN,
-      'Only alphanumeric, _, -, and . allowed'
+      '仅允许字母、数字、下划线、横线及句点'
     ),
   partitions: yup
     .number()
-    .min(1, 'Number of Partitions must be greater than or equal to 1')
+    .integer()
+    .min(1, '分区数必须大于或等于 1')
     .max(2147483647)
     .required()
-    .typeError('Number of Partitions is required and must be a number'),
+    .typeError('请输入有效的分区数'),
   replicationFactor: yup.string(),
   minInSyncReplicas: yup.string(),
   cleanupPolicy: yup.string().required(),
   retentionMs: yup.string(),
-  retentionBytes: yup.number(),
+  retentionBytes: yup.string(),
   maxMessageBytes: yup.string(),
   customParams: yup.array().of(
     yup
       .object()
       .shape({
-        name: yup.string().required('Custom parameter is required'),
-        value: yup.string().required('Value is required'),
+        name: yup
+          .string()
+          .trim()
+          .required('请选择自定义参数')
+          .test(
+            'dedicated',
+            '请使用上方专用字段设置此参数',
+            function check(name) {
+              return (
+                !Object.values(configFields).includes(name) ||
+                (name === 'retention.bytes' && !this.options.context?.isEditing)
+              );
+            }
+          ),
+        value: yup.string().required('请填写参数值'),
       })
       .test(
         'is_unique',
-        'Custom parameters must be unique',
+        '自定义参数不能重复',
         (
           value,
           context: yup.TestContext<yup.AnyObject> & {
@@ -106,7 +121,7 @@ export const topicFormValidationSchema = yup.object().shape({
 
           if (hasDuplicate && 'path' in context.options) {
             return context.createError({
-              message: 'Custom parameters must be unique',
+              message: '自定义参数不能重复',
               path: `${context.options.path}.name`,
             });
           }

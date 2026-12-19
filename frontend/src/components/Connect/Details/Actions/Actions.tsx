@@ -38,8 +38,7 @@ const Actions: React.FC = () => {
   const deleteConnectorHandler = () =>
     confirm(
       <>
-        Are you sure you want to remove the <b>{routerProps.connectorName}</b>{' '}
-        connector?
+        确认删除 <b>{routerProps.connectorName}</b> 连接器？
       </>,
       async () => {
         try {
@@ -69,8 +68,7 @@ const Actions: React.FC = () => {
   const resetConnectorOffsetsHandler = () =>
     confirm(
       <>
-        Are you sure you want to reset the <b>{routerProps.connectorName}</b>{' '}
-        connector offsets?
+        确认重置 <b>{routerProps.connectorName}</b> 连接器的 Offset？
       </>,
       () => resetConnectorOffsetsMutation.mutateAsync()
     );
@@ -83,7 +81,7 @@ const Actions: React.FC = () => {
         disabled={isMutating}
         label={
           <S.RestartButton>
-            <S.ButtonLabel>Restart</S.ButtonLabel>
+            <S.ButtonLabel>重启</S.ButtonLabel>
             <ChevronDownIcon />
           </S.RestartButton>
         }
@@ -102,7 +100,7 @@ const Actions: React.FC = () => {
               value: routerProps.connectName,
             }}
           >
-            Pause
+            暂停
           </ActionDropdownItem>
         )}
         {connector?.status.state === ConnectorState.RUNNING && (
@@ -119,7 +117,7 @@ const Actions: React.FC = () => {
               value: routerProps.connectName,
             }}
           >
-            Stop
+            停止
           </ActionDropdownItem>
         )}
         {(connector?.status.state === ConnectorState.PAUSED ||
@@ -137,7 +135,7 @@ const Actions: React.FC = () => {
               value: routerProps.connectName,
             }}
           >
-            Resume
+            恢复
           </ActionDropdownItem>
         )}
         <ActionDropdownItem
@@ -153,7 +151,7 @@ const Actions: React.FC = () => {
             value: routerProps.connectName,
           }}
         >
-          Restart Connector
+          重启连接器
         </ActionDropdownItem>
         <ActionDropdownItem
           onClick={restartAllTasksHandler}
@@ -168,7 +166,7 @@ const Actions: React.FC = () => {
             value: routerProps.connectName,
           }}
         >
-          Restart All Tasks
+          重启所有任务
         </ActionDropdownItem>
         <ActionDropdownItem
           onClick={restartFailedTasksHandler}
@@ -183,7 +181,7 @@ const Actions: React.FC = () => {
             value: routerProps.connectName,
           }}
         >
-          Restart Failed Tasks
+          重启失败的任务
         </ActionDropdownItem>
       </Dropdown>
       <Dropdown>
@@ -204,7 +202,7 @@ const Actions: React.FC = () => {
             value: routerProps.connectName,
           }}
         >
-          Reset Offsets
+          重置 Offset
         </ActionDropdownItem>
         <ActionDropdownItem
           onClick={deleteConnectorHandler}
@@ -220,7 +218,7 @@ const Actions: React.FC = () => {
             value: routerProps.connectName,
           }}
         >
-          Delete
+          删除
         </ActionDropdownItem>
       </Dropdown>
     </S.ConnectorActionsWrapperStyled>

@@ -36,7 +36,7 @@ const ActionsCell: React.FC<CellContext<Topic, unknown>> = ({ row }) => {
       <ActionDropdownItem
         disabled={isCleanupDisabled}
         onClick={clearTopicMessagesHandler}
-        confirm="Are you sure want to clear topic messages?"
+        confirm="确认清空此 Topic 的消息？此操作无法撤销。"
         danger
         permission={{
           resource: ResourceType.TOPIC,
@@ -44,11 +44,11 @@ const ActionsCell: React.FC<CellContext<Topic, unknown>> = ({ row }) => {
           value: name,
         }}
       >
-        Clear Messages
+        清空消息
         <DropdownItemHint>
-          Clearing messages is only allowed for topics
+          仅支持清空采用
           <br />
-          with DELETE policy
+          delete 策略的 Topic
         </DropdownItemHint>
       </ActionDropdownItem>
       <ActionDropdownItem
@@ -56,7 +56,7 @@ const ActionsCell: React.FC<CellContext<Topic, unknown>> = ({ row }) => {
         onClick={recreateTopic.mutateAsync}
         confirm={
           <>
-            Are you sure to recreate <b>{name}</b> topic?
+            确认删除并重建 <b>{name}</b> ？原有消息将丢失。
           </>
         }
         danger
@@ -66,14 +66,14 @@ const ActionsCell: React.FC<CellContext<Topic, unknown>> = ({ row }) => {
           value: name,
         }}
       >
-        Recreate Topic
+        重建 Topic
       </ActionDropdownItem>
       <ActionDropdownItem
         disabled={!isTopicDeletionAllowed}
         onClick={() => deleteTopic.mutateAsync(name)}
         confirm={
           <>
-            Are you sure want to remove <b>{name}</b> topic?
+            确认删除 <b>{name}</b> ？原有消息将丢失。
           </>
         }
         danger
@@ -83,12 +83,12 @@ const ActionsCell: React.FC<CellContext<Topic, unknown>> = ({ row }) => {
           value: name,
         }}
       >
-        Remove Topic
+        删除 Topic
         {!isTopicDeletionAllowed && (
           <DropdownItemHint>
-            The topic deletion is restricted at the broker
+            Broker 已禁止删除 Topic
             <br />
-            configuration level (delete.topic.enable = false)
+            （delete.topic.enable = false）
           </DropdownItemHint>
         )}
       </ActionDropdownItem>

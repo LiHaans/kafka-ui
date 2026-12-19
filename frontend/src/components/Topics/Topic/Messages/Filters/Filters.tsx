@@ -1,5 +1,5 @@
+import { multiSelectZh, calendarZh } from 'lib/zhCN/common';
 import 'react-datepicker/dist/react-datepicker.css';
-
 import {
   SerdeUsage,
   TopicMessageConsuming,
@@ -144,7 +144,7 @@ const Filters: React.FC<FiltersProps> = ({
     }>(
       (acc, currentValue) => {
         const label = {
-          label: `Partition #${currentValue.partition.toString()}`,
+          label: `分区 #${currentValue.partition.toString()}`,
           value: currentValue.partition,
         };
 
@@ -203,12 +203,13 @@ const Filters: React.FC<FiltersProps> = ({
                 />
               ) : (
                 <S.DatePickerInput
+                  {...calendarZh}
                   selected={date}
                   onChange={setTimeStamp}
                   showTimeInput
-                  timeInputLabel="Time:"
-                  dateFormat="MMM d, yyyy"
-                  placeholderText="Select timestamp"
+                  timeInputLabel="时间"
+                  dateFormat="yyyy年M月d日"
+                  placeholderText="选择时间戳"
                 />
               ))}
           </S.FilterModeTypeSelectorWrapper>
@@ -219,9 +220,7 @@ const Filters: React.FC<FiltersProps> = ({
             onChange={setPartition}
             value={partitionValue}
             labelledBy="partitionsOptions"
-            overrideStrings={{
-              selectSomeItems: 'Select partitions',
-            }}
+            overrideStrings={{ ...multiSelectZh, selectSomeItems: '选择分区' }}
           />
           <Select
             id="selectKeySerdeOptions"
@@ -231,7 +230,7 @@ const Filters: React.FC<FiltersProps> = ({
             options={getSerdeOptions(serdes.key || [])}
             value={keySerde}
             selectSize="M"
-            placeholder="Key Serde"
+            placeholder="Key SerDe"
           />
           <Select
             id="selectValueSerdeOptions"
@@ -241,7 +240,7 @@ const Filters: React.FC<FiltersProps> = ({
             value={valueSerde}
             minWidth="170px"
             selectSize="M"
-            placeholder="Value Serde"
+            placeholder="Value SerDe"
           />
           <Button
             type="submit"
@@ -250,26 +249,24 @@ const Filters: React.FC<FiltersProps> = ({
             onClick={handleRefresh}
             style={{ fontWeight: 500 }}
           >
-            Refresh
+            刷新
           </Button>
         </FlexBox>
 
         <FlexBox gap="8px" alignItems="center">
-          <Search placeholder="Search" value={search} onChange={setSearch} />
+          <Search placeholder="搜索" value={search} onChange={setSearch} />
           <Dropdown
             disabled={isFetching || messages.length === 0}
-            aria-label="Export messages"
+            aria-label="导出消息"
             openBtnEl={
               <Button buttonType="secondary" buttonSize="M">
                 <ExportIcon />
-                Export
+                导出
               </Button>
             }
           >
-            <DropdownItem onClick={jsonSaver.saveFile}>
-              Export JSON
-            </DropdownItem>
-            <DropdownItem onClick={csvSaver.saveFile}>Export CSV</DropdownItem>
+            <DropdownItem onClick={jsonSaver.saveFile}>导出 JSON</DropdownItem>
+            <DropdownItem onClick={csvSaver.saveFile}>导出 CSV</DropdownItem>
           </Dropdown>
         </FlexBox>
       </FlexBox>
@@ -285,7 +282,7 @@ const Filters: React.FC<FiltersProps> = ({
           onClick={() => setCreatedEditedSmartId(ADD_FILTER_ID)}
         >
           <PlusIcon />
-          Add Filters
+          添加过滤器
         </Button>
         {smartFilter && (
           <S.ActiveSmartFilter data-testid="activeSmartFilter">

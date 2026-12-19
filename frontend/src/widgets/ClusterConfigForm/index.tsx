@@ -68,7 +68,7 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
   } = useBoolean();
 
   const confirmClusterDelete = () =>
-    confirm('Are you sure want to delete this cluster?', async () => {
+    confirm('确认删除此集群配置？', async () => {
       if (initialValues.name) {
         const data = methods.getValues();
         const config = transformFormDataToPayload(data);
@@ -78,8 +78,8 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
         } catch {
           showAlert('error', {
             id: 'app-config-update-error',
-            title: 'Error updating application config',
-            message: 'There was an error updating the application config',
+            title: '更新应用配置失败',
+            message: '更新应用配置时发生错误',
           });
         }
       }
@@ -93,8 +93,8 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
     } catch {
       showAlert('error', {
         id: 'app-config-update-error',
-        title: 'Error updating application config',
-        message: 'There was an error updating the application config',
+        title: '更新应用配置失败',
+        message: '更新应用配置时发生错误',
       });
     }
   };
@@ -113,14 +113,14 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
       const isConfigValid = getIsValidConfig(response, data.name);
       if (isConfigValid) {
         showSuccessAlert({
-          message: 'Configuration is valid',
+          message: '配置校验通过',
         });
       }
     } catch {
       showAlert('error', {
         id: 'app-config-validate-error',
-        title: 'Error validating application config',
-        message: 'There was an error validating the application config',
+        title: '应用配置校验失败',
+        message: '校验应用配置时发生错误',
       });
     }
     enableForm();
@@ -158,7 +158,7 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
               onClick={onReset}
               disabled={isSubmitting}
             >
-              Reset
+              重置
             </Button>
             <Button
               buttonSize="L"
@@ -166,7 +166,7 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
               onClick={onValidate}
               disabled={isValidateDisabled}
             >
-              Validate
+              校验
             </Button>
             <Button
               type="submit"
@@ -175,7 +175,7 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
               disabled={isSubmitDisabled}
               inProgress={isSubmitting}
             >
-              Submit
+              提交
             </Button>
             {initialValues.name && (
               <Button
@@ -184,7 +184,7 @@ const ClusterConfigForm: React.FC<ClusterConfigFormProps> = ({
                 inProgress={deleteCluster.isPending}
                 onClick={confirmClusterDelete}
               >
-                Delete
+                删除
               </Button>
             )}
           </S.ButtonWrapper>

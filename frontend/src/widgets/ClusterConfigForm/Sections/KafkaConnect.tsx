@@ -29,7 +29,7 @@ const KafkaConnect = () => {
     <>
       <SectionHeader
         title="Kafka Connect"
-        addButtonText="Configure Kafka Connect"
+        addButtonText="配置 Kafka Connect"
         adding={!hasFields}
         onClick={toggleConfig}
       />
@@ -40,32 +40,32 @@ const KafkaConnect = () => {
               <FlexRow>
                 <FlexGrow1>
                   <Input
-                    label="Kafka Connect name *"
+                    label="Kafka Connect 名称 *"
                     name={`kafkaConnect.${index}.name`}
-                    placeholder="Name"
+                    placeholder="名称"
                     type="text"
-                    hint="Given name for the Kafka Connect cluster"
+                    hint="Kafka Connect 集群的显示名称"
                     withError
                   />
                   <Input
                     label="Kafka Connect URL *"
                     name={`kafkaConnect.${index}.address`}
-                    placeholder="URl"
+                    placeholder="URL"
                     type="text"
-                    hint="Address of the Kafka Connect service endpoint"
+                    hint="Kafka Connect 服务地址"
                     withError
                   />
                   <Credentials
                     prefix={`kafkaConnect.${index}`}
-                    title="Is connect secured with auth?"
+                    title="是否启用认证？"
                   />
                   <SSLForm
                     prefix={`kafkaConnect.${index}.keystore`}
-                    title="Keystore"
+                    title="密钥库"
                   />
                 </FlexGrow1>
                 <S.RemoveButton onClick={() => remove(index)}>
-                  <IconButtonWrapper aria-label="deleteProperty">
+                  <IconButtonWrapper aria-label="删除属性">
                     <CloseCircleIcon aria-hidden />
                   </IconButtonWrapper>
                 </S.RemoveButton>
@@ -81,7 +81,7 @@ const KafkaConnect = () => {
             onClick={handleAppend}
           >
             <PlusIcon />
-            Add Kafka Connect
+            添加 Kafka Connect
           </Button>
         </S.GroupFieldWrapper>
       )}

@@ -35,7 +35,7 @@ const Fts = ({ resourceName }: { resourceName: FtsAvailableResource }) => {
           <FtsIcon />
         </IconWrapper>
       }
-      content="Apply full text search"
+      content="使用全文搜索"
       placement="bottom"
       showTooltip
       fullWidth

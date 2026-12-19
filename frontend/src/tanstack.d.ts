@@ -7,6 +7,7 @@ declare module '@tanstack/react-table' {
     filterKey?: string; // To align column id and accessorKey
     filterValues?: unknown[];
     width?: string;
+    help?: string;
     csv?: string;
     csvFn?: (row: TData) => string;
   }

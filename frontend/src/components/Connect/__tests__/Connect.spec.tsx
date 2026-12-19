@@ -48,11 +48,11 @@ describe('Connect', () => {
   it('renders navigation', () => {
     renderComponent(kafkaConnectPath('my-cluster'), kafkaConnectPath());
 
-    const clusterNavigation = screen.getByRole('link', { name: 'Clusters' });
+    const clusterNavigation = screen.getByRole('link', { name: '集群' });
     expect(clusterNavigation).toBeInTheDocument();
 
     const connectorsNavigation = screen.getByRole('link', {
-      name: 'Connectors',
+      name: '连接器',
     });
     expect(connectorsNavigation).toBeInTheDocument();
   });

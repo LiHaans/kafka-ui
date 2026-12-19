@@ -63,25 +63,29 @@ export const getBrokersTableColumns = () => {
       },
     }),
     columnHelper.accessor('size', {
-      header: 'Disk usage',
+      header: '磁盘使用量',
       cell: Cell.DiscUsage,
       meta: {
+        csv: 'Disk usage',
         csvFn: (row) => {
           if (row.size === undefined) return NA;
 
-          return `${formatBytes(row.size, 2)}, ${row.count} segment(s)`;
+          return `${formatBytes(row.size, 2).replace('字节', 'Bytes')}, ${row.count} segment(s)`;
         },
       },
     }),
     columnHelper.accessor('inSyncReplicas', {
-      header: 'In Sync Replicas',
+      header: '同步副本',
       cell: Cell.InSyncReplicas,
-      meta: { csvFn: (row) => String(row.inSyncReplicas) },
+      meta: {
+        csv: 'In Sync Replicas',
+        csvFn: (row) => String(row.inSyncReplicas),
+      },
     }),
     columnHelper.accessor('replicas', {
-      header: 'Replicas',
+      header: '副本',
       cell: Cell.Replicas,
-      meta: { csvFn: (row) => row.replicas?.toString() || '' },
+      meta: { csv: 'Replicas', csvFn: (row) => row.replicas?.toString() || '' },
     }),
     columnHelper.accessor('replicasSkew', {
       header: SkewHeader,
@@ -91,13 +95,19 @@ export const getBrokersTableColumns = () => {
       },
       cell: Cell.Skew,
     }),
-    columnHelper.accessor('partitionsLeader', { header: 'Leaders' }),
-    columnHelper.accessor('leadersSkew', {
-      header: 'Leaders skew',
-      cell: Cell.Skew,
-      meta: { csvFn: (row) => Cell.getSkewValue(row.leadersSkew) },
+    columnHelper.accessor('partitionsLeader', {
+      meta: { csv: 'Leaders' },
+      header: 'Leader 数量',
     }),
-    columnHelper.accessor('port', { header: 'Port' }),
+    columnHelper.accessor('leadersSkew', {
+      header: 'Leader 分布偏差',
+      cell: Cell.Skew,
+      meta: {
+        csv: 'Leaders skew',
+        csvFn: (row) => Cell.getSkewValue(row.leadersSkew),
+      },
+    }),
+    columnHelper.accessor('port', { meta: { csv: 'Port' }, header: '端口' }),
     columnHelper.accessor('host', { header: 'Host', cell: BreakableTextCell }),
   ];
 };

@@ -45,11 +45,11 @@ const SavedFilters: FC<Props> = ({
     const activeFilters = findWhereFilterIsActive(id);
     confirm(
       <>
-        <p>Are you sure want to remove {id}?</p>
+        <p>确认删除 {id}？</p>
         {activeFilters.length > 0 && (
           <>
             <br />
-            <p>Warning: this filter is currently active in:</p>
+            <p>注意，此过滤器正在以下位置使用</p>
             <ul>
               {activeFilters.map((filterAttachedTo) => (
                 <li key={filterAttachedTo}>{filterAttachedTo}</li>
@@ -69,7 +69,7 @@ const SavedFilters: FC<Props> = ({
   return (
     <>
       <Flexbox margin="10px 0 0 0" justifyContent="space-between">
-        <S.SavedFilterText>Saved Filters</S.SavedFilterText>
+        <S.SavedFilterText>已保存的过滤器</S.SavedFilterText>
         <S.SavedFilterClearAll
           onClick={() => {
             clearAll();
@@ -77,12 +77,12 @@ const SavedFilters: FC<Props> = ({
           }}
           disabled={filtersList.length === 0}
         >
-          Clear all
+          全部清除
         </S.SavedFilterClearAll>
       </Flexbox>
       <S.SavedFiltersContainer>
         {filtersList.length === 0 && (
-          <S.NoSavedFilter>No saved filter(s)</S.NoSavedFilter>
+          <S.NoSavedFilter>暂无已保存的过滤器</S.NoSavedFilter>
         )}
         {filtersList.map((filter) => (
           <S.SavedFilter
@@ -93,7 +93,7 @@ const SavedFilters: FC<Props> = ({
             <S.SavedFilterName>{filter.id}</S.SavedFilterName>
             <S.FilterOptions>
               <S.FilterEdit
-                aria-label="edit"
+                aria-label="编辑"
                 onClick={(event: MouseEvent) => {
                   event.stopPropagation();
                   onEdit(filter.id);
@@ -102,7 +102,7 @@ const SavedFilters: FC<Props> = ({
                 <EditIcon />
               </S.FilterEdit>
               <S.DeleteSavedFilter
-                aria-label="delete"
+                aria-label="删除"
                 onClick={(event: MouseEvent) => {
                   event.stopPropagation();
                   deleteFilterHandler(filter.id);

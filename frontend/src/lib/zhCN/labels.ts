@@ -1,0 +1,28 @@
+const labels: Record<string, string> = {
+  EMPTY: '无成员',
+  STABLE: '稳定',
+  PREPARING_REBALANCE: '准备再均衡',
+  COMPLETING_REBALANCE: '完成再均衡中',
+  DEAD: '已失效',
+  UNKNOWN: '未知',
+  RUNNING: '运行中',
+  PAUSED: '已暂停',
+  FAILED: '失败',
+  UNASSIGNED: '未分配',
+  STOPPED: '已停止',
+  RESTARTING: '重启中',
+  DESTROYED: '已销毁',
+  ONLINE: '在线',
+  OFFLINE: '离线',
+  SOURCE: '来源',
+  SINK: '目标',
+  EARLIEST: '最早可读',
+  LATEST: '末端',
+  TIMESTAMP: '按时间戳',
+  OFFSET: '指定 Offset',
+  DELETE: '删除',
+  COMPACT: '压缩',
+  COMPACT_DELETE: '压缩并删除',
+};
+export const enumLabel = (key?: string) =>
+  key && Object.hasOwn(labels, key) ? `${labels[key]}（${key}）` : key;

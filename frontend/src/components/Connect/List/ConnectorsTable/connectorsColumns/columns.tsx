@@ -13,7 +13,8 @@ import ConsumerGroupCell from './cells/ConsumerGroupCell';
 
 export const connectorsColumns: ColumnDef<FullConnectorInfo, string>[] = [
   {
-    header: 'Name',
+    meta: { csv: 'Name' },
+    header: '名称',
     accessorKey: 'name',
     cell: KafkaConnectLinkCell,
     enableResizing: true,
@@ -27,26 +28,27 @@ export const connectorsColumns: ColumnDef<FullConnectorInfo, string>[] = [
     enableResizing: true,
   },
   {
-    header: 'Type',
+    header: '类型',
     accessorKey: 'type',
-    meta: { filterVariant: 'multi-select' },
+    meta: { csv: 'Type', filterVariant: 'multi-select' },
     filterFn: 'arrIncludesSome',
     size: 120,
   },
   {
-    header: 'Plugin',
+    header: '插件',
     accessorKey: 'connectorClass',
     cell: BreakableTextCell,
-    meta: { filterVariant: 'multi-select' },
+    meta: { csv: 'Plugin', filterVariant: 'multi-select' },
     filterFn: 'arrIncludesSome',
     enableResizing: true,
   },
   {
-    header: 'Topics',
+    header: 'Topic 列表',
     accessorKey: 'topics',
     cell: TopicsCell,
     enableColumnFilter: true,
     meta: {
+      csv: 'Topics',
       filterVariant: 'multi-select',
       csvFn: (row) => (row.topics ? row.topics.join(', ') : '-'),
     },
@@ -54,18 +56,23 @@ export const connectorsColumns: ColumnDef<FullConnectorInfo, string>[] = [
     enableResizing: true,
   },
   {
-    header: 'Status',
+    header: '状态',
     accessorKey: 'status.state',
     cell: TagCell,
-    meta: { filterVariant: 'multi-select', csvFn: (row) => row.status.state },
+    meta: {
+      csv: 'Status',
+      filterVariant: 'multi-select',
+      csvFn: (row) => row.status.state,
+    },
     filterFn: 'arrIncludesSome',
   },
   {
-    header: 'Consumers',
+    header: '消费组（Consumer Group）',
     accessorKey: 'consumer',
     cell: ConsumerGroupCell,
     enableColumnFilter: true,
     meta: {
+      csv: 'Consumers',
       filterVariant: 'text',
       csvFn: (row) => row.consumer || '-',
     },
@@ -75,10 +82,13 @@ export const connectorsColumns: ColumnDef<FullConnectorInfo, string>[] = [
   {
     id: 'running_task',
     accessorKey: 'tasksCount',
-    header: 'Running Tasks',
+    header: '运行中的任务',
     cell: RunningTasksCell,
     size: 120,
-    meta: { csvFn: (row) => getRunningTasksCountText(row).text },
+    meta: {
+      csv: 'Running Tasks',
+      csvFn: (row) => getRunningTasksCountText(row).text,
+    },
   },
   {
     header: '',

@@ -30,29 +30,29 @@ export const getKafkaConnectPageTitle = (
   clusterName: string
 ) => {
   if (currentPath === kafkaConnectClustersRelativePath) {
-    return buildPageTitle('Clusters', 'Kafka Connect', clusterName);
+    return buildPageTitle('集群', 'Kafka Connect', clusterName);
   }
 
-  return buildPageTitle('Connectors', 'Kafka Connect', clusterName);
+  return buildPageTitle('连接器', 'Kafka Connect', clusterName);
 };
 
 export const getKsqlDbPageTitle = (pathname: string, clusterName: string) => {
   if (pathname === clusterKsqlDbQueryPath(clusterName)) {
-    return buildPageTitle('Query', 'KSQL DB', clusterName);
+    return buildPageTitle('查询', 'KSQL DB', clusterName);
   }
 
   if (pathname === clusterKsqlDbStreamsPath(clusterName)) {
-    return buildPageTitle('Streams', 'KSQL DB', clusterName);
+    return buildPageTitle('流', 'KSQL DB', clusterName);
   }
 
   if (
     pathname === clusterKsqlDbTablesPath(clusterName) ||
     pathname === clusterKsqlDbPath(clusterName)
   ) {
-    return buildPageTitle('Tables', 'KSQL DB', clusterName);
+    return buildPageTitle('表', 'KSQL DB', clusterName);
   }
 
-  return buildPageTitle('Tables', 'KSQL DB', clusterName);
+  return buildPageTitle('表', 'KSQL DB', clusterName);
 };
 
 export const getConnectDetailsPageTitle = (
@@ -65,14 +65,14 @@ export const getConnectDetailsPageTitle = (
     pathname ===
     clusterConnectConnectorConfigPath(clusterName, connectName, connectorName)
   ) {
-    return buildPageTitle('Config', connectorName, clusterName);
+    return buildPageTitle('配置', connectorName, clusterName);
   }
 
   if (
     pathname ===
     clusterConnectConnectorTopicsPath(clusterName, connectName, connectorName)
   ) {
-    return buildPageTitle('Topics', connectorName, clusterName);
+    return buildPageTitle('Topic 列表', connectorName, clusterName);
   }
 
   if (
@@ -85,7 +85,7 @@ export const getConnectDetailsPageTitle = (
     pathname ===
       clusterConnectConnectorPath(clusterName, connectName, connectorName)
   ) {
-    return buildPageTitle('Tasks', connectorName, clusterName);
+    return buildPageTitle('任务', connectorName, clusterName);
   }
 
   return buildPageTitle(connectorName, clusterName);
@@ -97,37 +97,37 @@ export const getTopicPageTitle = (
   topicName: string
 ) => {
   if (pathname === clusterTopicMessagesPath(clusterName, topicName)) {
-    return buildPageTitle('Messages', topicName, clusterName);
+    return buildPageTitle('消息', topicName, clusterName);
   }
 
   if (pathname === clusterTopicSettingsPath(clusterName, topicName)) {
-    return buildPageTitle('Settings', topicName, clusterName);
+    return buildPageTitle('设置', topicName, clusterName);
   }
 
   if (pathname === clusterTopicConsumerGroupsPath(clusterName, topicName)) {
-    return buildPageTitle('Consumers', topicName, clusterName);
+    return buildPageTitle('消费组（Consumer Group）', topicName, clusterName);
   }
 
   if (pathname === clusterTopicStatisticsPath(clusterName, topicName)) {
-    return buildPageTitle('Statistics', topicName, clusterName);
+    return buildPageTitle('统计', topicName, clusterName);
   }
 
   if (
     pathname ===
     `${clusterTopicPath(clusterName, topicName)}/${clusterTopicAclsRelativePath}`
   ) {
-    return buildPageTitle('ACLs', topicName, clusterName);
+    return buildPageTitle('ACL 授权', topicName, clusterName);
   }
 
   if (
     pathname ===
     `${clusterTopicPath(clusterName, topicName)}/${clusterTopicConnectorsRelativePath}`
   ) {
-    return buildPageTitle('Connectors', topicName, clusterName);
+    return buildPageTitle('连接器', topicName, clusterName);
   }
 
   if (pathname === clusterTopicEditPath(clusterName, topicName)) {
-    return buildPageTitle('Edit', topicName, clusterName);
+    return buildPageTitle('编辑', topicName, clusterName);
   }
 
   return buildPageTitle(topicName, clusterName);

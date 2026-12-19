@@ -1,126 +1,61 @@
-import React, { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ColumnDef } from '@tanstack/react-table';
+import React from 'react';
+import { Action, ResourceType } from 'generated-sources';
 import useAppParams from 'lib/hooks/useAppParams';
 import { useAcls } from 'lib/hooks/api/acl';
-import { ClusterName } from 'lib/interfaces/cluster';
-import { Action, KafkaAcl, ResourceType } from 'generated-sources';
-import useBoolean from 'lib/hooks/useBoolean';
-import ACLForm from 'components/ACLPage/Form/Form';
-import ACLFormContext from 'components/ACLPage/Form/AclFormContext';
-import PlusIcon from 'components/common/Icons/PlusIcon';
-import ActionButton from 'components/common/ActionComponent/ActionButton/ActionButton';
-import { ControlPanelWrapper } from 'components/common/ControlPanel/ControlPanel.styled';
-import Search from 'components/common/Search/Search';
-import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
-import useFts from 'components/common/Fts/useFts';
-import Fts from 'components/common/Fts/Fts';
+import { usePermission } from 'lib/hooks/usePermission';
 import ClusterContext from 'components/contexts/ClusterContext';
-import { theme } from 'theme/theme';
-import AclsTable from 'components/ACLPage/Table/Table';
-import {
-  createPrincipalCell,
-  createResourceCell,
-  createOperationCell,
-  createParmissionCell,
-  createHostCell,
-  createActionsCell,
-  createPatternCell,
-} from 'components/ACLPage/Table/TableCells';
-import useDeleteKafkaAcl from 'components/ACLPage/lib/useDeleteAcl';
-import PageLoader from 'components/common/PageLoader/PageLoader';
-import ErrorPage from 'components/ErrorPage/ErrorPage';
+import { ThemeModeContext } from 'components/contexts/ThemeModeContext';
+import { buildPageTitle } from 'lib/pageTitles';
+import { ClusterNameRoute } from 'lib/paths';
 
-import * as S from './List.styled';
+import { Container } from './List.styled';
+import Workbench from './Workbench';
 
-const EMPTY_ACLS: KafkaAcl[] = [];
-const ACList: React.FC = () => {
-  const { clusterName } = useAppParams<{ clusterName: ClusterName }>();
-  const [searchParams, setSearchParams] = useSearchParams();
-  const { isFtsEnabled } = useFts('acl');
-  const acls = useAcls({
-    clusterName,
-    search: searchParams.get('q') ?? '',
-    fts: isFtsEnabled,
-  });
-  const { isReadOnly } = React.useContext(ClusterContext);
-  const {
-    value: isFormOpen,
-    setFalse: closeForm,
-    setTrue: openFrom,
-  } = useBoolean();
-
-  useEffect(() => {
-    const params = new URLSearchParams(searchParams);
-    if (searchParams.get('q')) {
-      params.set('page', '1'); // reset to first page on new search
-    } else {
-      params.delete('q');
-    }
-    setSearchParams(params, { replace: true });
-  }, [searchParams.get('q')]);
-
-  const { deleteKafkaAcl } = useDeleteKafkaAcl();
-  const columns = React.useMemo<ColumnDef<KafkaAcl>[]>(() => {
-    return [
-      createPrincipalCell(),
-      createResourceCell(),
-      createPatternCell(),
-      createHostCell(),
-      createOperationCell(),
-      createParmissionCell(),
-      createActionsCell({ theme, onDelete: deleteKafkaAcl }),
-    ];
-  }, [theme]);
+const ACList = () => {
+  const { clusterName } = useAppParams<ClusterNameRoute>();
+  React.useEffect(() => {
+    document.title = buildPageTitle('ACL 授权', clusterName);
+  }, [clusterName]);
+  const query = useAcls({ clusterName });
+  const { isReadOnly, hasAclEditConfigured, version } =
+    React.useContext(ClusterContext);
+  const allowed = usePermission(ResourceType.ACL, Action.EDIT);
+  const { isDarkMode } = React.useContext(ThemeModeContext);
 
   return (
-    <S.Container>
-      <ResourcePageHeading text="Access Control List">
-        <ActionButton
-          buttonType="primary"
-          buttonSize="M"
-          onClick={openFrom}
-          disabled={isReadOnly}
-          permission={{
-            resource: ResourceType.ACL,
-            action: Action.EDIT,
-          }}
-        >
-          <PlusIcon /> Create ACL
-        </ActionButton>
-      </ResourcePageHeading>
-      <ControlPanelWrapper hasInput>
-        <Search
+    <Container data-dark={isDarkMode}>
+      {query.isPending && (
+        <div role="status" className="loading">
+          <h1>ACL 授权</h1>
+          <p>正在读取授权规则…</p>
+          <div />
+          <div />
+          <div />
+        </div>
+      )}
+      {query.isError && (
+        <div role="alert" className="notice warning">
+          无法读取 ACL，请检查登录状态、集群连接和查询权限。
+          <button type="button" className="btn" onClick={() => query.refetch()}>
+            重试
+          </button>
+        </div>
+      )}
+      {query.data && (
+        <Workbench
           key={clusterName}
-          placeholder="Search by Principal Name"
-          extraActions={<Fts resourceName="acl" />}
-        />
-      </ControlPanelWrapper>
-
-      {(acls.isLoading || acls.isRefetching) && <PageLoader offsetY={300} />}
-
-      {acls.error && (
-        <ErrorPage
-          offsetY={300}
-          status={acls.error.status}
-          onClick={acls.refetch}
-          text={acls.error.message}
+          clusterName={clusterName}
+          acls={query.data}
+          version={version}
+          canEdit={
+            !!hasAclEditConfigured && allowed && !isReadOnly && !query.isError
+          }
+          updated={query.dataUpdatedAt}
+          refreshing={query.isFetching}
+          refresh={() => query.refetch()}
         />
       )}
-
-      {acls.isSuccess && (
-        <AclsTable acls={acls.data ?? EMPTY_ACLS} columns={columns} />
-      )}
-
-      <ACLFormContext.Provider
-        value={{
-          close: closeForm,
-        }}
-      >
-        {isFormOpen && <ACLForm isOpen={isFormOpen} />}
-      </ACLFormContext.Provider>
-    </S.Container>
+    </Container>
   );
 };
-
 export default ACList;

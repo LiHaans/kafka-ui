@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React from 'react';
 import { useFormContext, Controller } from 'react-hook-form';
 import { NOT_SET, BYTES_IN_GB } from 'lib/constants';
@@ -24,7 +25,7 @@ export interface Props {
   partitionCount?: number;
   replicationFactor?: number;
   inSyncReplicas?: number;
-  retentionBytes?: number;
+  retentionBytes?: number | string;
   cleanUpPolicy?: string;
   isEditing?: boolean;
   isSubmitting: boolean;
@@ -32,9 +33,9 @@ export interface Props {
 }
 
 const CleanupPolicyOptions = [
-  { value: 'delete', label: 'Delete' },
-  { value: 'compact', label: 'Compact' },
-  { value: 'compact,delete', label: 'Compact,Delete' },
+  { value: 'delete', label: '删除' },
+  { value: 'compact', label: '按 Key 压缩' },
+  { value: 'compact,delete', label: '压缩并删除' },
 ];
 
 export const getCleanUpPolicyValue = (cleanUpPolicy?: string) => {
@@ -49,16 +50,19 @@ export const getCleanUpPolicyValue = (cleanUpPolicy?: string) => {
 };
 
 const RetentionBytesOptions = [
-  { value: NOT_SET, label: 'Not Set' },
-  { value: BYTES_IN_GB, label: '1 GB' },
-  { value: BYTES_IN_GB * 10, label: '10 GB' },
-  { value: BYTES_IN_GB * 20, label: '20 GB' },
-  { value: BYTES_IN_GB * 50, label: '50 GB' },
+  { value: NOT_SET, label: '不限容量（-1）' },
+  { value: BYTES_IN_GB, label: '1 GiB' },
+  { value: BYTES_IN_GB * 10, label: '10 GiB' },
+  { value: BYTES_IN_GB * 20, label: '20 GiB' },
+  { value: BYTES_IN_GB * 50, label: '50 GiB' },
 ];
 
 const TopicForm: React.FC<Props> = ({
   config,
   retentionBytes,
+  partitionCount,
+  replicationFactor,
+  inSyncReplicas,
   topicName,
   isEditing,
   isSubmitting,
@@ -69,34 +73,62 @@ const TopicForm: React.FC<Props> = ({
     control,
     formState: { errors, isDirty, isValid },
     reset,
+    getValues,
+    setValue,
+    setFocus,
   } = useFormContext();
   const navigate = useNavigate();
   const { clusterName } = useAppParams<{ clusterName: ClusterName }>();
   const getCleanUpPolicy =
     getCleanUpPolicyValue(cleanUpPolicy) || CleanupPolicyOptions[0].value;
 
-  const getRetentionBytes =
-    RetentionBytesOptions.find((option) => {
-      return option.value === retentionBytes;
-    })?.value || RetentionBytesOptions[0].value;
-
+  const getRetentionBytes = retentionBytes ?? NOT_SET;
+  const capacityOptions = RetentionBytesOptions.some(
+    (o) => o.value === getRetentionBytes
+  )
+    ? RetentionBytesOptions
+    : [
+        ...RetentionBytesOptions,
+        { value: getRetentionBytes, label: `${getRetentionBytes} 字节` },
+      ];
+  const addCapacity = () => {
+    const entries = getValues('customParams') ?? [];
+    let idx = entries.findIndex(
+      (entry: { name: string }) => entry.name === 'retention.bytes'
+    );
+    if (idx < 0) {
+      idx = entries.length;
+      setValue(
+        'customParams',
+        [...entries, { name: 'retention.bytes', value: '' }],
+        { shouldDirty: true, shouldValidate: true }
+      );
+    }
+    requestAnimationFrame(() => setFocus(`customParams.${idx}.value`));
+  };
   const onCancel = () => {
     reset();
     navigate(clusterTopicPath(clusterName, topicName));
   };
 
   return (
-    <StyledForm onSubmit={onSubmit} aria-label="topic form">
+    <StyledForm onSubmit={onSubmit} aria-label="Topic 表单">
       <fieldset disabled={isSubmitting}>
-        <fieldset disabled={isEditing}>
+        <fieldset>
           <S.Column>
             <S.NameField>
-              <InputLabel htmlFor="topicFormName">Topic Name *</InputLabel>
+              <InputLabel htmlFor="topicFormName">Topic 名称 *</InputLabel>
+              <ParameterHelp
+                domain="topic"
+                param="name"
+                config={config?.name}
+              />
               <Input
                 id="topicFormName"
+                disabled={isEditing}
                 autoFocus
                 name="name"
-                placeholder="Topic Name"
+                placeholder="Topic 名称"
                 defaultValue={topicName}
                 autoComplete="off"
               />
@@ -110,13 +142,19 @@ const TopicForm: React.FC<Props> = ({
             {!isEditing && (
               <div>
                 <InputLabel htmlFor="topicFormNumberOfPartitions">
-                  Number of Partitions *
+                  分区数 *
                 </InputLabel>
+                <ParameterHelp
+                  domain="topic"
+                  param="partitions"
+                  initial={String(partitionCount ?? 1)}
+                  config={config?.partitions}
+                />
                 <Input
                   id="topicFormNumberOfPartitions"
                   type="number"
-                  placeholder="Number of Partitions"
-                  defaultValue="1"
+                  placeholder="分区数"
+                  defaultValue={partitionCount ?? 1}
                   min="1"
                   name="partitions"
                   positiveOnly
@@ -133,18 +171,25 @@ const TopicForm: React.FC<Props> = ({
                 id="topicFormCleanupPolicyLabel"
                 htmlFor="topicFormCleanupPolicy"
               >
-                Cleanup policy
+                清理策略
               </InputLabel>
+              <ParameterHelp
+                domain="topic"
+                param="cleanup.policy"
+                config={config?.['cleanup.policy']}
+                initial={getCleanUpPolicy}
+              />
               <Controller
-                defaultValue={CleanupPolicyOptions[0].value}
+                defaultValue={getCleanUpPolicy}
                 control={control}
                 name="cleanupPolicy"
-                render={({ field: { name, onChange } }) => (
+                render={({ field: { name, onChange, value } }) => (
                   <Select
                     id="topicFormCleanupPolicy"
+                    disabled={isEditing}
                     aria-labelledby="topicFormCleanupPolicyLabel"
                     name={name}
-                    value={getCleanUpPolicy}
+                    value={value}
                     onChange={onChange}
                     minWidth="250px"
                     options={CleanupPolicyOptions}
@@ -158,14 +203,21 @@ const TopicForm: React.FC<Props> = ({
         <S.Column>
           <div>
             <InputLabel htmlFor="topicFormMinInSyncReplicas">
-              Min In Sync Replicas
+              最小同步副本数
             </InputLabel>
+            <ParameterHelp
+              domain="topic"
+              param="min.insync.replicas"
+              initial={inSyncReplicas?.toString()}
+              config={config?.['min.insync.replicas']}
+            />
             <Input
               id="topicFormMinInSyncReplicas"
               type="number"
-              placeholder="Min In Sync Replicas"
+              placeholder="最小同步副本数"
               min="1"
               name="minInSyncReplicas"
+              defaultValue={inSyncReplicas}
               positiveOnly
               integerOnly
             />
@@ -176,14 +228,21 @@ const TopicForm: React.FC<Props> = ({
           {!isEditing && (
             <div>
               <InputLabel htmlFor="topicFormReplicationFactor">
-                Replication Factor
+                副本因子
               </InputLabel>
+              <ParameterHelp
+                domain="topic"
+                param="replicationFactor"
+                initial={replicationFactor?.toString()}
+                config={config?.replicationFactor}
+              />
               <Input
                 id="topicFormReplicationFactor"
                 type="number"
-                placeholder="Replication Factor"
+                placeholder="副本因子"
                 min="1"
                 name="replicationFactor"
+                defaultValue={replicationFactor}
                 positiveOnly
                 integerOnly
               />
@@ -196,7 +255,10 @@ const TopicForm: React.FC<Props> = ({
 
         <S.Column>
           <div>
-            <TimeToRetain isSubmitting={isSubmitting} />
+            <TimeToRetain
+              isSubmitting={isSubmitting}
+              config={config?.['retention.ms']}
+            />
           </div>
         </S.Column>
 
@@ -206,34 +268,57 @@ const TopicForm: React.FC<Props> = ({
               id="topicFormRetentionBytesLabel"
               htmlFor="topicFormRetentionBytes"
             >
-              Max partition size in GB
+              单分区保留容量（{isEditing ? 'GiB' : '字节'}）
             </InputLabel>
-            <Controller
-              control={control}
-              name="retentionBytes"
-              defaultValue={RetentionBytesOptions[0].value}
-              render={({ field: { name, onChange } }) => (
-                <Select
-                  id="topicFormRetentionBytes"
-                  aria-labelledby="topicFormRetentionBytesLabel"
-                  name={name}
-                  value={getRetentionBytes}
-                  onChange={onChange}
-                  minWidth="100%"
-                  options={RetentionBytesOptions}
-                />
-              )}
+            <ParameterHelp
+              domain="topic"
+              param="retention.bytes"
+              config={config?.['retention.bytes']}
             />
+            {isEditing ? (
+              <Controller
+                control={control}
+                name="retentionBytes"
+                defaultValue={getRetentionBytes}
+                render={({ field: { name, onChange, value } }) => (
+                  <Select
+                    id="topicFormRetentionBytes"
+                    aria-labelledby="topicFormRetentionBytesLabel"
+                    name={name}
+                    value={value}
+                    onChange={onChange}
+                    minWidth="100%"
+                    options={capacityOptions}
+                  />
+                )}
+              />
+            ) : (
+              <div>
+                <Button
+                  type="button"
+                  buttonType="secondary"
+                  buttonSize="M"
+                  onClick={addCapacity}
+                >
+                  通过自定义参数设置
+                </Button>
+              </div>
+            )}
           </div>
 
           <div>
             <InputLabel htmlFor="topicFormMaxMessageBytes">
-              Maximum message size in bytes
+              最大记录批大小（字节）
             </InputLabel>
+            <ParameterHelp
+              domain="topic"
+              param="max.message.bytes"
+              config={config?.['max.message.bytes']}
+            />
             <S.MessageSizeInput
               id="topicFormMaxMessageBytes"
               type="number"
-              placeholder="Maximum message size"
+              placeholder="最大记录批大小"
               min="1"
               name="maxMessageBytes"
               positiveOnly
@@ -245,7 +330,7 @@ const TopicForm: React.FC<Props> = ({
           </div>
         </S.Column>
 
-        <S.CustomParamsHeading>Custom parameters</S.CustomParamsHeading>
+        <S.CustomParamsHeading>自定义参数</S.CustomParamsHeading>
         <CustomParams
           config={config}
           isSubmitting={isSubmitting}
@@ -258,7 +343,7 @@ const TopicForm: React.FC<Props> = ({
             buttonSize="L"
             onClick={onCancel}
           >
-            Cancel
+            取消
           </Button>
           <Button
             type="submit"
@@ -266,7 +351,7 @@ const TopicForm: React.FC<Props> = ({
             buttonSize="L"
             disabled={!isValid || isSubmitting || !isDirty}
           >
-            {isEditing ? 'Update topic' : 'Create topic'}
+            {isEditing ? '更新 Topic' : '创建 Topic'}
           </Button>
         </S.ButtonWrapper>
       </fieldset>

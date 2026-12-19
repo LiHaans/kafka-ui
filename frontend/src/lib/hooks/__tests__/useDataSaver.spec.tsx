@@ -97,9 +97,8 @@ describe('useDataSaver hook', () => {
       expect(showAlert).toHaveBeenCalledTimes(1);
       expect(showAlert).toHaveBeenCalledWith('warning', {
         id: 'topic',
-        title: 'Warning',
-        message:
-          'Copying to clipboard is unavailable due to unsecured (non-HTTPS) connection',
+        title: '警告',
+        message: '当前连接未启用 HTTPS，无法使用剪贴板。',
       });
     });
   });

@@ -15,32 +15,35 @@ import TasksCell, { getTasksCountText } from './Cells/TasksCell';
 const helper = createColumnHelper<Connect>();
 export const columns = [
   helper.accessor('name', {
-    header: 'Name',
+    header: '名称',
     cell: NameCell,
     size: 600,
-    meta: { filterVariant: 'text' },
+    meta: { csv: 'Name', filterVariant: 'text' },
     filterFn: 'includesString',
   }),
   helper.accessor('version', {
-    header: 'Version',
+    header: '版本',
     cell: ({ getValue }) => getValue(),
     enableSorting: true,
-    meta: { filterVariant: 'multi-select' },
+    meta: { csv: 'Version', filterVariant: 'multi-select' },
     filterFn: 'includesSome',
   }),
   helper.accessor('connectorsCount', {
-    header: 'Connectors',
+    header: '连接器',
     id: 'connectors',
     cell: (props) => <ConnectorsCell connect={props.row.original} />,
     size: 100,
-    meta: { csvFn: (row) => getConnectorsCountText(row).text },
+    meta: {
+      csv: 'Connectors',
+      csvFn: (row) => getConnectorsCountText(row).text,
+    },
   }),
   helper.accessor('tasksCount', {
-    header: 'Running tasks',
+    header: '运行中的任务',
     id: 'tasks',
     cell: (props) => <TasksCell connect={props.row.original} />,
     size: 100,
-    meta: { csvFn: (row) => getTasksCountText(row).text },
+    meta: { csv: 'Running tasks', csvFn: (row) => getTasksCountText(row).text },
   }),
 ];
 
@@ -59,7 +62,7 @@ const List = ({ connects }: Props) => {
       onRowClick={({ original: { name } }) => {
         navigate(`${clusterConnectorsPath(clusterName)}?connect=${name}`);
       }}
-      emptyMessage="No kafka connect clusters"
+      emptyMessage="暂无 Kafka Connect 集群"
       enableSorting
       filterPersister={filterPersister}
     />

@@ -58,6 +58,10 @@ const ClusterPage: React.FC = () => {
         ClusterFeaturesEnum.TOPIC_DELETION
       ),
       hasKsqlDbConfigured: features.includes(ClusterFeaturesEnum.KSQL_DB),
+      version: cluster?.version,
+      hasAclEditConfigured: features.includes(
+        ClusterFeaturesEnum.KAFKA_ACL_EDIT
+      ),
       hasAclViewConfigured:
         features.includes(ClusterFeaturesEnum.KAFKA_ACL_VIEW) ||
         features.includes(ClusterFeaturesEnum.KAFKA_ACL_EDIT),
@@ -123,12 +127,18 @@ const ClusterPage: React.FC = () => {
                 element={<KsqlDb />}
               />
             )}
-            {contextValue.hasAclViewConfigured && (
-              <Route
-                path={getNonExactPath(clusterAclRelativePath)}
-                element={<AclPage />}
-              />
-            )}
+            <Route
+              path={getNonExactPath(clusterAclRelativePath)}
+              element={
+                contextValue.hasAclViewConfigured ? (
+                  <AclPage key={clusterName} />
+                ) : (
+                  <p>
+                    当前集群未提供 ACL 查询能力，请检查 Authorizer 和管理凭据。
+                  </p>
+                )
+              }
+            />
             {appInfo.hasDynamicConfig && (
               <Route
                 path={getNonExactPath(clusterConfigRelativePath)}

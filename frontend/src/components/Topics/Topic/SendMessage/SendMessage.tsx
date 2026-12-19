@@ -140,7 +140,7 @@ const SendMessage: React.FC<SendMessageProps> = ({
                 minWidth="100%"
                 options={options}
                 value={value as string}
-                placeholder={`Search ${label.toLowerCase()}...`}
+                placeholder={`搜索 ${label.toLowerCase()}...`}
                 inputSize="L"
               />
             )}
@@ -183,14 +183,14 @@ const SendMessage: React.FC<SendMessageProps> = ({
       try {
         parsedHeaders = JSON.parse(headers);
       } catch {
-        errors.push('Wrong header format');
+        errors.push('消息头格式错误');
       }
     }
 
     if (errors.length > 0) {
       showAlert('error', {
         id: `${clusterName}-${topicName}-createTopicMessageError`,
-        title: 'Validation Error',
+        title: '校验失败',
         message: (
           <ul>
             {errors.map((e) => (
@@ -231,7 +231,7 @@ const SendMessage: React.FC<SendMessageProps> = ({
       <form onSubmit={handleSubmit(submit)}>
         <S.Columns>
           <S.FlexItem>
-            <InputLabel id="partitionOptionsLabel">Partition</InputLabel>
+            <InputLabel id="partitionOptionsLabel">分区</InputLabel>
             <Controller
               control={control}
               name="partition"
@@ -251,7 +251,7 @@ const SendMessage: React.FC<SendMessageProps> = ({
           <S.Flex>
             <S.FlexItem>
               <div>
-                <InputLabel id="keySerdeOptionsLabel">Key Serde</InputLabel>
+                <InputLabel id="keySerdeOptionsLabel">Key SerDe</InputLabel>
                 <Controller
                   control={control}
                   name="keySerde"
@@ -272,7 +272,7 @@ const SendMessage: React.FC<SendMessageProps> = ({
             </S.FlexItem>
             <S.FlexItem>
               <div>
-                <InputLabel id="valueSerdeOptionsLabel">Value Serde</InputLabel>
+                <InputLabel id="valueSerdeOptionsLabel">Value SerDe</InputLabel>
                 <Controller
                   control={control}
                   name="valueSerde"
@@ -329,7 +329,7 @@ const SendMessage: React.FC<SendMessageProps> = ({
         </S.Columns>
         <S.Columns>
           <div>
-            <InputLabel>Headers</InputLabel>
+            <InputLabel>消息头</InputLabel>
             <Controller
               control={control}
               name="headers"
@@ -354,10 +354,10 @@ const SendMessage: React.FC<SendMessageProps> = ({
                 <Switch name={name} onChange={onChange} checked={value} />
               )}
             />
-            <InputLabel>Keep contents after producing a message</InputLabel>
+            <InputLabel>发送后保留消息内容</InputLabel>
             <Tooltip
               value={<InfoIcon />}
-              content="When enabled, the form will remain populated after sending a message."
+              content="开启后，发送消息不会清空表单。"
             />
           </S.Flex>
         </S.Columns>
@@ -367,7 +367,7 @@ const SendMessage: React.FC<SendMessageProps> = ({
           type="submit"
           disabled={isSubmitting}
         >
-          Produce Message
+          发送消息
         </Button>
       </form>
     </S.Wrapper>

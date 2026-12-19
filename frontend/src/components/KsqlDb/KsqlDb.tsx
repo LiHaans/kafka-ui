@@ -59,25 +59,17 @@ const KsqlDb: React.FC = () => {
             action: Action.EXECUTE,
           }}
         >
-          Execute KSQL Request
+          执行 KSQL 请求
         </ActionButton>
       </ResourcePageHeading>
 
       {isSuccess && (
         <Metrics.Wrapper>
           <Metrics.Section>
-            <Metrics.Indicator
-              label="Tables"
-              title="Tables"
-              fetching={isLoading}
-            >
+            <Metrics.Indicator label="表" title="表" fetching={isLoading}>
               {tables.data?.length || 0}
             </Metrics.Indicator>
-            <Metrics.Indicator
-              label="Streams"
-              title="Streams"
-              fetching={isLoading}
-            >
+            <Metrics.Indicator label="流" title="流" fetching={isLoading}>
               {streams.data?.length || 0}
             </Metrics.Indicator>
           </Metrics.Section>
@@ -91,14 +83,14 @@ const KsqlDb: React.FC = () => {
             className={({ isActive }) => (isActive ? 'is-active' : '')}
             end
           >
-            Tables
+            表
           </NavLink>
           <NavLink
             to={clusterKsqlDbStreamsPath(clusterName)}
             className={({ isActive }) => (isActive ? 'is-active' : '')}
             end
           >
-            Streams
+            流
           </NavLink>
         </Navbar>
 

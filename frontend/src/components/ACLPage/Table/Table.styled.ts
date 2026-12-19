@@ -1,27 +1,17 @@
 import styled from 'styled-components';
 
-export const Container = styled.div``;
-
-export const EnumCell = styled.div`
-  text-transform: capitalize;
-`;
-
-export const DeleteCell = styled.div`
-  display: flex;
-`;
-
 export const Chip = styled.div<{
-  chipType?: 'default' | 'success' | 'danger' | 'secondary' | string;
+  $chipType?: 'default' | 'success' | 'danger' | 'secondary' | string;
 }>`
   width: fit-content;
-  text-transform: capitalize;
+  white-space: nowrap;
   padding: 2px 8px;
   font-size: 12px;
   line-height: 16px;
   border-radius: 16px;
   color: ${({ theme }) => theme.tag.color};
-  background-color: ${({ theme, chipType }) => {
-    switch (chipType) {
+  background-color: ${({ theme, $chipType }) => {
+    switch ($chipType) {
       case 'success':
         return theme.tag.backgroundColor.green;
       case 'danger':
@@ -37,6 +27,7 @@ export const Chip = styled.div<{
 export const PatternCell = styled.div`
   display: flex;
   align-items: center;
+  overflow-wrap: anywhere;
 
   ${Chip} {
     margin-left: 4px;

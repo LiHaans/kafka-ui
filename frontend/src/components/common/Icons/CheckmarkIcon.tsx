@@ -11,8 +11,8 @@ const CheckmarkIcon: FC = () => {
       aria-describedby="desc"
       role="img"
     >
-      <title>Checkmark</title>
-      <desc>A line styled icon from Orion Icon Library.</desc>
+      <title>勾选</title>
+      <desc>线条图标</desc>
       <path
         data-name="layer1"
         fill="none"

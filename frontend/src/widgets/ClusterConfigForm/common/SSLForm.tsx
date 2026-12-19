@@ -11,9 +11,9 @@ type SSLFormProps = {
 const SSLForm: React.FC<SSLFormProps> = ({ prefix, title }) => {
   return (
     <S.GroupFieldWrapper>
-      <Fileupload name={`${prefix}.location`} label={`${title} Location`} />
+      <Fileupload name={`${prefix}.location`} label={`${title} 位置`} />
       <Input
-        label={`${title} Password`}
+        label={`${title} 密码`}
         name={`${prefix}.password`}
         type="password"
         withError

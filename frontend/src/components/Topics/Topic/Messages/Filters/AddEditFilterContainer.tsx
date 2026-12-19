@@ -58,8 +58,8 @@ function submitValidation(
     if (filters.includes(name)) {
       showAlert('error', {
         id: '',
-        title: 'Validation Error',
-        message: `The name “${name}” already exists. Please enter a unique name.`,
+        title: '校验失败',
+        message: `名称“${name}”已存在，请输入其他名称。`,
       });
       return false;
     }
@@ -70,8 +70,8 @@ function submitValidation(
   if (filter && filter.id !== currentFilterId) {
     showAlert('error', {
       id: '',
-      title: 'Validation Error',
-      message: 'Filter with the same name already exists',
+      title: '校验失败',
+      message: '已存在同名过滤器',
     });
     return false;
   }
@@ -159,9 +159,9 @@ const AddEditFilterContainer: React.FC<AddEditFilterContainerProps> = ({
 
   return (
     <FormProvider {...methods}>
-      <form onSubmit={handleSubmit(onSubmit)} aria-label="Filters submit Form">
+      <form onSubmit={handleSubmit(onSubmit)} aria-label="提交过滤器表单">
         <div>
-          <InputLabel>Filter code</InputLabel>
+          <InputLabel>过滤表达式</InputLabel>
           <Controller
             control={control}
             name="value"
@@ -184,10 +184,10 @@ const AddEditFilterContainer: React.FC<AddEditFilterContainerProps> = ({
           </FormError>
         </div>
         <div>
-          <InputLabel>Display name</InputLabel>
+          <InputLabel>显示名称</InputLabel>
           <Input
             inputSize="M"
-            placeholder="Enter Name"
+            placeholder="输入名称"
             autoComplete="off"
             name="id"
           />
@@ -206,7 +206,7 @@ const AddEditFilterContainer: React.FC<AddEditFilterContainerProps> = ({
               type="button"
               onClick={closeSideBar}
             >
-              Cancel
+              取消
             </Button>
             <Button
               buttonSize="M"
@@ -214,7 +214,7 @@ const AddEditFilterContainer: React.FC<AddEditFilterContainerProps> = ({
               type="submit"
               disabled={!isValid || isSubmitting || !isDirty}
             >
-              {isEdit ? 'Edit Filter' : 'Add Filter'}
+              {isEdit ? '编辑过滤器' : '添加过滤器'}
             </Button>
           </Flexbox>
         </S.FilterButtonWrapper>

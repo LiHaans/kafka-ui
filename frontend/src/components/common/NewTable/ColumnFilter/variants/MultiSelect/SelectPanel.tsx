@@ -1,3 +1,4 @@
+import { multiSelectZh } from 'lib/zhCN/common';
 import React, { useCallback, useMemo, useState } from 'react';
 import { Column } from '@tanstack/react-table';
 
@@ -49,6 +50,7 @@ function SelectPanel<T, K = string>(props: Props<T, K>) {
 
   return (
     <S.SelectPanel
+      overrideStrings={multiSelectZh}
       isOpen
       options={sortedOptions}
       value={selectedOptions}

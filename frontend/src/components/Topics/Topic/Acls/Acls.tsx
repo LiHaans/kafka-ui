@@ -1,37 +1,29 @@
-import { ColumnDef } from '@tanstack/react-table';
+import React from 'react';
 import AclsTable from 'components/ACLPage/Table/Table';
-import {
-  createPrincipalCell,
-  createHostCell,
-  createOperationCell,
-  createParmissionCell,
-} from 'components/ACLPage/Table/TableCells';
-import { KafkaAcl } from 'generated-sources';
+import { topicColumns } from 'components/ACLPage/Table/TableCells';
 import { useTopicAcls } from 'lib/hooks/api/topics';
 import useAppParams from 'lib/hooks/useAppParams';
 import { RouteParamsClusterTopic } from 'lib/paths';
-import React from 'react';
-import { useTheme } from 'styled-components';
+import PageLoader from 'components/common/PageLoader/PageLoader';
 
-const EMPTY_ACLS: KafkaAcl[] = [];
 const Acls = () => {
   const { topicName, clusterName } = useAppParams<RouteParamsClusterTopic>();
-  const theme = useTheme();
-  const { data: acls = EMPTY_ACLS } = useTopicAcls({
-    clusterName,
-    topicName,
-  });
-
-  const columns = React.useMemo<ColumnDef<KafkaAcl>[]>(() => {
-    return [
-      createPrincipalCell(),
-      createOperationCell(),
-      createParmissionCell(),
-      createHostCell(),
-    ];
-  }, [theme]);
-
-  return <AclsTable acls={acls} columns={columns} />;
+  const { data, isPending, isError, refetch } = useTopicAcls(
+    { clusterName, topicName },
+    { meta: { inlineError: true } }
+  );
+  const columns = React.useMemo(() => topicColumns(clusterName), [clusterName]);
+  if (isPending) return <PageLoader />;
+  if (isError)
+    return (
+      <p role="alert">
+        无法读取 Topic 授权规则。
+        <button type="button" onClick={() => refetch()}>
+          重试
+        </button>
+      </p>
+    );
+  return <AclsTable acls={data} columns={columns} />;
 };
 
 export default Acls;

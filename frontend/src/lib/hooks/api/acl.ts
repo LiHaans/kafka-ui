@@ -1,157 +1,81 @@
-import { aclApiClient as api } from 'lib/api';
-import {
-  QueryClient,
-  useMutation,
-  useQuery,
-  useQueryClient,
-  UseQueryOptions,
-} from '@tanstack/react-query';
-import { ClusterName } from 'lib/interfaces/cluster';
-import { apiFetch, ServerResponse, showSuccessAlert } from 'lib/errorHandling';
-import {
-  CreateConsumerAcl,
-  CreateProducerAcl,
-  CreateStreamAppAcl,
-  KafkaAcl,
-} from 'generated-sources';
+import { useQuery } from '@tanstack/react-query';
+import { aclApiClient as api, clustersApiClient } from 'lib/api';
+import { ClusterFeaturesEnum, ServerStatus } from 'generated-sources';
+import type { KafkaAcl } from 'generated-sources';
 
-export function useAcls(
-  {
-    clusterName,
-    search,
-    fts,
-  }: {
-    clusterName: ClusterName;
-    search?: string;
-    fts?: boolean;
-  },
-  options?: Omit<
-    UseQueryOptions<KafkaAcl[], ServerResponse>,
-    'queryKey' | 'queryFn'
-  >
-) {
-  return useQuery<KafkaAcl[], ServerResponse>({
-    queryKey: ['clusters', clusterName, 'acls', { search, fts }],
-    queryFn: () => apiFetch(() => api.listAcls({ clusterName, search, fts })),
-    placeholderData: (previousData) => previousData,
-    ...options,
-  });
+const options = (): RequestInit => ({
+  cache: 'no-store',
+  redirect: 'error',
+  signal: AbortSignal.timeout(15000),
+});
+const check = (response: Response) => {
+  if (
+    response.redirected ||
+    /\/login(?:[?#]|$)/.test(response.url) ||
+    response.headers.get('content-type')?.includes('text/html')
+  )
+    throw new Error('登录已失效');
+};
+export async function checkEditCapability(clusterName: string) {
+  const clusters = await clustersApiClient
+    .getClusters(options())
+    .catch(() => undefined);
+  const cluster = clusters?.find((item) => item.name === clusterName);
+  if (
+    !cluster ||
+    cluster.status !== ServerStatus.ONLINE ||
+    cluster.readOnly ||
+    !cluster.features?.includes(ClusterFeaturesEnum.KAFKA_ACL_EDIT)
+  )
+    throw Error(
+      '无法确认集群在线且可编辑，已停止提交。请刷新集群状态和登录信息。'
+    );
 }
 
-const onCreateAclSuccess = (queryClient: QueryClient, clusterName: string) => {
-  showSuccessAlert({
-    message: 'Your ACL was created successfully',
-  });
-  queryClient.invalidateQueries({
-    queryKey: ['clusters', clusterName, 'acls'],
-  });
+export const transport = {
+  read: async (clusterName: string) => {
+    const response = await api.listAclsRaw({ clusterName }, options());
+    check(response.raw);
+    const items = await response.value();
+    if (
+      !Array.isArray(items) ||
+      items.some(
+        (item) =>
+          !item ||
+          [
+            item.resourceName,
+            item.resourceType,
+            item.principal,
+            item.host,
+            item.operation,
+            item.permission,
+            item.namePatternType,
+          ].some((value) => typeof value !== 'string')
+      )
+    )
+      throw new Error('未返回 ACL 列表');
+    return items;
+  },
+  write: async (clusterName: string, kafkaAcl: KafkaAcl, remove: boolean) => {
+    const args = { clusterName, kafkaAcl };
+    const result = remove
+      ? await api.deleteAclRaw(args, options())
+      : await api.createAclRaw(args, options());
+    check(result.raw);
+  },
 };
 
-export function useCreateCustomAcl(clusterName: ClusterName) {
-  const queryClient = useQueryClient();
-  const mutate = useMutation({
-    mutationFn: (kafkaAcl: KafkaAcl) =>
-      api.createAcl({
-        clusterName,
-        kafkaAcl,
-      }),
-    onSuccess() {
-      onCreateAclSuccess(queryClient, clusterName);
-    },
+export const aclKey = (clusterName: string) => [
+  'clusters',
+  clusterName,
+  'acls',
+];
+export function useAcls({ clusterName }: { clusterName: string }) {
+  return useQuery({
+    queryKey: aclKey(clusterName),
+    queryFn: () => transport.read(clusterName),
+    retry: false,
+    refetchOnWindowFocus: false,
+    meta: { inlineError: true },
   });
-
-  return {
-    createResource: async (acl: KafkaAcl) => {
-      return mutate.mutateAsync(acl);
-    },
-    ...mutate,
-  };
-}
-
-export function useCreateConsumersAcl(clusterName: ClusterName) {
-  const queryClient = useQueryClient();
-  const mutate = useMutation({
-    mutationFn: (createConsumerAcl: CreateConsumerAcl) =>
-      api.createConsumerAcl({
-        clusterName,
-        createConsumerAcl,
-      }),
-    onSuccess() {
-      onCreateAclSuccess(queryClient, clusterName);
-    },
-  });
-
-  return {
-    createResource: async (acl: CreateConsumerAcl) => {
-      return mutate.mutateAsync(acl);
-    },
-    ...mutate,
-  };
-}
-
-export function useCreateProducerAcl(clusterName: ClusterName) {
-  const queryClient = useQueryClient();
-  const mutate = useMutation({
-    mutationFn: (createProducerAcl: CreateProducerAcl) =>
-      api.createProducerAcl({
-        clusterName,
-        createProducerAcl,
-      }),
-    onSuccess() {
-      onCreateAclSuccess(queryClient, clusterName);
-    },
-  });
-
-  return {
-    createResource: async (acl: CreateProducerAcl) => {
-      return mutate.mutateAsync(acl);
-    },
-    ...mutate,
-  };
-}
-
-export function useCreateStreamAppAcl(clusterName: ClusterName) {
-  const queryClient = useQueryClient();
-  const mutate = useMutation({
-    mutationFn: (createStreamAppAcl: CreateStreamAppAcl) =>
-      api.createStreamAppAcl({
-        clusterName,
-        createStreamAppAcl,
-      }),
-    onSuccess() {
-      onCreateAclSuccess(queryClient, clusterName);
-    },
-  });
-
-  return {
-    createResource: async (acl: CreateStreamAppAcl) => {
-      return mutate.mutateAsync(acl);
-    },
-    ...mutate,
-  };
-}
-
-export function useDeleteAclMutation(clusterName: ClusterName) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (acl: KafkaAcl) =>
-      api.deleteAcl({ clusterName, kafkaAcl: acl }),
-    onSuccess: () => {
-      showSuccessAlert({ message: 'ACL deleted' });
-      queryClient.invalidateQueries({
-        queryKey: ['clusters', clusterName, 'acls'],
-      });
-    },
-  });
-}
-
-export function useDeleteAcl(clusterName: ClusterName) {
-  const mutate = useDeleteAclMutation(clusterName);
-
-  return {
-    deleteResource: async (param: KafkaAcl) => {
-      return mutate.mutateAsync(param);
-    },
-    ...mutate,
-  };
 }

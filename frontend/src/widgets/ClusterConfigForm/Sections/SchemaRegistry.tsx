@@ -28,7 +28,7 @@ const SchemaRegistry = () => {
       <SectionHeader
         title="Schema Registry"
         adding={!configOpen}
-        addButtonText="Configure Schema Registry"
+        addButtonText="配置 Schema Registry"
         onClick={toggleConfig}
       />
       {configOpen && (
@@ -42,9 +42,9 @@ const SchemaRegistry = () => {
           />
           <Credentials
             prefix="schemaRegistry"
-            title="Is Schema Registry secured with auth?"
+            title="Schema Registry 是否启用认证？"
           />
-          <SSLForm prefix="schemaRegistry.keystore" title="Keystore" />
+          <SSLForm prefix="schemaRegistry.keystore" title="密钥库" />
         </>
       )}
     </>

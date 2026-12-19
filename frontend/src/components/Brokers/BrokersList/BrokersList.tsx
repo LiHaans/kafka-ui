@@ -67,13 +67,13 @@ const BrokersList: React.FC = () => {
 
         return (
           <>
-            <ResourcePageHeading text="Brokers">
+            <ResourcePageHeading text="Broker 列表">
               <Button
                 buttonType="secondary"
                 buttonSize="M"
                 onClick={handleExportClick}
               >
-                <ExportIcon /> Export CSV
+                <ExportIcon /> 导出 CSV
               </Button>
             </ResourcePageHeading>
 
@@ -108,7 +108,7 @@ const BrokersList: React.FC = () => {
                 onRowClick={({ original: { brokerId } }) =>
                   navigate(clusterBrokerPath(clusterName, brokerId))
                 }
-                emptyMessage="No clusters are online"
+                emptyMessage="暂无在线集群"
               />
             )}
           </>

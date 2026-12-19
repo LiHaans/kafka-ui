@@ -45,13 +45,13 @@ const Fileupload: React.FC<{ name: string; label: string }> = ({
             <Input name={name} disabled />
           </S.FlexGrow1>
           <Button buttonType="secondary" buttonSize="L" onClick={onReset}>
-            Reset
+            重置
           </Button>
         </S.FlexRow>
       ) : (
         <S.FileUploadInputWrapper>
           {upload.isPending ? (
-            <p>Uploading...</p>
+            <p>正在上传…</p>
           ) : (
             <input type="file" onChange={handleFileChange} />
           )}

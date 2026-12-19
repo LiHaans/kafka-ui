@@ -57,9 +57,13 @@ describe('TimeToRetainBtn', () => {
   });
 
   describe('Component rendering with its Default Props Setups', () => {
-    it('should test the active state of the button and its styling', () => {
+    it('does not assume seven days for an empty value', async () => {
       SetUpComponent({ value: 604800000 });
       const buttonElement = screen.getByRole('button');
+      expect(buttonElement).toHaveStyle(
+        `background-color:${theme.chips.backgroundColor.normal}`
+      );
+      await userEvent.click(buttonElement);
       expect(buttonElement).toHaveStyle(
         `background-color:${theme.chips.backgroundColor.active}`
       );

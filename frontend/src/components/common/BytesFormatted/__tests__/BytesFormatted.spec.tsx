@@ -6,7 +6,7 @@ import { sizes } from 'components/common/BytesFormatted/utils';
 describe('BytesFormatted', () => {
   it('renders Bytes correctly', () => {
     render(<BytesFormatted value={666} />);
-    expect(screen.getByText('666 Bytes')).toBeInTheDocument();
+    expect(screen.getByText('666 字节')).toBeInTheDocument();
   });
 
   it('renders correct units', () => {
@@ -31,10 +31,10 @@ describe('BytesFormatted', () => {
     expect(screen.getByText(`10 ${sizes[1]}`)).toBeInTheDocument();
 
     render(<BytesFormatted value="some string" />);
-    expect(screen.getAllByText(`-${sizes[0]}`).length).toBeTruthy();
+    expect(screen.getAllByText('未知').length).toBeTruthy();
 
     render(<BytesFormatted value={-100000} />);
-    expect(screen.getAllByText(`-${sizes[0]}`).length).toBeTruthy();
+    expect(screen.getAllByText('未知').length).toBeTruthy();
 
     render(<BytesFormatted value={undefined} />);
     expect(screen.getByText(`0 ${sizes[0]}`)).toBeInTheDocument();

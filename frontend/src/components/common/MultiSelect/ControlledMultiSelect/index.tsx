@@ -1,3 +1,4 @@
+import { multiSelectZh } from 'lib/zhCN/common';
 import React, { FC } from 'react';
 import MultiSelect from 'components/common/MultiSelect/MultiSelect.styled';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -17,6 +18,7 @@ const ControlledMultiSelect: FC<Props> = ({ name, options, label }) => {
       name={name}
       render={({ field: { value, onChange } }) => (
         <MultiSelect
+          overrideStrings={multiSelectZh}
           height="40px"
           options={options}
           value={value ?? []}

@@ -22,7 +22,7 @@ export const BrokerId = ({ getValue, row }: BrokerIdProps) => {
       {brokerId === activeControllers && (
         <Tooltip
           value={<CheckMarkRoundIcon />}
-          content="Active Controller"
+          content="活动 Controller"
           placement="right"
         />
       )}

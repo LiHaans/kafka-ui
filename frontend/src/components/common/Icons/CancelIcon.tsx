@@ -13,8 +13,8 @@ const CancelIcon: React.FC = () => {
       aria-describedby="desc"
       role="img"
     >
-      <title>Cancel</title>
-      <desc>A line styled icon from Orion Icon Library.</desc>
+      <title>取消</title>
+      <desc>线条图标</desc>
       <path
         data-name="layer1"
         d="M53.122 48.88L36.243 32l16.878-16.878a3 3 0 0 0-4.242-4.242L32 27.758l-16.878-16.88a3 3 0 0 0-4.243 4.243l16.878 16.88-16.88 16.88a3 3 0 0 0 4.243 4.241L32 36.243l16.878 16.88a3 3 0 0 0 4.244-4.243z"

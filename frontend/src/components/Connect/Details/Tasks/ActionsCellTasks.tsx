@@ -24,7 +24,7 @@ const ActionsCellTasks: React.FC<CellContext<Task, unknown>> = ({ row }) => {
       <ActionDropdownItem
         onClick={() => restartTaskHandler(id?.task)}
         danger
-        confirm="Are you sure you want to restart the task?"
+        confirm="确认重启此任务？"
         permission={{
           resource: ResourceType.CONNECTOR,
           action: Action.OPERATE,
@@ -36,7 +36,7 @@ const ActionsCellTasks: React.FC<CellContext<Task, unknown>> = ({ row }) => {
           value: routerProps.connectName,
         }}
       >
-        <span>Restart task</span>
+        <span>重启任务</span>
       </ActionDropdownItem>
     </Dropdown>
   );

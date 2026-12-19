@@ -64,14 +64,14 @@ export const Actions = ({ getValue }: ActionsProps) => {
         onClick={deleteOffsetHandler}
         disabled={isReadOnly}
         danger
-        confirm="Are you sure you want to delete offsets from the topic?"
+        confirm="确认删除此 Topic 的消费 Offset？"
         permission={{
           resource: ResourceType.CONSUMER,
           action: Action.RESET_OFFSETS,
           value: routeParams.consumerGroupID,
         }}
       >
-        <span>Delete offsets</span>
+        <span>删除 Offset</span>
       </ActionDropdownItem>
     </Dropdown>
   );

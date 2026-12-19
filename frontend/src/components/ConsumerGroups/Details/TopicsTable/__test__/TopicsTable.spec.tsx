@@ -44,7 +44,7 @@ const renderComponent = (
 describe('TopicContent', () => {
   it('renders empty table', () => {
     renderComponent();
-    expect(screen.getByText('No topics')).toBeInTheDocument();
+    expect(screen.getByText('暂无 Topic')).toBeInTheDocument();
   });
 
   it('renders partitions only for the expanded topic', () => {
@@ -64,7 +64,7 @@ describe('TopicContent', () => {
 
     const topicRow = topicLink.closest('tr');
     const expandButton = within(topicRow as HTMLElement).getByRole('button', {
-      name: 'Expand row',
+      name: '展开行',
     });
 
     act(() => fireEvent.click(expandButton));
@@ -97,11 +97,11 @@ describe('Delete offsets action', () => {
     renderComponent(consumerGroupPayload.partitions, false);
 
     const [toggle] = screen.getAllByRole('button', {
-      name: 'Dropdown Toggle',
+      name: '切换下拉菜单',
     });
     await userEvent.click(toggle);
 
-    const item = screen.getByRole('menuitem', { name: /Delete offsets/i });
+    const item = screen.getByRole('menuitem', { name: /删除 Offset/i });
     expect(item).not.toHaveAttribute('aria-disabled');
   });
 
@@ -109,11 +109,11 @@ describe('Delete offsets action', () => {
     renderComponent(consumerGroupPayload.partitions, true);
 
     const [toggle] = screen.getAllByRole('button', {
-      name: 'Dropdown Toggle',
+      name: '切换下拉菜单',
     });
     await userEvent.click(toggle);
 
-    const item = screen.getByRole('menuitem', { name: /Delete offsets/i });
+    const item = screen.getByRole('menuitem', { name: /删除 Offset/i });
     expect(item).toHaveAttribute('aria-disabled');
   });
 });

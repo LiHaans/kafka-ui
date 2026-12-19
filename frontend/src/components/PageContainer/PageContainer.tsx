@@ -53,7 +53,7 @@ const PageContainer: FC<PropsWithChildren> = ({ children }) => {
     <>
       <NavBar onBurgerClick={toggle} />
       <S.Container $isSidebarVisible={isSidebarVisible}>
-        <S.Sidebar aria-label="Sidebar" $visible={isSidebarVisible}>
+        <S.Sidebar aria-label="侧边栏" $visible={isSidebarVisible}>
           <Nav />
         </S.Sidebar>
         <S.Overlay
@@ -62,7 +62,7 @@ const PageContainer: FC<PropsWithChildren> = ({ children }) => {
           onKeyDown={closeSidebar}
           tabIndex={-1}
           aria-hidden="true"
-          aria-label="Overlay"
+          aria-label="遮罩"
         />
         <Suspense fallback={<PageLoader fullSize />}>{children}</Suspense>
       </S.Container>

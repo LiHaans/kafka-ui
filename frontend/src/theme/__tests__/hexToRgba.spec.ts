@@ -12,7 +12,7 @@ describe('hexToRgba', () => {
   test('throws an error for invalid hex codes', () => {
     expect(() => {
       hexToRgba('invalidColor', 1);
-    }).toThrow('Invalid HEX color.');
+    }).toThrow('HEX 颜色无效');
   });
 
   test('correctly applies opacity', () => {

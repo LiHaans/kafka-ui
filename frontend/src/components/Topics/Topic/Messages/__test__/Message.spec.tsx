@@ -128,7 +128,7 @@ describe('Message component', () => {
 
     expect(
       screen.queryByRole('button', {
-        name: 'Dropdown Toggle',
+        name: '切换下拉菜单',
       })
     ).not.toBeInTheDocument();
 
@@ -136,14 +136,14 @@ describe('Message component', () => {
 
     expect(
       screen.getByRole('button', {
-        name: 'Dropdown Toggle',
+        name: '切换下拉菜单',
       })
     ).toBeVisible();
 
     await act(() => userEvent.unhover(trElement));
     expect(
       screen.queryByRole('button', {
-        name: 'Dropdown Toggle',
+        name: '切换下拉菜单',
       })
     ).not.toBeInTheDocument();
   });
@@ -183,18 +183,18 @@ describe('Message component', () => {
     await act(() => userEvent.hover(trElement));
 
     const dropdownToggle = screen.getByRole('button', {
-      name: 'Dropdown Toggle',
+      name: '切换下拉菜单',
     });
     await act(() => userEvent.click(dropdownToggle));
 
     expect(
-      await screen.findByRole('menuitem', { name: 'Copy to clipboard' })
+      await screen.findByRole('menuitem', { name: '复制到剪贴板' })
     ).toBeVisible();
     expect(
-      await screen.findByRole('menuitem', { name: 'Save as a file' })
+      await screen.findByRole('menuitem', { name: '保存为文件' })
     ).toBeVisible();
     expect(
-      await screen.findByRole('menuitem', { name: 'Reproduce message' })
+      await screen.findByRole('menuitem', { name: '重新发送消息' })
     ).toBeVisible();
   });
 
@@ -204,12 +204,12 @@ describe('Message component', () => {
     await act(() => userEvent.hover(trElement));
 
     const dropdownToggle = screen.getByRole('button', {
-      name: 'Dropdown Toggle',
+      name: '切换下拉菜单',
     });
     await act(() => userEvent.click(dropdownToggle));
 
     const produceMessageButton = screen.getByRole('menuitem', {
-      name: 'Reproduce message',
+      name: '重新发送消息',
     });
     await act(() => userEvent.click(produceMessageButton));
 
@@ -231,7 +231,7 @@ describe('Message component', () => {
     ['has produce message roles', true],
     ['lacks produce message roles', false],
   ])(
-    'when user %s for topic, "Reproduce message" button should be enabled: %s',
+    'when user %s for topic, "重新发送消息" button should be enabled: %s',
     async (_scenario, hasRoles) => {
       renderComponent(undefined, hasRoles ? mockRoles : mockNoRoles);
 
@@ -239,12 +239,12 @@ describe('Message component', () => {
       await act(() => userEvent.hover(trElement));
 
       const dropdownToggle = screen.getByRole('button', {
-        name: 'Dropdown Toggle',
+        name: '切换下拉菜单',
       });
       await act(() => userEvent.click(dropdownToggle));
 
       const produceMessageButton = screen.getByRole('menuitem', {
-        name: 'Reproduce message',
+        name: '重新发送消息',
       });
       await act(() => userEvent.hover(produceMessageButton));
 

@@ -67,7 +67,7 @@ describe('Connectors List Page', () => {
   it('renders search input', async () => {
     await renderComponent();
     expect(
-      screen.getByPlaceholderText('Search by Connect Name, Status or Type')
+      screen.getByPlaceholderText('按连接名称、状态或类型搜索')
     ).toBeInTheDocument();
   });
 

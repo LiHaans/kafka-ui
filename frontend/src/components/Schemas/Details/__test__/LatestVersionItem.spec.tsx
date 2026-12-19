@@ -8,21 +8,21 @@ import { jsonSchema, protoSchema } from './fixtures';
 describe('LatestVersionItem', () => {
   it('renders latest version of json schema', () => {
     render(<LatestVersionItem schema={jsonSchema} />);
-    expect(screen.getByText('Actual version')).toBeInTheDocument();
-    expect(screen.getByText('Latest version')).toBeInTheDocument();
+    expect(screen.getByText('当前版本')).toBeInTheDocument();
+    expect(screen.getByText('最新版本')).toBeInTheDocument();
     expect(screen.getByText('ID')).toBeInTheDocument();
     expect(screen.getByText('Subject')).toBeInTheDocument();
-    expect(screen.getByText('Compatibility')).toBeInTheDocument();
+    expect(screen.getByText('兼容性')).toBeInTheDocument();
     expect(screen.getByText('15')).toBeInTheDocument();
   });
 
   it('renders latest version of compatibility', () => {
     render(<LatestVersionItem schema={protoSchema} />);
-    expect(screen.getByText('Actual version')).toBeInTheDocument();
-    expect(screen.getByText('Latest version')).toBeInTheDocument();
+    expect(screen.getByText('当前版本')).toBeInTheDocument();
+    expect(screen.getByText('最新版本')).toBeInTheDocument();
     expect(screen.getByText('ID')).toBeInTheDocument();
     expect(screen.getByText('Subject')).toBeInTheDocument();
-    expect(screen.getByText('Compatibility')).toBeInTheDocument();
-    expect(screen.getByText('BACKWARD')).toBeInTheDocument();
+    expect(screen.getByText('兼容性')).toBeInTheDocument();
+    expect(screen.getByText('接口返回级别 BACKWARD')).toBeInTheDocument();
   });
 });

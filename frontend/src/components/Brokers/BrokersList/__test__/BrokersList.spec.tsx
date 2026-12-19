@@ -123,7 +123,7 @@ describe('BrokersList Component', () => {
         renderComponent();
         const onlineWidgetDef = screen.getByText(testInSyncReplicasCount);
         const onlineWidget = screen.getByText(
-          `of ${testInSyncReplicasCount + testOutOfSyncReplicasCount}`
+          `/ ${testInSyncReplicasCount + testOutOfSyncReplicasCount}`
         );
         expect(onlineWidgetDef).toBeInTheDocument();
         expect(onlineWidget).toBeInTheDocument();
@@ -143,7 +143,7 @@ describe('BrokersList Component', () => {
         }));
         renderComponent();
         const onlineWidget = screen.getByText(
-          `of ${testOutOfSyncReplicasCount}`
+          `/ ${testOutOfSyncReplicasCount}`
         );
         expect(onlineWidget).toBeInTheDocument();
       });
@@ -162,7 +162,7 @@ describe('BrokersList Component', () => {
         }));
         renderComponent();
         const onlineWidgetDef = screen.getByText(testInSyncReplicasCount);
-        const onlineWidget = screen.getByText(`of ${testInSyncReplicasCount}`);
+        const onlineWidget = screen.getByText(`/ ${testInSyncReplicasCount}`);
         expect(onlineWidgetDef).toBeInTheDocument();
         expect(onlineWidget).toBeInTheDocument();
       });
@@ -252,7 +252,7 @@ describe('BrokersList Component', () => {
           renderComponent();
           expect(screen.getByRole('table')).toBeInTheDocument();
           expect(
-            screen.getByRole('row', { name: 'No clusters are online' })
+            screen.getByRole('row', { name: '暂无在线集群' })
           ).toBeInTheDocument();
         });
       });

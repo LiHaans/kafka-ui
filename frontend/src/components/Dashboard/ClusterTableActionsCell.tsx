@@ -30,7 +30,7 @@ const ClusterTableActionsCell: React.FC<Props> = ({ row }) => {
       canDoAction={hasPermissions}
       onClick={handleClick}
     >
-      Configure
+      配置
     </ActionCanButton>
   );
 };

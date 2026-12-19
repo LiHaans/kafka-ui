@@ -1,3 +1,4 @@
+import 'lib/zhCN/editor';
 import AceEditor, { IAceEditorProps } from 'react-ace';
 import 'ace-builds/src-noconflict/ext-searchbox';
 import 'ace-builds/src-noconflict/mode-json5';

@@ -42,9 +42,7 @@ function BasicSignIn() {
           {methods.formState.errors.root && (
             <S.ErrorMessage>
               <AlertIcon />
-              <S.ErrorMessageText>
-                Username or password entered incorrectly
-              </S.ErrorMessageText>
+              <S.ErrorMessageText>用户名或密码错误</S.ErrorMessageText>
             </S.ErrorMessage>
           )}
           <Controller
@@ -52,13 +50,13 @@ function BasicSignIn() {
             control={methods.control}
             render={({ field }) => (
               <S.Field>
-                <S.Label htmlFor={field.name}>Username</S.Label>
+                <S.Label htmlFor={field.name}>用户名</S.Label>
                 <Input
                   onChange={field.onChange}
                   value={field.value}
                   name={field.name}
                   id={field.name}
-                  placeholder="Enter your username"
+                  placeholder="请输入用户名"
                   style={{ borderRadius: '8px' }}
                 />
               </S.Field>
@@ -69,14 +67,14 @@ function BasicSignIn() {
             control={methods.control}
             render={({ field }) => (
               <S.Field>
-                <S.Label htmlFor={field.name}>Password</S.Label>
+                <S.Label htmlFor={field.name}>密码</S.Label>
                 <Input
                   onChange={field.onChange}
                   value={field.value}
                   name={field.name}
                   type="password"
                   id={field.name}
-                  placeholder="Enter your password"
+                  placeholder="请输入密码"
                   style={{ borderRadius: '8px' }}
                 />
               </S.Field>
@@ -91,7 +89,7 @@ function BasicSignIn() {
           disabled={!methods.formState.isValid}
           inProgress={isPending}
         >
-          {!isPending && 'Log in'}
+          {!isPending && '登录'}
         </Button>
       </S.Form>
     </FormProvider>

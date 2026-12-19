@@ -32,79 +32,79 @@ const PartitionInfoRow: React.FC<{ row: Row<TopicAnalysisStats> }> = ({
   return (
     <S.PartitionInfo>
       <div>
-        <Heading level={4}>Partition stats</Heading>
+        <Heading level={4}>分区统计</Heading>
         <List>
-          <Label>Total message</Label>
+          <Label>消息总数</Label>
           <span>{totalMsgs}</span>
-          <Label>Total size</Label>
+          <Label>总大小</Label>
           <BytesFormatted value={(keySize?.sum || 0) + (valueSize?.sum || 0)} />
-          <Label>Min. timestamp</Label>
+          <Label>最早时间戳</Label>
           <span>
             {formatTimestamp({
               timestamp: minTimestamp,
               timezone: currentTimezone.value,
             })}
           </span>
-          <Label>Max. timestamp</Label>
+          <Label>最晚时间戳</Label>
           <span>
             {formatTimestamp({
               timestamp: maxTimestamp,
               timezone: currentTimezone.value,
             })}
           </span>
-          <Label>Null keys amount</Label>
+          <Label>空 Key 数量</Label>
           <span>{nullKeys}</span>
-          <Label>Null values amount</Label>
+          <Label>空 Value 数量</Label>
           <span>{nullValues}</span>
-          <Label>Approx. unique keys amount</Label>
+          <Label>估算唯一 Key 数量</Label>
           <span>{approxUniqKeys}</span>
-          <Label>Approx. unique values amount</Label>
+          <Label>估算唯一 Value 数量</Label>
           <span>{approxUniqValues}</span>
         </List>
       </div>
       <div>
-        <Heading level={4}>Keys sizes</Heading>
+        <Heading level={4}>Key 大小</Heading>
         <List>
-          <Label>Total key size</Label>
+          <Label>Key 总大小</Label>
           <BytesFormatted value={keySize?.sum} />
-          <Label>Min key size</Label>
+          <Label>最小 Key 大小</Label>
           <BytesFormatted value={keySize?.min} />
-          <Label>Max key size</Label>
+          <Label>最大 Key 大小</Label>
           <BytesFormatted value={keySize?.max} />
-          <Label>Avg key size</Label>
+          <Label>平均 Key 大小</Label>
           <BytesFormatted value={keySize?.avg} />
-          <Label>Percentile 50</Label>
+          <Label>第 50 百分位</Label>
           <BytesFormatted value={keySize?.prctl50} />
-          <Label>Percentile 75</Label>
+          <Label>第 75 百分位</Label>
           <BytesFormatted value={keySize?.prctl75} />
-          <Label>Percentile 95</Label>
+          <Label>第 95 百分位</Label>
           <BytesFormatted value={keySize?.prctl95} />
-          <Label>Percentile 99</Label>
+          <Label>第 99 百分位</Label>
           <BytesFormatted value={keySize?.prctl99} />
-          <Label>Percentile 999</Label>
+          <Label>第 99.9 百分位</Label>
           <BytesFormatted value={keySize?.prctl999} />
         </List>
       </div>
       <div>
-        <Heading level={4}>Values sizes</Heading>
+        <Heading level={4}>Value 大小</Heading>
         <List>
-          <Label>Total value size</Label>
+          <Label>Value 总大小</Label>
           <BytesFormatted value={valueSize?.sum} />
-          <Label>Min value size</Label>
+          <Label>最小 Value 大小</Label>
           <BytesFormatted value={valueSize?.min} />
-          <Label>Max value size</Label>
+          <Label>最大 Value 大小</Label>
           <BytesFormatted value={valueSize?.max} />
-          <Label>Avg value size</Label>
+          <Label>平均 Value 大小</Label>
           <BytesFormatted value={valueSize?.avg} />
-          <Label>Percentile 50</Label>
+          <Label>第 50 百分位</Label>
           <BytesFormatted value={valueSize?.prctl50} />
-          <Label>Percentile 75</Label>
+          <Label>第 75 百分位</Label>
           <BytesFormatted value={valueSize?.prctl75} />
-          <Label>Percentile 95</Label>
+          <Label>第 95 百分位</Label>
           <BytesFormatted value={valueSize?.prctl95} />
-          <Label>Percentile 99</Label>
+          <Label>第 99 百分位</Label>
           <BytesFormatted value={valueSize?.prctl99} />
-          <Label>Percentile 999</Label>
+          <Label>第 99.9 百分位</Label>
           <BytesFormatted value={valueSize?.prctl999} />
         </List>
       </div>

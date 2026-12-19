@@ -1,3 +1,5 @@
+import { resolve } from 'lib/parameterHelp/resolve';
+import { enumLabel } from 'lib/zhCN/labels';
 import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import useAppParams from 'lib/hooks/useAppParams';
@@ -21,7 +23,6 @@ import {
   useDeleteConsumerGroupMutation,
 } from 'lib/hooks/api/consumers';
 import Tooltip from 'components/common/Tooltip/Tooltip';
-import { CONSUMER_GROUP_STATE_TOOLTIPS } from 'lib/constants';
 import ResourcePageHeading from 'components/common/ResourcePageHeading/ResourcePageHeading';
 import { exportTableCSV, TableProvider } from 'components/common/NewTable';
 import { Button } from 'components/common/Button/Button';
@@ -96,14 +97,14 @@ const Details: React.FC = () => {
               <ResourcePageHeading
                 text={consumerGroupID}
                 backTo={clusterConsumerGroupsPath(clusterName)}
-                backText="Consumers"
+                backText="消费组（Consumer Group）"
               >
                 <Button
                   buttonType="secondary"
                   buttonSize="M"
                   onClick={handleExportClick}
                 >
-                  <ExportIcon /> Export CSV
+                  <ExportIcon /> 导出 CSV
                 </Button>
 
                 {!isReadOnly && (
@@ -117,10 +118,10 @@ const Details: React.FC = () => {
                       }}
                       disabled={!hasAssignedTopics}
                     >
-                      Reset offset
+                      重置 Offset
                     </ActionDropdownItem>
                     <ActionDropdownItem
-                      confirm="Are you sure you want to delete this consumer group?"
+                      confirm="确认删除此消费组？"
                       onClick={onDelete}
                       danger
                       permission={{
@@ -129,7 +130,7 @@ const Details: React.FC = () => {
                         value: consumerGroupID,
                       }}
                     >
-                      Delete consumer group
+                      删除消费组
                     </ActionDropdownItem>
                   </Dropdown>
                 )}
@@ -142,7 +143,7 @@ const Details: React.FC = () => {
               <ErrorPage
                 status={error.status}
                 onClick={refetch}
-                resourceName={`Consumer Group ${consumerGroupID}`}
+                resourceName={`消费组（Consumer Group） ${consumerGroupID}`}
               />
             )}
 
@@ -150,41 +151,41 @@ const Details: React.FC = () => {
               <>
                 <Metrics.Wrapper>
                   <Metrics.Section>
-                    <Metrics.Indicator label="State">
+                    <Metrics.Indicator label="状态">
                       <Tooltip
                         value={
                           <Tag color={getTagColor(consumerGroup?.state)}>
-                            {consumerGroup?.state}
+                            {enumLabel(consumerGroup?.state)}
                           </Tag>
                         }
-                        content={
-                          CONSUMER_GROUP_STATE_TOOLTIPS[
-                            consumerGroup?.state || ConsumerGroupState.UNKNOWN
-                          ]
-                        }
+                        content={resolve({
+                          domain: 'group',
+                          param:
+                            consumerGroup?.state || ConsumerGroupState.UNKNOWN,
+                        })}
                         placement="bottom-start"
                       />
                     </Metrics.Indicator>
-                    <Metrics.Indicator label="Members">
+                    <Metrics.Indicator label="成员">
                       {consumerGroup?.members}
                     </Metrics.Indicator>
-                    <Metrics.Indicator label="Assigned Topics">
+                    <Metrics.Indicator label="已分配 Topic">
                       {consumerGroup?.topics}
                     </Metrics.Indicator>
-                    <Metrics.Indicator label="Assigned Partitions">
+                    <Metrics.Indicator label="已分配分区">
                       {consumerGroup?.partitions?.length}
                     </Metrics.Indicator>
-                    <Metrics.Indicator label="Coordinator ID">
+                    <Metrics.Indicator label="协调器 ID">
                       {consumerGroup?.coordinator?.id}
                     </Metrics.Indicator>
-                    <Metrics.Indicator label="Total lag">
+                    <Metrics.Indicator label="总 Lag">
                       <LagTrendComponent
                         lag={consumerGroupLagInfo.lag}
                         trend={consumerGroupLagInfo.trend}
                       />
                     </Metrics.Indicator>
                     {connectorName && connector && (
-                      <Metrics.Indicator label="Connector">
+                      <Metrics.Indicator label="连接器">
                         <Link
                           to={clusterConnectConnectorPath(
                             clusterName,
@@ -199,7 +200,7 @@ const Details: React.FC = () => {
                   </Metrics.Section>
                 </Metrics.Wrapper>
                 <ControlPanelWrapper hasInput style={{ margin: '16px 0 20px' }}>
-                  <Search placeholder="Search by Topic Name" />
+                  <Search placeholder="按 Topic 名称搜索" />
 
                   <RefreshRateSelect
                     storageKey={`consumer-group-${consumerGroupID}-refresh-rate`}

@@ -50,7 +50,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
   const handleDelete = () => {
     confirm(
       <>
-        Are you sure you want to remove the <b>{name}</b> connector?
+        确认删除 <b>{name}</b> 连接器？
       </>,
       async () => {
         await deleteMutation.mutateAsync();
@@ -78,7 +78,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
   const resetOffsetsHandler = () => {
     confirm(
       <>
-        Are you sure you want to reset the <b>{name}</b> connector offsets?
+        确认重置 <b>{name}</b> 连接器的 Offset？
       </>,
       () => resetConnectorOffsetsMutation.mutateAsync()
     );
@@ -102,7 +102,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
             value: connect,
           }}
         >
-          Resume
+          恢复
         </ActionDropdownItem>
       )}
       {status.state === ConnectorState.RUNNING && (
@@ -120,7 +120,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
             value: connect,
           }}
         >
-          Pause
+          暂停
         </ActionDropdownItem>
       )}
       {status.state === ConnectorState.RUNNING && (
@@ -138,7 +138,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
             value: connect,
           }}
         >
-          Stop
+          停止
         </ActionDropdownItem>
       )}
       <ActionDropdownItem
@@ -155,7 +155,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
           value: connect,
         }}
       >
-        Restart Connector
+        重启连接器
       </ActionDropdownItem>
       <ActionDropdownItem
         onClick={restartAllTasksHandler}
@@ -171,7 +171,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
           value: connect,
         }}
       >
-        Restart All Tasks
+        重启所有任务
       </ActionDropdownItem>
       <ActionDropdownItem
         onClick={restartFailedTasksHandler}
@@ -187,7 +187,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
           value: connect,
         }}
       >
-        Restart Failed Tasks
+        重启失败的任务
       </ActionDropdownItem>
       <ActionDropdownItem
         onClick={resetOffsetsHandler}
@@ -204,7 +204,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
           value: connect,
         }}
       >
-        Reset Offsets
+        重置 Offset
       </ActionDropdownItem>
       <ActionDropdownItem
         onClick={handleDelete}
@@ -220,7 +220,7 @@ const ActionsCell: React.FC<CellContext<FullConnectorInfo, unknown>> = ({
           value: connect,
         }}
       >
-        Delete
+        删除
       </ActionDropdownItem>
     </Dropdown>
   );

@@ -12,7 +12,7 @@ function ExpanderCell<T, V = unknown>({ row }: CellContext<T, V>) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="button"
-      aria-label="Expand row"
+      aria-label="展开行"
       $disabled={!row.getCanExpand()}
       getIsExpanded={row.getIsExpanded()}
     >

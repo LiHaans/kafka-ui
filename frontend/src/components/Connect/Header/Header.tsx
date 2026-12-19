@@ -66,17 +66,17 @@ const Header = () => {
                 action: Action.CREATE,
               }}
             >
-              Create Connector
+              创建连接器
             </ActionButton>
           }
           showTooltip={!connects.length}
-          content="No Connects available"
+          content="暂无可用的 Kafka Connect"
           placement="left"
         />
       )}
 
       <Button buttonType="secondary" buttonSize="M" onClick={handleExportClick}>
-        <ExportIcon /> Export CSV
+        <ExportIcon /> 导出 CSV
       </Button>
     </ResourcePageHeading>
   );

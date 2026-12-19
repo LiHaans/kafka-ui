@@ -9,7 +9,7 @@ interface Timezone {
 
 const UTCPlain: Timezone = {
   value: 'UTC',
-  label: 'Plain UTC',
+  label: '标准 UTC',
   offset: 'UTC+00:00',
   UTCOffset: 'UTC+00:00',
 };

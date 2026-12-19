@@ -33,7 +33,7 @@ describe('InputCellViewMode', () => {
         isReadOnly={false}
       />
     );
-    expect(screen.getByTitle('Sensitive Value')).toBeInTheDocument();
+    expect(screen.getByTitle('敏感值')).toBeInTheDocument();
     expect(screen.getByText('**********')).toBeInTheDocument();
   });
 
@@ -49,7 +49,7 @@ describe('InputCellViewMode', () => {
         isReadOnly={false}
       />
     );
-    await user.click(screen.getByLabelText('editAction'));
+    await user.click(screen.getByLabelText('编辑配置'));
     expect(mockOnEdit).toHaveBeenCalled();
   });
 
@@ -64,6 +64,6 @@ describe('InputCellViewMode', () => {
         isReadOnly
       />
     );
-    expect(screen.getByLabelText('editAction')).toBeDisabled();
+    expect(screen.getByLabelText('编辑配置')).toBeDisabled();
   });
 });

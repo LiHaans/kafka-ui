@@ -37,14 +37,14 @@ const Dropdown: React.FC<DropdownProps> = ({
           {cloneElement(openBtnEl, {
             onClick: handleClick,
             disabled,
-            'aria-label': props['aria-label'] || 'Dropdown Toggle',
+            'aria-label': props['aria-label'] || '切换下拉菜单',
           })}
         </span>
       ) : (
         <S.DropdownButton
           onClick={handleClick}
           ref={ref}
-          aria-label={props['aria-label'] || 'Dropdown Toggle'}
+          aria-label={props['aria-label'] || '切换下拉菜单'}
           disabled={disabled}
         >
           {label || (

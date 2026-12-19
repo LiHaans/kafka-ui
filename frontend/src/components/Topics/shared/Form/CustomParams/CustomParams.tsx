@@ -42,14 +42,8 @@ const CustomParams: React.FC<CustomParamsProps> = ({
     };
   });
 
-  const [existingFields, setExistingFields] = React.useState<string[]>([]);
+  const existingFields = controlledFields.map((field) => field.name);
   const removeField = (index: number): void => {
-    const fieldName = controlledFields[index].name;
-    if (fieldName) {
-      setExistingFields((currentFields) =>
-        currentFields.filter((name) => name !== fieldName)
-      );
-    }
     remove(index);
     trigger('customParams');
   };
@@ -65,7 +59,6 @@ const CustomParams: React.FC<CustomParamsProps> = ({
           index={idx}
           isDisabled={isSubmitting}
           existingFields={existingFields}
-          setExistingFields={setExistingFields}
         />
       ))}
       <FormError>
@@ -81,7 +74,7 @@ const CustomParams: React.FC<CustomParamsProps> = ({
           }
         >
           <PlusIcon />
-          Add Custom Parameter
+          添加自定义参数
         </Button>
       </div>
     </S.ParamsWrapper>

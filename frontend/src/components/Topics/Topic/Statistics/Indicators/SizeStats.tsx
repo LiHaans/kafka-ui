@@ -11,31 +11,31 @@ const SizeStats: React.FC<{
   title,
 }) => (
   <Metrics.Section title={title}>
-    <Metrics.Indicator label="Total size">
+    <Metrics.Indicator label="总大小">
       <BytesFormatted value={sum} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Min size">
+    <Metrics.Indicator label="最小大小">
       <BytesFormatted value={min} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Max size">
+    <Metrics.Indicator label="最大大小">
       <BytesFormatted value={max} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Avg key">
+    <Metrics.Indicator label="平均 Key 大小">
       <BytesFormatted value={avg} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Percentile 50">
+    <Metrics.Indicator label="第 50 百分位">
       <BytesFormatted value={prctl50} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Percentile 75">
+    <Metrics.Indicator label="第 75 百分位">
       <BytesFormatted value={prctl75} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Percentile 95">
+    <Metrics.Indicator label="第 95 百分位">
       <BytesFormatted value={prctl95} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Percentile 99">
+    <Metrics.Indicator label="第 99 百分位">
       <BytesFormatted value={prctl99} />
     </Metrics.Indicator>
-    <Metrics.Indicator label="Percentile 999">
+    <Metrics.Indicator label="第 99.9 百分位">
       <BytesFormatted value={prctl999} />
     </Metrics.Indicator>
   </Metrics.Section>

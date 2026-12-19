@@ -78,17 +78,17 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
           <MenuItem
             isActive={getIsMenuItemActive(clusterBrokersPath(name))}
             to={clusterBrokersPath(name)}
-            title="Brokers"
+            title="Broker 列表"
           />
           <MenuItem
             isActive={getIsMenuItemActive(clusterTopicsPath(name))}
             to={clusterTopicsPath(name)}
-            title="Topics"
+            title="Topic 列表"
           />
           <MenuItem
             isActive={getIsMenuItemActive(clusterConsumerGroupsPath(name))}
             to={clusterConsumerGroupsPath(name)}
-            title="Consumers"
+            title="消费组"
           />
           {hasFeatureConfigured(ClusterFeaturesEnum.SCHEMA_REGISTRY) && (
             <MenuItem
@@ -120,7 +120,7 @@ const ClusterMenu: FC<ClusterMenuProps> = ({
             <MenuItem
               isActive={getIsMenuItemActive(clusterACLPath(name))}
               to={clusterACLPath(name)}
-              title="ACL"
+              title="ACL 授权"
             />
           )}
         </S.List>

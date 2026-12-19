@@ -57,7 +57,7 @@ const TableRenderer: React.FC<TableRendererProps> = ({ table }) => {
         <tbody>
           {ths.length === 0 ? (
             <tr>
-              <td colSpan={ths.length}>No tables or streams found</td>
+              <td colSpan={ths.length}>暂无表或流</td>
             </tr>
           ) : (
             rows.map((row) => (

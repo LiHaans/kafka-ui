@@ -59,8 +59,8 @@ describe('MessageContent screen', () => {
 
   describe('when switched to display the headers', () => {
     it('makes Headers tab active', async () => {
-      await userEvent.click(screen.getByText('Headers'));
-      expect(screen.getByText('Headers')).toHaveStyleRule(
+      await userEvent.click(screen.getByText('消息头'));
+      expect(screen.getByText('消息头')).toHaveStyleRule(
         'background-color',
         theme.secondaryTab.backgroundColor.active
       );

@@ -1,3 +1,6 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
+import { enumLabel } from 'lib/zhCN/labels';
+import { multiSelectZh, calendarZh } from 'lib/zhCN/common';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -34,7 +37,7 @@ interface FormProps {
 }
 
 const resetTypeOptions = Object.values(ConsumerGroupOffsetsResetType).map(
-  (value) => ({ value, label: value })
+  (value) => ({ value, label: enumLabel(value) || value })
 );
 
 const Form: React.FC<FormProps> = ({ defaultValues, partitions, topics }) => {
@@ -72,7 +75,7 @@ const Form: React.FC<FormProps> = ({ defaultValues, partitions, topics }) => {
     partitions
       ?.filter((p) => p.topic === topicValue)
       .map((p) => ({
-        label: `Partition #${p.partition.toString()}`,
+        label: `分区 #${p.partition.toString()}`,
         value: p.partition,
       })) || [];
 
@@ -109,43 +112,54 @@ const Form: React.FC<FormProps> = ({ defaultValues, partitions, topics }) => {
           <ControlledSelect
             name="topic"
             label="Topic"
-            placeholder="Select Topic"
+            placeholder="选择 Topic"
+            help={<ParameterHelp domain="group" param="topic" />}
             options={topicOptions}
           />
           <ControlledSelect
             name="resetType"
-            label="Reset Type"
-            placeholder="Select Reset Type"
+            label="重置方式"
+            placeholder="选择重置方式"
+            help={
+              <ParameterHelp
+                domain="group"
+                param={resetTypeValue || 'EARLIEST'}
+              />
+            }
             options={resetTypeOptions}
           />
           <div>
-            <InputLabel>Partitions</InputLabel>
+            <InputLabel>分区</InputLabel>
+            <ParameterHelp domain="group" param="partition" />
             <MultiSelect
+              overrideStrings={multiSelectZh}
               options={partitionOptions}
               value={partitionsValue.map((p) => ({
                 value: p,
                 label: String(p),
               }))}
               onChange={onSelectedPartitionsChange}
-              labelledBy="Select partitions"
+              labelledBy="选择分区"
             />
           </div>
           {resetTypeValue === ConsumerGroupOffsetsResetType.TIMESTAMP &&
             partitionsValue.length > 0 && (
               <div>
-                <InputLabel>Timestamp</InputLabel>
+                <InputLabel>时间戳</InputLabel>
+                <ParameterHelp domain="group" param="TIMESTAMP" />
                 <Controller
                   control={control}
                   name="resetToTimestamp"
                   rules={{
-                    required: 'Timestamp is required',
+                    required: '请选择时间戳',
                   }}
                   render={({ field: { onChange, onBlur, value, ref } }) => (
                     <S.DatePickerInput
+                      {...calendarZh}
                       ref={ref}
                       showTimeInput
-                      timeInputLabel="Time:"
-                      dateFormat="MMMM d, yyyy h:mm aa"
+                      timeInputLabel="时间"
+                      dateFormat="yyyy年M月d日 HH:mm"
                       selected={getDateInCurrentTimezone(
                         new Date(value as number)
                       )}
@@ -170,15 +184,15 @@ const Form: React.FC<FormProps> = ({ defaultValues, partitions, topics }) => {
                 {fields.map((field, index) => (
                   <Input
                     key={field.id}
-                    label={`Partition #${field.partition} Offset`}
+                    label={`分区 #${field.partition} Offset`}
                     type="number"
                     name={`partitionsOffsets.${index}.offset` as const}
                     hookFormOptions={{
                       shouldUnregister: true,
-                      required: 'Offset is required',
+                      required: '请输入 Offset',
                       min: {
                         value: 0,
-                        message: 'must be greater than or equal to 0',
+                        message: '必须大于或等于 0',
                       },
                     }}
                     withError
@@ -194,7 +208,7 @@ const Form: React.FC<FormProps> = ({ defaultValues, partitions, topics }) => {
             type="submit"
             disabled={partitionsValue.length === 0}
           >
-            Reset Offsets
+            重置 Offset
           </Button>
         </div>
       </StyledForm>

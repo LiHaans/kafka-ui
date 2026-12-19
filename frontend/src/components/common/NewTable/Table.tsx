@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React, { useEffect } from 'react';
 import type {
   ColumnDef,
@@ -389,6 +390,12 @@ function Table<TData>({
                             header.getContext()
                           )}
                         </div>
+                        {header.column.columnDef.meta?.help && (
+                          <ParameterHelp
+                            domain="group"
+                            param={header.column.columnDef.meta.help}
+                          />
+                        )}
                         {header.column.getCanFilter() &&
                           header.column.columnDef.meta?.filterVariant && (
                             <ColumnFilter column={header.column} />
@@ -476,7 +483,7 @@ function Table<TData>({
             {table.getRowModel().rows.length === 0 && (
               <S.Row>
                 <S.EmptyTableMessageCell colSpan={100}>
-                  {emptyMessage || 'No rows found'}
+                  {emptyMessage || '暂无数据'}
                 </S.EmptyTableMessageCell>
               </S.Row>
             )}
@@ -500,7 +507,7 @@ function Table<TData>({
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
             >
-              ← Previous
+              ← 上一页
             </Button>
             <Button
               buttonType="secondary"
@@ -508,7 +515,7 @@ function Table<TData>({
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
             >
-              Next →
+              下一页 →
             </Button>
             <Button
               buttonType="secondary"
@@ -520,7 +527,7 @@ function Table<TData>({
             </Button>
 
             <S.GoToPage>
-              <span>Go to page:</span>
+              <span>跳转到页码</span>
               <Input
                 type="number"
                 positiveOnly
@@ -537,7 +544,7 @@ function Table<TData>({
           </S.Pages>
           <S.PageInfo>
             <span>
-              Page {table.getState().pagination.pageIndex + 1} of{' '}
+              页码 {table.getState().pagination.pageIndex + 1} /{' '}
               {table.getPageCount()}{' '}
             </span>
           </S.PageInfo>

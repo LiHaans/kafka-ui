@@ -16,7 +16,7 @@ const PropertiesFields = ({ nestedId }: { nestedId: number }) => {
 
   return (
     <S.GroupFieldWrapper>
-      <Heading level={4}>Serde properties</Heading>
+      <Heading level={4}>SerDe 属性</Heading>
       {fields.map((propsField, propsIndex) => (
         <S.SerdeProperties key={propsField.id}>
           <Input
@@ -32,7 +32,7 @@ const PropertiesFields = ({ nestedId }: { nestedId: number }) => {
             withError
           />
           <S.SerdePropertiesActions
-            aria-label="deleteProperty"
+            aria-label="删除属性"
             onClick={() => remove(propsIndex)}
           >
             <CloseCircleIcon aria-hidden />
@@ -47,7 +47,7 @@ const PropertiesFields = ({ nestedId }: { nestedId: number }) => {
           onClick={() => append({ key: '', value: '' })}
         >
           <PlusIcon />
-          Add Property
+          添加属性
         </Button>
       </div>
     </S.GroupFieldWrapper>

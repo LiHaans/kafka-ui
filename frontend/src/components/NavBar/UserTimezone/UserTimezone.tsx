@@ -37,7 +37,7 @@ export const UserTimezone = () => {
     <Dropdown
       onClose={() => setSearchValue('')}
       align="center"
-      aria-label="user-timezone-dropdown"
+      aria-label="选择时区"
       openBtnEl={
         <Button buttonType="text" buttonSize="L">
           <S.SelectedTimezoneContainer>
@@ -52,7 +52,7 @@ export const UserTimezone = () => {
           <Input
             id="user-timezone-search"
             type="text"
-            placeholder="Search timezone..."
+            placeholder="搜索时区…"
             value={searchValue}
             onChange={handleSearchChange}
             inputSize="M"

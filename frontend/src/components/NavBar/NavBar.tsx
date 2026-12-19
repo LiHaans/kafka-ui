@@ -27,7 +27,7 @@ const options = [
     label: (
       <>
         <AutoIcon />
-        <div>Auto theme</div>
+        <div>跟随系统</div>
       </>
     ),
     value: 'auto_theme',
@@ -36,7 +36,7 @@ const options = [
     label: (
       <>
         <SunIcon />
-        <div>Light theme</div>
+        <div>浅色主题</div>
       </>
     ),
     value: 'light_theme',
@@ -45,7 +45,7 @@ const options = [
     label: (
       <>
         <MoonIcon />
-        <div>Dark theme</div>
+        <div>深色主题</div>
       </>
     ),
     value: 'dark_theme',
@@ -56,10 +56,15 @@ const NavBar: React.FC<Props> = ({ onBurgerClick }) => {
   const { themeMode, setThemeMode } = useContext(ThemeModeContext);
 
   return (
-    <S.Navbar role="navigation" aria-label="Page Header">
+    <S.Navbar role="navigation" aria-label="页眉">
       <S.NavbarBrand>
         <S.NavbarBrand>
-          <Button buttonType="text" buttonSize="S" onClick={onBurgerClick}>
+          <Button
+            aria-label="切换侧边栏"
+            buttonType="text"
+            buttonSize="S"
+            onClick={onBurgerClick}
+          >
             <MenuIcon />
           </Button>
 

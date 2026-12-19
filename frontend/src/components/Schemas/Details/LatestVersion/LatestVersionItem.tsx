@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React from 'react';
 import { SchemaSubject } from 'generated-sources';
 import EditorViewer from 'components/common/EditorViewer/EditorViewer';
@@ -14,12 +15,12 @@ const LatestVersionItem: React.FC<LatestVersionProps> = ({
 }) => (
   <S.Wrapper>
     <div>
-      <Heading level={3}>Actual version</Heading>
+      <Heading level={3}>当前版本</Heading>
       <EditorViewer data={schema} schemaType={schemaType} maxLines={28} />
     </div>
     <div>
       <div>
-        <S.MetaDataLabel>Latest version</S.MetaDataLabel>
+        <S.MetaDataLabel>最新版本</S.MetaDataLabel>
         <p>{version}</p>
       </div>
       <div>
@@ -27,7 +28,7 @@ const LatestVersionItem: React.FC<LatestVersionProps> = ({
         <p>{id}</p>
       </div>
       <div>
-        <S.MetaDataLabel>Type</S.MetaDataLabel>
+        <S.MetaDataLabel>类型</S.MetaDataLabel>
         <p>{schemaType}</p>
       </div>
       <div>
@@ -35,8 +36,14 @@ const LatestVersionItem: React.FC<LatestVersionProps> = ({
         <p>{subject}</p>
       </div>
       <div>
-        <S.MetaDataLabel>Compatibility</S.MetaDataLabel>
-        <p>{compatibilityLevel}</p>
+        <S.MetaDataLabel>兼容性</S.MetaDataLabel>
+        <p>
+          接口返回级别 {compatibilityLevel}
+          <ParameterHelp
+            domain="schema"
+            param={String(compatibilityLevel || 'subject')}
+          />
+        </p>
       </div>
     </div>
   </S.Wrapper>

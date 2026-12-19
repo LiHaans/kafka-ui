@@ -6,12 +6,12 @@ const MILLISECONDS_PER_WEEK = 7 * MILLISECONDS_PER_DAY;
 const MILLISECONDS_PER_YEAR = 365 * MILLISECONDS_PER_DAY;
 
 export const timeUnits = [
-  { unit: 'year', ms: MILLISECONDS_PER_YEAR },
-  { unit: 'week', ms: MILLISECONDS_PER_WEEK },
-  { unit: 'day', ms: MILLISECONDS_PER_DAY },
-  { unit: 'hour', ms: MILLISECONDS_PER_HOUR },
-  { unit: 'minute', ms: MILLISECONDS_PER_MINUTE },
-  { unit: 'second', ms: MILLISECONDS_PER_SECOND },
+  { unit: '年', ms: MILLISECONDS_PER_YEAR },
+  { unit: '周', ms: MILLISECONDS_PER_WEEK },
+  { unit: '天', ms: MILLISECONDS_PER_DAY },
+  { unit: '小时', ms: MILLISECONDS_PER_HOUR },
+  { unit: '分钟', ms: MILLISECONDS_PER_MINUTE },
+  { unit: '秒', ms: MILLISECONDS_PER_SECOND },
 ] as const;
 
 /**
@@ -62,11 +62,11 @@ export const formatDuration = (value: string | number | undefined): string => {
       const nextUnit = timeUnits[matchedUnitIndex + 1];
       const nextCount = Math.floor(remainder / nextUnit.ms);
       if (nextCount > 0) {
-        return `${count} ${unit}${count !== 1 ? 's' : ''} ${nextCount} ${nextUnit.unit}${nextCount !== 1 ? 's' : ''}`;
+        return `${count} ${unit} ${nextCount} ${nextUnit.unit}`;
       }
     }
 
-    return `${count} ${unit}${count !== 1 ? 's' : ''}`;
+    return `${count} ${unit}`;
   } catch {
     return '0 ms';
   }

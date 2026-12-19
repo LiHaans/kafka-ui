@@ -27,14 +27,14 @@ const Connect: React.FC = () => {
           className={({ isActive }) => (isActive ? 'is-active' : '')}
           end
         >
-          Clusters
+          集群
         </NavLink>
         <NavLink
           to={clusterConnectorsPath(clusterName)}
           className={({ isActive }) => (isActive ? 'is-active' : '')}
           end
         >
-          Connectors
+          连接器
         </NavLink>
       </Navbar>
       <Routes>

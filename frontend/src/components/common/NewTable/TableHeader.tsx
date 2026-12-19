@@ -1,3 +1,4 @@
+import ParameterHelp from 'components/common/ParameterHelp/ParameterHelp';
 import React from 'react';
 import { Header, flexRender } from '@tanstack/react-table';
 
@@ -33,6 +34,12 @@ const TableHeader = <T,>(props: TableHeaderProps<T>) => {
           {flexRender(header.column.columnDef.header, header.getContext())}
         </div>
 
+        {header.column.columnDef.meta?.help && (
+          <ParameterHelp
+            domain="group"
+            param={header.column.columnDef.meta.help}
+          />
+        )}
         {header.column.getCanFilter() &&
           header.column.columnDef.meta?.filterVariant && (
             <Filter column={header.column} />

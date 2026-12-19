@@ -32,7 +32,7 @@ const TopicTable: React.FC<{ params: GetTopicsRequest }> = ({ params }) => {
     () => [
       {
         id: TopicColumnsToSort.NAME,
-        header: 'Topic Name',
+        header: 'Topic 名称',
         accessorKey: 'name',
         cell: TopicTitleCell,
         size: 400,
@@ -42,13 +42,13 @@ const TopicTable: React.FC<{ params: GetTopicsRequest }> = ({ params }) => {
       },
       {
         id: TopicColumnsToSort.TOTAL_PARTITIONS,
-        header: 'Partitions',
+        header: '分区数',
         accessorKey: 'partitionCount',
         size: 100,
       },
       {
         id: TopicColumnsToSort.OUT_OF_SYNC_REPLICAS,
-        header: 'Out of sync replicas',
+        header: '未同步副本',
         accessorKey: 'partitions',
         size: 154,
         cell: ({ getValue }) => {
@@ -64,23 +64,23 @@ const TopicTable: React.FC<{ params: GetTopicsRequest }> = ({ params }) => {
       },
       {
         id: TopicColumnsToSort.REPLICATION_FACTOR,
-        header: 'Replication Factor',
+        header: '副本因子',
         accessorKey: 'replicationFactor',
         size: 148,
         maxSize: 148,
       },
       {
         id: TopicColumnsToSort.MESSAGES_COUNT,
-        header: 'Number of messages',
+        header: '消息数量',
         accessorKey: 'messagesCount',
         cell: (args) => {
-          return args.getValue() ?? 'N/A';
+          return args.getValue() ?? '未知';
         },
         size: 146,
       },
       {
         id: TopicColumnsToSort.SIZE,
-        header: 'Size',
+        header: '大小',
         accessorKey: 'segmentSize',
         size: 100,
         cell: SizeCell,
@@ -121,7 +121,7 @@ const TopicTable: React.FC<{ params: GetTopicsRequest }> = ({ params }) => {
       }
       enableColumnResizing
       columnSizingPersister={columnSizingPersister}
-      emptyMessage="No topics found"
+      emptyMessage="暂无 Topic"
     />
   );
 };

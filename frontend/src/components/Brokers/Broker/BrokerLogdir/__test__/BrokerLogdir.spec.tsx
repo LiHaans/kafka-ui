@@ -32,21 +32,21 @@ describe('BrokerLogdir Component', () => {
   it('shows warning when server returns undefined logDirs response', async () => {
     await renderComponent();
     expect(
-      screen.getByRole('row', { name: 'Log dir data not available' })
+      screen.getByRole('row', { name: '暂无日志目录数据' })
     ).toBeInTheDocument();
   });
 
   it('shows warning when server returns empty logDirs response', async () => {
     await renderComponent([]);
     expect(
-      screen.getByRole('row', { name: 'Log dir data not available' })
+      screen.getByRole('row', { name: '暂无日志目录数据' })
     ).toBeInTheDocument();
   });
 
   it('shows brokers', async () => {
     await renderComponent(brokerLogDirsPayload);
     expect(
-      screen.queryByRole('row', { name: 'Log dir data not available' })
+      screen.queryByRole('row', { name: '暂无日志目录数据' })
     ).not.toBeInTheDocument();
 
     expect(

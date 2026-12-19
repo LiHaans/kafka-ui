@@ -10,6 +10,7 @@ interface ControlledSelectProps<T> {
   name: string;
   label?: React.ReactNode;
   hint?: string;
+  help?: React.ReactNode;
   options: SelectOption<T>[];
   onChange?: (val: T) => void;
   disabled?: boolean;
@@ -19,6 +20,7 @@ interface ControlledSelectProps<T> {
 const ControlledSelect = <T,>({
   name,
   label,
+  help,
   onChange,
   options,
   disabled = false,
@@ -29,6 +31,7 @@ const ControlledSelect = <T,>({
   return (
     <div>
       {label && <InputLabel htmlFor={id}>{label}</InputLabel>}
+      {help}
       <Controller
         name={name}
         render={({ field }) => {

@@ -11,10 +11,10 @@ const ConfirmationModal: React.FC = () => {
   if (!isOpen) return null;
 
   return (
-    <S.Wrapper role="dialog" aria-label="Confirmation Dialog">
+    <S.Wrapper role="dialog" aria-label="确认对话框">
       <S.Overlay onClick={context.cancel} aria-hidden="true" role="button" />
       <S.Modal>
-        <S.Header>Confirm the action</S.Header>
+        <S.Header>确认操作</S.Header>
         <S.Content>{context.content}</S.Content>
         <S.Footer>
           <Button
@@ -23,7 +23,7 @@ const ConfirmationModal: React.FC = () => {
             onClick={context.cancel}
             type="button"
           >
-            Cancel
+            取消
           </Button>
           <Button
             buttonType={context.dangerButton ? 'danger' : 'primary'}
@@ -32,7 +32,7 @@ const ConfirmationModal: React.FC = () => {
             type="button"
             inProgress={context?.isConfirming}
           >
-            Confirm
+            确认
           </Button>
         </S.Footer>
       </S.Modal>

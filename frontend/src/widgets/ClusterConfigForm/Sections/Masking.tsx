@@ -34,9 +34,9 @@ const Fields = ({ nestedIdx }: { nestedIdx: number }) => {
           {fields.map((item, index) => (
             <FieldContainer key={item.id}>
               <Input
-                label="Field"
+                label="字段"
                 name={`masking.${nestedIdx}.fields.${index}.value`}
-                placeholder="Field"
+                placeholder="字段"
                 type="text"
                 withError
               />
@@ -46,7 +46,7 @@ const Fields = ({ nestedIdx }: { nestedIdx: number }) => {
                   style={{ marginTop: '18px' }}
                   onClick={() => remove(index)}
                 >
-                  <IconButtonWrapper aria-label="deleteProperty">
+                  <IconButtonWrapper aria-label="删除属性">
                     <CloseCircleIcon aria-hidden />
                   </IconButtonWrapper>
                 </S.RemoveButton>
@@ -63,7 +63,7 @@ const Fields = ({ nestedIdx }: { nestedIdx: number }) => {
           onClick={handleAppend}
         >
           <PlusIcon />
-          Add Field
+          添加字段
         </Button>
       </FieldWrapper>
 
@@ -90,9 +90,9 @@ const MaskingCharReplacement = ({ nestedIdx }: { nestedIdx: number }) => {
           {fields.map((item, index) => (
             <FieldContainer key={item.id}>
               <Input
-                label="Field"
+                label="字段"
                 name={`masking.${nestedIdx}.maskingCharsReplacement.${index}.value`}
-                placeholder="Field"
+                placeholder="字段"
                 type="text"
                 withError
               />
@@ -102,7 +102,7 @@ const MaskingCharReplacement = ({ nestedIdx }: { nestedIdx: number }) => {
                   style={{ marginTop: '18px' }}
                   onClick={() => remove(index)}
                 >
-                  <IconButtonWrapper aria-label="deleteProperty">
+                  <IconButtonWrapper aria-label="删除属性">
                     <CloseCircleIcon aria-hidden />
                   </IconButtonWrapper>
                 </S.RemoveButton>
@@ -119,7 +119,7 @@ const MaskingCharReplacement = ({ nestedIdx }: { nestedIdx: number }) => {
           onClick={handleAppend}
         >
           <PlusIcon />
-          Add Masking Chars Replacement
+          添加字符替换规则
         </Button>
       </FieldWrapper>
 
@@ -153,8 +153,8 @@ const Masking = () => {
   return (
     <>
       <SectionHeader
-        title="Masking"
-        addButtonText="Configure Masking"
+        title="数据脱敏"
+        addButtonText="配置数据脱敏"
         adding={!hasFields}
         onClick={toggleConfig}
       />
@@ -166,40 +166,40 @@ const Masking = () => {
                 <FlexGrow1>
                   <ControlledSelect
                     name={`masking.${index}.type`}
-                    label="Masking Type *"
-                    placeholder="Choose masking type"
+                    label="脱敏类型 *"
+                    placeholder="选择脱敏类型"
                     options={MASKING_OPTIONS}
                   />
                   <Fields nestedIdx={index} />
                   <Input
-                    label="Fields name pattern"
+                    label="字段名模式"
                     name={`masking.${index}.fieldsNamePattern`}
-                    placeholder="Pattern"
+                    placeholder="匹配模式"
                     type="text"
                     withError
                   />
                   <MaskingCharReplacement nestedIdx={index} />
                   <Input
-                    label="Replacement"
+                    label="替换内容"
                     name={`masking.${index}.replacement`}
-                    placeholder="Replacement"
+                    placeholder="替换内容"
                     type="text"
                   />
                   <Input
-                    label="Topic Keys Pattern"
+                    label="Topic Key 匹配模式"
                     name={`masking.${index}.topicKeysPattern`}
-                    placeholder="Keys pattern"
+                    placeholder="Key 匹配模式"
                     type="text"
                   />
                   <Input
-                    label="Topic Values Pattern"
+                    label="Topic Value 匹配模式"
                     name={`masking.${index}.topicValuesPattern`}
-                    placeholder="Values pattern"
+                    placeholder="Value 匹配模式"
                     type="text"
                   />
                 </FlexGrow1>
                 <S.RemoveButton onClick={() => remove(index)}>
-                  <IconButtonWrapper aria-label="deleteProperty">
+                  <IconButtonWrapper aria-label="删除属性">
                     <CloseCircleIcon aria-hidden />
                   </IconButtonWrapper>
                 </S.RemoveButton>
@@ -215,7 +215,7 @@ const Masking = () => {
             onClick={handleAppend}
           >
             <PlusIcon />
-            Add Masking
+            添加脱敏规则
           </Button>
         </S.GroupFieldWrapper>
       )}

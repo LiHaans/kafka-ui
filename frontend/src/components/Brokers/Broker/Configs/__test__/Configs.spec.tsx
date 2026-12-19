@@ -41,27 +41,23 @@ describe('Configs', () => {
   });
 
   it('updates textbox value', async () => {
-    await userEvent.click(screen.getAllByLabelText('editAction')[0]);
+    await userEvent.click(screen.getAllByLabelText('编辑配置')[0]);
 
-    const textbox = screen.getByLabelText('inputValue');
+    const textbox = screen.getByLabelText('配置值');
     expect(textbox).toBeInTheDocument();
     expect(textbox).toHaveValue('producer');
 
     await userEvent.type(textbox, 'new value');
 
     expect(
-      screen.getByRole('button', { name: 'confirmAction' })
+      screen.getByRole('button', { name: '保存配置' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: 'cancelAction' })
+      screen.getByRole('button', { name: '取消编辑' })
     ).toBeInTheDocument();
 
-    await userEvent.click(
-      screen.getByRole('button', { name: 'confirmAction' })
-    );
+    await userEvent.click(screen.getByRole('button', { name: '保存配置' }));
 
-    expect(
-      screen.getByText('Are you sure you want to change the value?')
-    ).toBeInTheDocument();
+    expect(screen.getByText('确认修改此值？')).toBeInTheDocument();
   });
 });

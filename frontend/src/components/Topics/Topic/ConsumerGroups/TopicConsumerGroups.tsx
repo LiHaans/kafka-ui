@@ -29,7 +29,7 @@ const TopicConsumerGroups: React.FC = () => {
   const consumerGroups = React.useMemo(
     () =>
       data.filter(
-        (item) => item.groupId.toLocaleLowerCase().indexOf(keyword) > -1
+        (item) => item.groupId.toLowerCase().indexOf(keyword.toLowerCase()) > -1
       ),
     [data, keyword]
   );
@@ -55,16 +55,16 @@ const TopicConsumerGroups: React.FC = () => {
 
       setLagTrends(nextTrends);
     }
-  }, []);
+  }, [consumerGroupsLag, isSuccess, pollingIntervalSec, topicName]);
 
   useEffect(() => {
     prevLagRef.current = {};
     setLagTrends({});
-  }, [topicName]);
+  }, [clusterName, topicName]);
 
   const columns: ColumnDef<ConsumerGroup>[] = [
     {
-      header: 'Consumer Group ID',
+      header: '消费组 ID',
       accessorKey: 'groupId',
       enableSorting: false,
       // eslint-disable-next-line react/no-unstable-nested-components
@@ -76,14 +76,16 @@ const TopicConsumerGroups: React.FC = () => {
           }`}
         />
       ),
+      meta: { help: 'groupId' },
     },
     {
-      header: 'Active Consumers',
+      header: '活跃消费者',
       accessorKey: 'members',
       enableSorting: false,
+      meta: { help: 'members' },
     },
     {
-      header: 'Consumer Lag',
+      header: '消费 Lag',
       accessorKey: 'consumerLag',
       enableSorting: false,
       // eslint-disable-next-line react/no-unstable-nested-components
@@ -95,9 +97,10 @@ const TopicConsumerGroups: React.FC = () => {
 
         return <LagTrendComponent trend={trend} lag={lag} />;
       },
+      meta: { help: 'consumerLag' },
     },
     {
-      header: 'Coordinator',
+      header: '协调器',
       accessorKey: 'coordinator',
       enableSorting: false,
       cell: ({ getValue }) => {
@@ -107,12 +110,14 @@ const TopicConsumerGroups: React.FC = () => {
         }
         return coordinator.id;
       },
+      meta: { help: 'coordinator' },
     },
     {
-      header: 'State',
+      header: '状态',
       accessorKey: 'state',
       enableSorting: false,
       cell: TagCell,
+      meta: { help: 'state' },
     },
   ];
 
@@ -121,7 +126,7 @@ const TopicConsumerGroups: React.FC = () => {
       <S.SearchWrapper>
         <Search
           onChange={setKeyword}
-          placeholder="Search by Consumer Name"
+          placeholder="按消费者名称搜索"
           value={keyword}
         />
 
@@ -131,7 +136,7 @@ const TopicConsumerGroups: React.FC = () => {
         columns={columns}
         data={consumerGroups}
         enableSorting
-        emptyMessage="No active consumer groups"
+        emptyMessage="暂无活跃消费组"
       />
     </>
   );

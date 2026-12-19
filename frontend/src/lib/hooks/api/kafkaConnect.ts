@@ -192,7 +192,7 @@ export function useUpdateConnectorConfig(props: UseConnectorProps) {
       api.setConnectorConfig({ ...props, requestBody }),
     onSuccess: () => {
       showSuccessAlert({
-        message: `Config successfully updated.`,
+        message: `配置已更新`,
       });
       client.invalidateQueries({ queryKey: connectorKey(props) });
     },

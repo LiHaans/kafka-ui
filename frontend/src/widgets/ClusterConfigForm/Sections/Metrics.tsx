@@ -31,22 +31,22 @@ const Metrics = () => {
   return (
     <>
       <SectionHeader
-        title="Metrics"
+        title="指标"
         adding={!configOpen}
-        addButtonText="Configure Metrics"
+        addButtonText="配置指标"
         onClick={toggleMetrics}
       />
       {configOpen && (
         <>
           <ControlledSelect
             name="metrics.type"
-            label="Metrics Type"
-            placeholder="Choose metrics type"
+            label="指标类型"
+            placeholder="选择指标类型"
             options={METRICS_OPTIONS}
           />
           <S.Port>
             <Input
-              label="Port *"
+              label="端口 *"
               name="metrics.port"
               type="number"
               positiveOnly
@@ -54,7 +54,7 @@ const Metrics = () => {
             />
           </S.Port>
           <Credentials prefix="metrics" />
-          <SSLForm prefix="metrics.keystore" title="Metrics Keystore" />
+          <SSLForm prefix="metrics.keystore" title="指标密钥库" />
         </>
       )}
     </>

@@ -33,7 +33,7 @@ function OAuthSignIn({ oAuthProviders }: Props) {
       {search.includes('error') && (
         <S.ErrorMessage>
           <AlertIcon />
-          <S.ErrorMessageText>Invalid credentials</S.ErrorMessageText>
+          <S.ErrorMessageText>账号或密码错误</S.ErrorMessageText>
         </S.ErrorMessage>
       )}
       {oAuthProviders?.map((provider) => (

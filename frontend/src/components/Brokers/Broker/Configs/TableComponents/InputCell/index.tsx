@@ -30,10 +30,11 @@ const InputCell: FC<InputCellProps> = ({ row, onUpdate }) => {
   } = row.original;
 
   const handleSave = (newValue: string) => {
-    if (newValue !== initialValue) {
-      confirm('Are you sure you want to change the value?', () =>
-        onUpdate(name, newValue)
-      );
+    if (
+      (isSensitive && newValue !== '') ||
+      (!isSensitive && newValue !== initialValue)
+    ) {
+      confirm('确认修改此值？', () => onUpdate(name, newValue));
     }
     setIsEdit(false);
   };
@@ -43,7 +44,7 @@ const InputCell: FC<InputCellProps> = ({ row, onUpdate }) => {
 
   return isEdit ? (
     <InputCellEditMode
-      initialValue={String(initialValue)}
+      initialValue={isSensitive ? '' : String(initialValue ?? '')}
       onSave={handleSave}
       onCancel={() => setIsEdit(false)}
     />

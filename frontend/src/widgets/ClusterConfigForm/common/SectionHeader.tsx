@@ -22,7 +22,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
         <Heading level={3}>{title}</Heading>
       </S.FlexGrow1>
       <Button buttonSize="M" buttonType="primary" onClick={onClick}>
-        {adding ? addButtonText : 'Remove from config'}
+        {adding ? addButtonText : '从配置中移除'}
       </Button>
     </S.FlexRow>
   );

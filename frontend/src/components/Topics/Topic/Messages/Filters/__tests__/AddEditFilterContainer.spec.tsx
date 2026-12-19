@@ -46,11 +46,11 @@ describe('AddEditFilterContainer component', () => {
     });
 
     it('should check the Button text during add', async () => {
-      expect(screen.getByText(/add filter/i)).toBeInTheDocument();
+      expect(screen.getByText(/添加过滤器/i)).toBeInTheDocument();
     });
 
     it('should check whether the submit Button is disabled when the form is pristine and disabled if dirty', async () => {
-      const submitButtonElem = screen.getByText(/add filter/i);
+      const submitButtonElem = screen.getByText(/添加过滤器/i);
       expect(submitButtonElem).toBeDisabled();
 
       const inputs = screen.getAllByRole('textbox');
@@ -66,7 +66,7 @@ describe('AddEditFilterContainer component', () => {
     });
 
     it('should display the CEL syntax help icon', async () => {
-      const celHelpIcon = screen.queryByLabelText('info');
+      const celHelpIcon = screen.getByRole('button', { name: '过滤器说明' });
       expect(celHelpIcon).toBeVisible();
       expect(celHelpIcon).toBeEnabled();
     });
@@ -98,7 +98,7 @@ describe('AddEditFilterContainer component', () => {
     });
 
     it('should check the Button text during edit', async () => {
-      expect(screen.getByText(/edit filter/i)).toBeInTheDocument();
+      expect(screen.getByText(/编辑过滤器/i)).toBeInTheDocument();
     });
 
     it('should render the input with default data if they are passed', () => {
@@ -115,7 +115,7 @@ describe('AddEditFilterContainer component', () => {
     });
 
     it('should display the CEL syntax help icon', async () => {
-      const celHelpIcon = screen.queryByLabelText('info');
+      const celHelpIcon = screen.getByRole('button', { name: '过滤器说明' });
       expect(celHelpIcon).toBeVisible();
       expect(celHelpIcon).toBeEnabled();
     });
@@ -126,7 +126,7 @@ describe('AddEditFilterContainer component', () => {
       const cancelCallback = jest.fn();
       renderComponent({ closeSideBar: cancelCallback });
 
-      const cancelBtnElement = screen.getByText(/cancel/i);
+      const cancelBtnElement = screen.getByText(/取消/i);
 
       await userEvent.click(cancelBtnElement);
       expect(cancelCallback).toBeCalled();
@@ -145,7 +145,7 @@ describe('AddEditFilterContainer component', () => {
       const inputNameElement = inputs[1];
       await userEvent.type(inputNameElement, 'Hello World!');
 
-      const submitButtonElem = screen.getByText(/add filter/i);
+      const submitButtonElem = screen.getByText(/添加过滤器/i);
       expect(submitButtonElem).toBeEnabled();
 
       await userEvent.click(submitButtonElem);

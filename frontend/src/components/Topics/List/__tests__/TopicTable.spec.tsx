@@ -77,14 +77,14 @@ describe('TopicTable Components', () => {
     it('renders empty table when payload is undefined', () => {
       renderComponent();
       expect(
-        screen.getByRole('row', { name: 'No topics found' })
+        screen.getByRole('row', { name: '暂无 Topic' })
       ).toBeInTheDocument();
     });
 
     it('renders empty table when payload is empty', () => {
       renderComponent({ topics: [] });
       expect(
-        screen.getByRole('row', { name: 'No topics found' })
+        screen.getByRole('row', { name: '暂无 Topic' })
       ).toBeInTheDocument();
     });
   });
@@ -95,7 +95,7 @@ describe('TopicTable Components', () => {
         screen.getByRole('link', { name: '__internal.topic' })
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('row', { name: '__internal.topic 1 0 1 0 0 Bytes' })
+        screen.getByRole('row', { name: '__internal.topic 1 0 1 0 0 字节' })
       ).toBeInTheDocument();
       expect(
         screen.getByRole('link', { name: 'external.topic' })
@@ -138,11 +138,9 @@ describe('TopicTable Components', () => {
             await userEvent.click(screen.getAllByRole('checkbox')[1]);
           });
           it('renders batch actions bar', () => {
-            expect(getButtonByName('Delete selected topics')).toBeEnabled();
-            expect(getButtonByName('Copy selected topic')).toBeEnabled();
-            expect(
-              getButtonByName('Purge messages of selected topics')
-            ).toBeEnabled();
+            expect(getButtonByName('删除所选 Topic')).toBeEnabled();
+            expect(getButtonByName('复制所选 Topic')).toBeEnabled();
+            expect(getButtonByName('清空所选 Topic 的消息')).toBeEnabled();
           });
         });
         describe('when more then one topics are selected', () => {
@@ -151,21 +149,17 @@ describe('TopicTable Components', () => {
             await userEvent.click(screen.getAllByRole('checkbox')[2]);
           });
           it('renders batch actions bar', () => {
-            expect(getButtonByName('Delete selected topics')).toBeEnabled();
-            expect(getButtonByName('Copy selected topic')).toBeDisabled();
-            expect(
-              getButtonByName('Purge messages of selected topics')
-            ).toBeEnabled();
+            expect(getButtonByName('删除所选 Topic')).toBeEnabled();
+            expect(getButtonByName('复制所选 Topic')).toBeDisabled();
+            expect(getButtonByName('清空所选 Topic 的消息')).toBeEnabled();
           });
           it('handels delete button click', async () => {
-            const button = getButtonByName('Delete selected topics');
+            const button = getButtonByName('删除所选 Topic');
             await userEvent.click(button);
             expect(
-              screen.getByText(
-                'Are you sure you want to remove selected topics?'
-              )
+              screen.getByText('确认删除所选 Topic 及其全部消息？')
             ).toBeInTheDocument();
-            const confirmBtn = getButtonByName('Confirm');
+            const confirmBtn = getButtonByName('确认');
             expect(confirmBtn).toBeInTheDocument();
             expect(deleteTopicMock).not.toHaveBeenCalled();
             await userEvent.click(confirmBtn);
@@ -174,14 +168,12 @@ describe('TopicTable Components', () => {
             expect(screen.getAllByRole('checkbox')[2]).not.toBeChecked();
           });
           it('handels purge messages button click', async () => {
-            const button = getButtonByName('Purge messages of selected topics');
+            const button = getButtonByName('清空所选 Topic 的消息');
             await userEvent.click(button);
             expect(
-              screen.getByText(
-                'Are you sure you want to purge messages of selected topics?'
-              )
+              screen.getByText('确认清空所选 Topic 的全部消息？')
             ).toBeInTheDocument();
-            const confirmBtn = getButtonByName('Confirm');
+            const confirmBtn = getButtonByName('确认');
             expect(confirmBtn).toBeInTheDocument();
             expect(clearTopicMessages).not.toHaveBeenCalled();
             await userEvent.click(confirmBtn);
@@ -195,7 +187,7 @@ describe('TopicTable Components', () => {
     describe('Action buttons', () => {
       const expectDropdownExists = async () => {
         const btn = screen.getByRole('button', {
-          name: 'Dropdown Toggle',
+          name: '切换下拉菜单',
         });
         expect(btn).toBeEnabled();
         await userEvent.click(btn);
@@ -203,23 +195,23 @@ describe('TopicTable Components', () => {
       };
       it('renders disable action buttons for read-only cluster', () => {
         renderComponent({ topics: topicsPayload, pageCount: 1 }, true);
-        const btns = screen.getAllByRole('button', { name: 'Dropdown Toggle' });
+        const btns = screen.getAllByRole('button', { name: '切换下拉菜单' });
         expect(btns[0]).toBeDisabled();
         expect(btns[1]).toBeDisabled();
       });
       it('renders action buttons', async () => {
         await renderComponent({ topics: topicsPayload, pageCount: 1 });
         expect(
-          screen.getAllByRole('button', { name: 'Dropdown Toggle' }).length
+          screen.getAllByRole('button', { name: '切换下拉菜单' }).length
         ).toEqual(2);
         // Internal topic action buttons are disabled
         const internalTopicRow = screen.getByRole('row', {
-          name: '__internal.topic 1 0 1 0 0 Bytes',
+          name: '__internal.topic 1 0 1 0 0 字节',
         });
         expect(internalTopicRow).toBeInTheDocument();
         expect(
           within(internalTopicRow).getByRole('button', {
-            name: 'Dropdown Toggle',
+            name: '切换下拉菜单',
           })
         ).toBeDisabled();
         // External topic action buttons are enabled
@@ -228,7 +220,7 @@ describe('TopicTable Components', () => {
         });
         expect(externalTopicRow).toBeInTheDocument();
         const extBtn = within(externalTopicRow).getByRole('button', {
-          name: 'Dropdown Toggle',
+          name: '切换下拉菜单',
         });
         expect(extBtn).toBeEnabled();
         await userEvent.click(extBtn);
@@ -246,7 +238,7 @@ describe('TopicTable Components', () => {
           });
           await expectDropdownExists();
           const actionBtn = screen.getAllByRole('menuitem');
-          expect(actionBtn[0]).toHaveTextContent('Clear Messages');
+          expect(actionBtn[0]).toHaveTextContent('清空消息');
           expect(actionBtn[0]).not.toHaveAttribute('aria-disabled');
         });
         it('is disabled for topic without CleanUpPolicy.DELETE', async () => {
@@ -260,7 +252,7 @@ describe('TopicTable Components', () => {
           });
           await expectDropdownExists();
           const actionBtn = screen.getAllByRole('menuitem');
-          expect(actionBtn[0]).toHaveTextContent('Clear Messages');
+          expect(actionBtn[0]).toHaveTextContent('清空消息');
           expect(actionBtn[0]).toHaveAttribute('aria-disabled');
         });
         it('works as expected', async () => {
@@ -273,13 +265,11 @@ describe('TopicTable Components', () => {
             ],
           });
           await expectDropdownExists();
-          await userEvent.click(screen.getByText('Clear Messages'));
+          await userEvent.click(screen.getByText('清空消息'));
           expect(
-            screen.getByText('Are you sure want to clear topic messages?')
+            screen.getByText('确认清空此 Topic 的消息？此操作无法撤销。')
           ).toBeInTheDocument();
-          await userEvent.click(
-            screen.getByRole('button', { name: 'Confirm' })
-          );
+          await userEvent.click(screen.getByRole('button', { name: '确认' }));
           expect(clearTopicMessages).toHaveBeenCalled();
         });
       });
@@ -289,24 +279,22 @@ describe('TopicTable Components', () => {
           renderComponent({ topics: [topicsPayload[1]] });
           await expectDropdownExists();
           const actionBtn = screen.getAllByRole('menuitem');
-          expect(actionBtn[2]).toHaveTextContent('Remove Topic');
+          expect(actionBtn[2]).toHaveTextContent('删除 Topic');
           expect(actionBtn[2]).not.toHaveAttribute('aria-disabled');
         });
         it('is disabled when topic deletion is not allowed for cluster', async () => {
           renderComponent({ topics: [topicsPayload[1]] }, false, false);
           await expectDropdownExists();
           const actionBtn = screen.getAllByRole('menuitem');
-          expect(actionBtn[2]).toHaveTextContent('Remove Topic');
+          expect(actionBtn[2]).toHaveTextContent('删除 Topic');
           expect(actionBtn[2]).toHaveAttribute('aria-disabled');
         });
         it('works as expected', async () => {
           renderComponent({ topics: [topicsPayload[1]] });
           await expectDropdownExists();
-          await userEvent.click(screen.getByText('Remove Topic'));
-          expect(screen.getByText('Confirm the action')).toBeInTheDocument();
-          await userEvent.click(
-            screen.getByRole('button', { name: 'Confirm' })
-          );
+          await userEvent.click(screen.getByText('删除 Topic'));
+          expect(screen.getByText('确认操作')).toBeInTheDocument();
+          await userEvent.click(screen.getByRole('button', { name: '确认' }));
           expect(deleteTopicMock).toHaveBeenCalled();
         });
       });
@@ -314,11 +302,9 @@ describe('TopicTable Components', () => {
         it('works as expected', async () => {
           renderComponent({ topics: [topicsPayload[1]] });
           await expectDropdownExists();
-          await userEvent.click(screen.getByText('Recreate Topic'));
-          expect(screen.getByText('Confirm the action')).toBeInTheDocument();
-          await userEvent.click(
-            screen.getByRole('button', { name: 'Confirm' })
-          );
+          await userEvent.click(screen.getByText('重建 Topic'));
+          expect(screen.getByText('确认操作')).toBeInTheDocument();
+          await userEvent.click(screen.getByRole('button', { name: '确认' }));
           expect(recreateTopicMock).toHaveBeenCalled();
         });
       });

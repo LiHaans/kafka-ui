@@ -53,7 +53,7 @@ describe('Diff', () => {
       }));
       setupComponent();
       // TODO make sure this case it correct
-      expect(screen.getAllByText('Version 3').length).toEqual(2);
+      expect(screen.getAllByText('版本 3').length).toEqual(2);
     });
   });
 
@@ -156,14 +156,14 @@ describe('Diff', () => {
     });
 
     it('back button is appear', () => {
-      const backButton = screen.getAllByRole('button', { name: 'Back' });
+      const backButton = screen.getAllByRole('button', { name: '返回' });
       expect(backButton[0]).toBeInTheDocument();
     });
 
     it('click on back button', () => {
-      const backButton = screen.getAllByRole('button', { name: 'Back' });
+      const backButton = screen.getAllByRole('button', { name: '返回' });
       userEvent.click(backButton[0]);
-      expect(screen.queryByRole('Back')).not.toBeInTheDocument();
+      expect(screen.queryByRole('返回')).not.toBeInTheDocument();
     });
   });
 });

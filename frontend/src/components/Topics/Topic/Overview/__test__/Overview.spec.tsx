@@ -32,7 +32,7 @@ jest.mock('lib/hooks/api/topics', () => ({
 
 const clearTopicMessage = jest.fn();
 
-describe('Overview', () => {
+describe('概览', () => {
   const renderComponent = (
     topic: Topic = externalTopicPayload,
     context = defaultContextValues
@@ -88,12 +88,12 @@ describe('Overview', () => {
         ...externalTopicPayload,
         cleanUpPolicy: CleanUpPolicy.DELETE,
       });
-      expect(screen.getAllByLabelText('Dropdown Toggle').length).toEqual(1);
+      expect(screen.getAllByLabelText('切换下拉菜单').length).toEqual(1);
     });
 
     it('does not render Partitions', () => {
       renderComponent({ ...externalTopicPayload, partitions: [] });
-      expect(screen.getByText('No Partitions found')).toBeInTheDocument();
+      expect(screen.getByText('暂无分区')).toBeInTheDocument();
     });
   });
 
@@ -128,7 +128,7 @@ describe('Overview', () => {
         cleanUpPolicy: CleanUpPolicy.DELETE,
       });
 
-      const clearMessagesButton = screen.getByText('Clear Messages');
+      const clearMessagesButton = screen.getByText('清空消息');
       await userEvent.click(clearMessagesButton);
       expect(clearTopicMessage).toHaveBeenCalledTimes(1);
     });
@@ -142,14 +142,14 @@ describe('Overview', () => {
         },
         { ...defaultContextValues, isReadOnly: true }
       );
-      expect(screen.getByLabelText('Dropdown Toggle')).toBeDisabled();
+      expect(screen.getByLabelText('切换下拉菜单')).toBeDisabled();
     });
 
     it('should check if the dropdown is disabled when it is internal', () => {
       renderComponent({
         ...internalTopicPayload,
       });
-      expect(screen.getByLabelText('Dropdown Toggle')).toBeDisabled();
+      expect(screen.getByLabelText('切换下拉菜单')).toBeDisabled();
     });
 
     it('should check if the dropdown is disabled when cleanUpPolicy is not DELETE', () => {
@@ -157,7 +157,7 @@ describe('Overview', () => {
         ...externalTopicPayload,
         cleanUpPolicy: CleanUpPolicy.COMPACT,
       });
-      expect(screen.getByLabelText('Dropdown Toggle')).toBeDisabled();
+      expect(screen.getByLabelText('切换下拉菜单')).toBeDisabled();
     });
   });
 });

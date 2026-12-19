@@ -11,7 +11,7 @@ const ClusterName: React.FC<ClusterNameProps> = ({ row }) => {
     <div style={{ wordBreak: 'break-word', whiteSpace: 'pre-wrap' }}>
       {readOnly && (
         <Tag color="blue" style={{ marginRight: '0.75em' }}>
-          readonly
+          只读
         </Tag>
       )}
       {name}

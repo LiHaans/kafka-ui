@@ -26,16 +26,16 @@ describe('New Component', () => {
   });
 
   it('renders component', async () => {
-    expect(screen.getByText('Create')).toBeInTheDocument();
+    expect(screen.getByText('创建')).toBeInTheDocument();
   });
 
   it('submit button will be disabled while form fields are not filled', () => {
-    const submitBtn = screen.getByRole('button', { name: /submit/i });
+    const submitBtn = screen.getByRole('button', { name: /提交/i });
     expect(submitBtn).toBeDisabled();
   });
 
   it('submit button will be enabled when form fields are filled', async () => {
-    const subject = screen.getByPlaceholderText('Schema Name');
+    const subject = screen.getByPlaceholderText('Schema 名称');
     const schema = screen.getAllByRole('textbox')[1];
     const schemaTypeSelect = screen.getByRole('listbox');
 
@@ -43,7 +43,7 @@ describe('New Component', () => {
     await userEvent.type(schema, schemaValue);
     await userEvent.selectOptions(schemaTypeSelect, ['AVRO']);
 
-    const submitBtn = screen.getByRole('button', { name: /Submit/i });
+    const submitBtn = screen.getByRole('button', { name: /提交/i });
     expect(submitBtn).toBeEnabled();
   });
 });

@@ -15,12 +15,12 @@ interface Headers {
 }
 
 const TABLE_HEADERS_MAP: Headers[] = [
-  { title: 'Partition', orderBy: 'partition' },
-  { title: 'Consumer ID', orderBy: 'consumerId' },
+  { title: '分区', orderBy: 'partition' },
+  { title: '消费者 ID', orderBy: 'consumerId' },
   { title: 'Host', orderBy: 'host' },
-  { title: 'Consumer Lag', orderBy: 'consumerLag' },
-  { title: 'Current Offset', orderBy: 'currentOffset' },
-  { title: 'End offset', orderBy: 'endOffset' },
+  { title: '消费 Lag', orderBy: 'consumerLag' },
+  { title: '已提交 Offset', orderBy: 'currentOffset' },
+  { title: '末端 Offset', orderBy: 'endOffset' },
 ];
 
 const ipV4ToNum = (ip?: string) => {

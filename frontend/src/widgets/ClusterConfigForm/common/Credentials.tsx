@@ -11,7 +11,7 @@ type CredentialsProps = {
 
 const Credentials: React.FC<CredentialsProps> = ({
   prefix,
-  title = 'Secured with auth?',
+  title = '是否启用认证？',
 }) => {
   const { watch } = useFormContext();
 
@@ -22,7 +22,7 @@ const Credentials: React.FC<CredentialsProps> = ({
         <S.FlexRow>
           <S.FlexGrow1>
             <Input
-              label="Username *"
+              label="用户名 *"
               type="text"
               name={`${prefix}.username`}
               withError
@@ -30,7 +30,7 @@ const Credentials: React.FC<CredentialsProps> = ({
           </S.FlexGrow1>
           <S.FlexGrow1>
             <Input
-              label="Password *"
+              label="密码 *"
               type="password"
               name={`${prefix}.password`}
               withError

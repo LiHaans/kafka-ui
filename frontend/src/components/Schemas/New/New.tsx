@@ -33,13 +33,13 @@ const SchemaTypeOptions = [
 const validationSchema = yup.object().shape({
   subject: yup
     .string()
-    .required('Subject is required.')
+    .required('请填写 Subject')
     .matches(
       SCHEMA_NAME_VALIDATION_PATTERN,
-      'Only alphanumeric, _, -, and . allowed'
+      '仅允许字母、数字、下划线、横线及句点'
     ),
-  schema: yup.string().required('Schema is required.'),
-  schemaType: yup.string().required('Schema Type is required.'),
+  schema: yup.string().required('请填写 Schema'),
+  schemaType: yup.string().required('请选择 Schema 类型'),
 });
 
 const New: React.FC = () => {
@@ -72,7 +72,7 @@ const New: React.FC = () => {
   return (
     <FormProvider {...methods}>
       <ResourcePageHeading
-        text="Create"
+        text="创建"
         backText="Schema Registry"
         backTo={clusterSchemasPath(clusterName)}
       />
@@ -81,7 +81,7 @@ const New: React.FC = () => {
           <InputLabel>Subject *</InputLabel>
           <Input
             inputSize="M"
-            placeholder="Schema Name"
+            placeholder="Schema 名称"
             autoFocus
             name="subject"
             autoComplete="off"
@@ -96,7 +96,7 @@ const New: React.FC = () => {
           <InputLabel>Schema *</InputLabel>
           <Textarea
             {...register('schema', {
-              required: 'Schema is required.',
+              required: '请填写 Schema',
             })}
             disabled={isSubmitting}
           />
@@ -106,7 +106,7 @@ const New: React.FC = () => {
         </div>
 
         <div>
-          <InputLabel>Schema Type *</InputLabel>
+          <InputLabel>Schema 类型 *</InputLabel>
           <Controller
             control={control}
             name="schemaType"
@@ -134,7 +134,7 @@ const New: React.FC = () => {
           type="submit"
           disabled={!isValid || isSubmitting || !isDirty}
         >
-          Submit
+          提交
         </Button>
       </S.Form>
     </FormProvider>
